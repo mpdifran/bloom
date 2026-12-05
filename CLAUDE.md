@@ -61,7 +61,14 @@ swift run   # Requires Redis: brew install redis && brew services start redis
 ### Testing
 - Run tests through Xcode (⌘U) or Xcode Cloud
 - Backend tests: `swift test` in Backend/Bloom-Backend directory
-- **Note**: Do not attempt to build the iOS app via command line to test changes - the build process is complex and time-consuming
+- **Note**: You may build the iOS app, from the command line (`xcodebuild` with the workspace) or through Xcode (e.g. rendering a preview), when you want to confirm a change compiles or looks right. You don't have to build after every change - the build is slow, so save it for changes where it's worth checking.
+- **Simulator against the local backend** (no Sign in with Apple needed):
+  - Start Postgres (`brew services start postgresql@17`) and Redis, create `bloom-db-dev` once (`createdb bloom-db-dev`), then `swift run App serve --hostname 127.0.0.1 --port 8080` in Backend/Bloom-Backend. Migrations run on boot.
+  - Make a throwaway user: insert a row into `users` and one into `user_tokens` (tokens are plain text).
+  - Write settings into the app's own containers with `xcrun simctl spawn <udid> defaults write <path-without-.plist> ...`. Writing to a bare domain name (`defaults write group.com.lotus-labs.bloom.dev ...`) goes to the simulator's shared prefs, which the app ignores.
+    - App Group plist (`simctl get_app_container <udid> com.lotus-labs.bloom.dev groups` → `Library/Preferences/group.com.lotus-labs.bloom.dev`): `APIHost.overrideEnabled` = true, `APIHost.base` = `http://127.0.0.1:8080`, `APIHost.wsBase` = `ws://127.0.0.1:8080`, `simulator_auth_token`, `simulator_user_identifier`.
+    - App plist (`get_app_container ... data` → `Library/Preferences/com.lotus-labs.bloom.dev`): `hasShownOnboardingV3` = true, `FeatureFlag.bypassPaywall` = true.
+  - Then in the app: turn on Chat with Bud, and grant Health access from Settings → Grant New Permissions (logging food fails without it). `axe` drives the UI; the system Health sheet only takes coordinate taps.
 - **Note**: SwiftLint will crash when run via command line - don't run it during development. The Xcode build process handles linting automatically
 
 ## Architecture Highlights

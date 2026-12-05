@@ -16,3 +16,6 @@ fastlane/report.xml
 # Isolated DerivedData for the screenshot sweep, kept out of Xcode's own so a concurrent build
 # doesn't fail with "database is locked"
 .screenshot-build/
+
+# Local command-line builds (xcodebuild -derivedDataPath build/DerivedData)
+/build/
