@@ -23,6 +23,9 @@ extension DetectedFood {
     let servingName: String
     let servingCount: Double
     let calories: Quantity
+    /// What the model says it logged in total (`calories × servingCount`). Used to catch it putting
+    /// totals in the per-serving fields.
+    let totalCalories: Double?
     let fat: Quantity?
     let carbohydrates: Quantity?
     let protein: Quantity?
@@ -57,7 +60,7 @@ extension DetectedFood.FoodItem {
   init(from decoder: Decoder) throws {
     enum Key: String, CodingKey {
       case name, brandName, flavour, servingName, servingCount,
-           calories, fat, carbohydrates, protein,
+           calories, totalCalories, fat, carbohydrates, protein,
            saturatedFat, transFat, polyunsaturatedFat, monounsaturatedFat,
            fiber, sugar, cholesterol, sodium, calcium, iron,
            potassium, magnesium, zinc,
@@ -98,7 +101,13 @@ extension DetectedFood.FoodItem {
       return nil
     }
 
-    let calories = try decodeQuantity(.calories)!
+    guard let calories = try decodeQuantity(.calories) else {
+      throw DecodingError.keyNotFound(
+        Key.calories,
+        .init(codingPath: container.codingPath, debugDescription: "Food item has no readable calories")
+      )
+    }
+    let totalCalories = try? container.decodeIfPresent(Double.self, forKey: .totalCalories)
     let fat = try decodeQuantity(.fat)
     let carbohydrates = try decodeQuantity(.carbohydrates)
     let protein = try decodeQuantity(.protein)
@@ -129,6 +138,7 @@ extension DetectedFood.FoodItem {
       servingName: servingName,
       servingCount: servingCount,
       calories: calories,
+      totalCalories: totalCalories,
       fat: fat,
       carbohydrates: carbohydrates,
       protein: protein,

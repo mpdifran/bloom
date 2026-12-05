@@ -149,7 +149,7 @@ extension Schema.Object.AIEstimate {
       "flavour": Schema.Parameter(type: .optionalString, description: "The flavour of the food item. This typically applies to branded products. If unknown, omit this property. Capitalize the first letter in each word. This should not contain the same value as name. ex 'name': 'Lemonade', 'flavour': 'Strawberry'"),
       "servingName": Schema.Parameter(type: .string, description: "A name for a single serving of the food item. E.g. 1 cup or 12 chips. It should not contain the name of the item itself, and should contain a number. This should be the typical common denominator standard serving unit for measuring this food item."),
       "servingValue": Schema.Parameter(ref: "quantity"),
-      "servingCount": Schema.Parameter(type: .number, description: "The number of servings of the item."),
+      "servingCount": Schema.Parameter(type: .number, description: "The number of servings of the item that were eaten. All nutrient values (calories, fat, protein and the rest) are for ONE serving, never the total: the app multiplies them by servingCount."),
       "calories": Schema.Parameter(ref: "quantity"),
       "fat": Schema.Parameter(ref: "quantity"),
       "carbohydrates": Schema.Parameter(ref: "quantity"),

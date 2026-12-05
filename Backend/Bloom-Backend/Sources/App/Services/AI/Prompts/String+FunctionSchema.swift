@@ -24,11 +24,18 @@ extension String.FunctionSchema {
     
     Meal: An enum with the following types: \(SocketMessage.DetectedFood.Meal.stringCaseList())
     
+    IMPORTANT: Every nutrient in a FoodItem (calories, fat, protein, carbohydrates and all the others) is the amount in ONE serving, as described by "servingName". It is never the total eaten. The app multiplies every nutrient by "servingCount" to get the total, so if you put the total in a nutrient field it will be counted again.
+    Make a serving the smallest natural unit of the food (1 large egg, 1 slice, 1 cup, 1 chicken strip), and use "servingCount" for how many of them were eaten.
+
+    Example: "I had a 3 egg omelette" -> one FoodItem with "name": "Eggs", "servingName": "1 large egg (50 g)", "servingCount": 3, "calories": 72, "protein": 6.3, "fat": 4.8, "carbohydrates": 0.4, "totalCalories": 216.
+    Wrong: "servingName": "1 large egg (50 g)", "servingCount": 3, "calories": 216. That logs 648 calories, because 216 is already the total for 3 eggs.
+
     FoodItem: {
       "name": String,           // Required. The name of this food item. Capitalize using title case.
-      "servingName": String,    // Required. A name for a single serving of the food item. It should not contain the name of the item itself, and should contain a number. It should include the mass of the serving in brackets. Example: "6 crackers (20 g)"
-      "servingCount": Double,   // Required. The number of servings of the food item you detect
-      "calories": Double,       // Required. The amount of calories, measured in kcal
+      "servingName": String,    // Required. A name for ONE serving of the food item. It should not contain the name of the item itself, and should start with a number, usually 1. It should include the mass or volume of that one serving in brackets. Examples: "1 large egg (50 g)", "1 slice (35 g)", "1 cup (240 mL)"
+      "servingCount": Double,   // Required. How many servings (of servingName) were eaten. Can be fractional, e.g. 0.5 for half a bagel.
+      "calories": Double,       // Required. The calories in ONE serving, measured in kcal. Not the total.
+      "totalCalories": Double,  // Required. The total calories for this food item: calories multiplied by servingCount.
       "fat": Double?,            // Optional. The amount of fat, measured in g
       "protein": Double?,        // Optional. The amount of protein, measured in g
       "carbohydrates": Double?,  // Optional. The amount of carbohydrates, measured in g

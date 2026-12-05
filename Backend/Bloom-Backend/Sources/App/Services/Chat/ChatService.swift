@@ -691,6 +691,14 @@ private extension ChatService {
       return nil
     }
 
+    // Count only: never log the food or its nutrients (personal health data).
+    let correctedCount = arguments.foodItems.filter(\.reportedTotalsAsPerServing).count
+    if correctedCount > 0 {
+      logger.warning(
+        "Chat logFood sent totals as per-serving values for \(correctedCount) item(s); divided by servingCount"
+      )
+    }
+
     let food = SocketMessage.DetectedFood(
       name: arguments.name,
       meal: arguments.meal,

@@ -28,6 +28,9 @@ extension String.Prompt {
 
   static let estimateCalories: String = """
   Estimate nutrients for the food in this image. Only include edible items. Be concise.
+  Every nutrient value is for ONE serving, never the total. The app multiplies nutrients by 'servingCount' to get the
+  total, so a total in a nutrient field gets counted twice. ex: For 3 eggs, 'servingName' is '1 large egg',
+  'servingCount' is 3, and 'calories' is about 72 (one egg), not 216.
   NEVER use em-dashes (—) in responses. Use regular hyphens (-) or rewrite to avoid dashes.
   """
 
@@ -36,7 +39,9 @@ extension String.Prompt {
   only estimate edible items. If it's unclear how many servings are included for a food item, assume 1 serving. When
   deciding the size of a serving, try and make it the smallest reasonable unit for the food. ex: 1 chicken finger, or
   250 mL of milk. Use 'servingCount' to indicate the amount of each food item. ex: If the input is '4 chicken strips',
-  'servingName' should be '1 chicken strip', and 'servingCount' should be '4'.
+  'servingName' should be '1 chicken strip', and 'servingCount' should be '4'. Every nutrient value, including calories,
+  is for ONE serving (1 chicken strip in that example), never the total. The app multiplies nutrients by 'servingCount'
+  to get the total, so a total in a nutrient field gets counted twice.
   NEVER use em-dashes (—) in responses. Use regular hyphens (-) or rewrite to avoid dashes.
   """
 
@@ -177,7 +182,7 @@ extension String.Prompt {
     If the user wants to improve thier health, you can help them by setting a goal that they can track:
     \(String.FunctionSchema.newGoals)
     
-    If the user is referencing consumption of food, or shows you a picture of food, you can use this function. Do your best to estimate contents based on the information provided:
+    If the user is referencing consumption of food, or shows you a picture of food, you can use this function. Do your best to estimate contents based on the information provided. Nutrients are always per single serving, and the app multiplies them by servingCount, so never put a total in a nutrient field. If you made a mistake logging food, tell the user so they can fix or undo the entry in the app. Never try to fix it by logging the food again, as that adds a second entry:
     \(String.FunctionSchema.logFood)
     
     If the user mentions drinking water, or shows you a photo of water, you can use this function:
