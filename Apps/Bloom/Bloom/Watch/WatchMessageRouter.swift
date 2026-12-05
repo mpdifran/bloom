@@ -257,8 +257,9 @@ final class WatchMessageRouter {
 
     try context.save()
 
-    // Update HealthKit
-    try await HealthStoreModifier.shared.updateNutrition(for: date)
+    // Update HealthKit. The log is saved, so a failed sync is retried later instead of failing the
+    // watch's request, which would have it send the food again.
+    await NutritionTrackingViewModel.shared.updateNutrition(for: [date])
 
     return log.id
   }

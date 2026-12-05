@@ -242,6 +242,8 @@ public extension HealthPermissionChecker {
     if authStatus == .shouldRequest {
       do {
         try await healthStore.requestAuthorization(toShare: writeTypes(), read: readTypes())
+        // Days logged before access was granted couldn't be written to Health; write them now.
+        await NutritionTrackingViewModel.shared.syncPendingHealthKitDays()
       } catch {
         TelemetryDeck.errorOccurred(
           id: "HealthPermissionChecker",

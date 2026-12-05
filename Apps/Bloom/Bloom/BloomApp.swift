@@ -73,6 +73,10 @@ struct BloomApp: App {
           await UserController.shared.identify()
         }
         .onForegroundTask {
+          // Health catches up with food logged while it couldn't be written to.
+          await NutritionTrackingViewModel.shared.syncPendingHealthKitDays()
+        }
+        .onForegroundTask {
           // Includes what the extensions queued since the app last ran.
           await CrashReporter.shared.drainPending()
         }
@@ -118,6 +122,10 @@ struct BloomApp: App {
           await EntitlementController.shared.syncToWatch()
           await WatchHeartRateZoneSettingsSyncer.shared.syncToWatch()
           await GoalWidgetCacheManager.shared.updateCache() // Updates cache then syncs goals to watch
+        }
+        .task {
+          // onForegroundTask doesn't run at launch; catch Health up here too.
+          await NutritionTrackingViewModel.shared.syncPendingHealthKitDays()
         }
         .task {
           await GoalWidgetHealthObserver.shared.startObserving()

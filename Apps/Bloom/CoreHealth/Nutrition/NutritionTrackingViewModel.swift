@@ -13,6 +13,7 @@ import DataContainer
 internal import TelemetryDeck
 import BloomFoundation
 import CoreNetwork
+import HealthKit
 
 extension String {
   static let lastMealAutoUpdateDateKey = "NutritionTrackingViewModel.lastMealAutoUpdateDate"
@@ -128,15 +129,35 @@ public extension NutritionTrackingViewModel {
     date = Calendar.current.date(byAdding: .day, value: -1, to: date) ?? date
   }
 
-  func updateNutrition(for dates: Set<Date>) async throws {
-    for date in dates {
-      try await HealthStoreModifier.shared.updateNutrition(for: date)
+  /// Rewrites Health's nutrition for each day from the food logs saved for it.
+  ///
+  /// The logs are the source of truth and Health is a copy, rebuilt whole for a day on every sync. So
+  /// a failed sync never fails the change that triggered it: that change is already saved and the UI
+  /// shows it. (Throwing here used to make callers report a save that had happened as a failure, so
+  /// users logged the same food again.) The day is kept on a pending list instead and synced again
+  /// later - see ``syncPendingHealthKitDays()`` - so Health catches up with what the app shows.
+  func updateNutrition(for dates: Set<Date>) async {
+    let days = dates.map { Calendar.current.startOfDay(for: $0) }.asSet()
+    let failedDays = await syncToHealthKit(days)
+
+    // Health is reachable again, so retry the days an earlier sync couldn't write.
+    if failedDays.isEmpty {
+      await syncPendingHealthKitDays()
     }
 
     // Refresh date states in the background to avoid blocking
     Task {
       await refreshDateStates()
     }
+  }
+
+  /// Syncs the days an earlier sync couldn't write to Health. Called when the app comes to the
+  /// foreground, after Health access is granted, and after any successful sync.
+  func syncPendingHealthKitDays() async {
+    let pendingDays = PendingHealthKitNutritionDays.all
+    guard pendingDays.isNotEmpty else { return }
+
+    _ = await syncToHealthKit(pendingDays)
   }
 
   func refreshDateStates() async {
@@ -246,7 +267,7 @@ public extension NutritionTrackingViewModel {
       modelContext.insert(foodItemLog)
     }
 
-    try await updateNutrition(for: dates.asSet())
+    await updateNutrition(for: dates.asSet())
 
     if !Bundle.main.isAppExtension {
       TelemetryDeck.signal(
@@ -464,7 +485,7 @@ public extension NutritionTrackingViewModel {
     }
 
     // Update HealthKit
-    try await updateNutrition(for: dates.asSet())
+    await updateNutrition(for: dates.asSet())
 
     if !Bundle.main.isAppExtension {
       TelemetryDeck.signal("Magic Scan Completed")
@@ -519,7 +540,7 @@ public extension NutritionTrackingViewModel {
       }
     }
 
-    try await updateNutrition(for: dates.asSet())
+    await updateNutrition(for: dates.asSet())
 
     if !Bundle.main.isAppExtension {
       TelemetryDeck.signal(
@@ -590,7 +611,7 @@ public extension NutritionTrackingViewModel {
       }
     }
 
-    try await updateNutrition(for: dates)
+    await updateNutrition(for: dates)
   }
 
   func delete(
@@ -607,7 +628,7 @@ public extension NutritionTrackingViewModel {
       try modelContext.deleteByID(foodItemServing)
     }
 
-    try await updateNutrition(for: dates)
+    await updateNutrition(for: dates)
   }
 }
 
@@ -647,7 +668,7 @@ public extension NutritionTrackingViewModel {
       dates.insert(date)
     }
 
-    try await updateNutrition(for: dates)
+    await updateNutrition(for: dates)
   }
 
   func update(
@@ -674,7 +695,7 @@ public extension NutritionTrackingViewModel {
       }
     }
 
-    try await updateNutrition(for: [oldDate, date])
+    await updateNutrition(for: [oldDate, date])
   }
 
   @available(*, deprecated, message: "Use update(foodItemLog:foodItemID:numberOfServings:dateMeal:) instead.")
@@ -710,7 +731,7 @@ public extension NutritionTrackingViewModel {
       localLog.meal = meal
     }
 
-    try await updateNutrition(for: [oldDate, date])
+    await updateNutrition(for: [oldDate, date])
   }
 
   func changeMeal(
@@ -730,7 +751,7 @@ public extension NutritionTrackingViewModel {
       localLog.date = calculateDate(for: newMeal, from: newDate)
     }
 
-    try await updateNutrition(for: [oldDate, newDate])
+    await updateNutrition(for: [oldDate, newDate])
 
     TelemetryDeck.signal("Food Log Meal Changed", parameters: [
       "from_meal": foodItemLog.meal.rawValue,
@@ -817,7 +838,7 @@ public extension NutritionTrackingViewModel {
       modelContext.insert(meal)
     }
 
-    try await updateNutrition(for: datesToUpdate)
+    await updateNutrition(for: datesToUpdate)
   }
 
   func updateMeal(
@@ -873,7 +894,7 @@ public extension NutritionTrackingViewModel {
       mealRecord.items = mealItems
     }
 
-    try await updateNutrition(for: datesToUpdate)
+    await updateNutrition(for: datesToUpdate)
   }
 
   func log(
@@ -915,7 +936,7 @@ public extension NutritionTrackingViewModel {
       modelContext.insert(foodItemLog)
     }
 
-    try await updateNutrition(for: dates.asSet())
+    await updateNutrition(for: dates.asSet())
 
     if !Bundle.main.isAppExtension {
       TelemetryDeck.signal(
@@ -987,7 +1008,7 @@ public extension NutritionTrackingViewModel {
       modelContext.insert(duplicatedLog)
     }
 
-    try await updateNutrition(for: dates.asSet())
+    await updateNutrition(for: dates.asSet())
 
     if !Bundle.main.isAppExtension {
       TelemetryDeck.signal(
@@ -1018,5 +1039,71 @@ private extension NutritionTrackingViewModel {
     @unknown default:
       date
     }
+  }
+}
+
+// MARK: - HealthKit Sync
+
+private extension NutritionTrackingViewModel {
+
+  /// Syncs each day to Health, returning the days that failed. A failed day is kept on the pending list
+  /// while Health could still accept it; if the user turned off nutrition writes, there's nothing to
+  /// keep in step, so it's dropped.
+  func syncToHealthKit(_ days: Set<Date>) async -> Set<Date> {
+    var failedDays = Set<Date>()
+
+    for day in days {
+      do {
+        try await HealthStoreModifier.shared.updateNutrition(for: day)
+        PendingHealthKitNutritionDays.remove(day)
+      } catch {
+        failedDays.insert(day)
+
+        guard Self.canWriteNutritionToHealth else {
+          PendingHealthKitNutritionDays.remove(day)
+          continue
+        }
+        PendingHealthKitNutritionDays.insert(day)
+        TelemetryDeck.errorOccurred(
+          id: "NutritionTrackingViewModel.syncToHealthKit",
+          category: .thrownException,
+          message: error.localizedDescription
+        )
+      }
+    }
+
+    return failedDays
+  }
+
+  /// False only when the user has turned off nutrition writes. "Not determined" still counts as
+  /// writable: the user can grant access later, and the pending days sync then.
+  static var canWriteNutritionToHealth: Bool {
+    guard HKHealthStore.isHealthDataAvailable() else { return false }
+    return HKHealthStore().authorizationStatus(for: HKQuantityType(.dietaryEnergyConsumed)) != .sharingDenied
+  }
+}
+
+/// Days whose nutrition couldn't be written to Health yet, kept across launches.
+private enum PendingHealthKitNutritionDays {
+
+  private static let key = "NutritionTrackingViewModel.pendingHealthKitDays"
+
+  static var all: Set<Date> {
+    let intervals = UserDefaults.group.array(forKey: key) as? [TimeInterval] ?? []
+    return intervals.map { Date(timeIntervalSince1970: $0) }.asSet()
+  }
+
+  static func insert(_ day: Date) {
+    store(all.union([day]))
+  }
+
+  static func remove(_ day: Date) {
+    let days = all
+    guard days.contains(day) else { return }
+    store(days.subtracting([day]))
+  }
+
+  private static func store(_ days: Set<Date>) {
+    UserDefaults.group.set(days.map(\.timeIntervalSince1970).sorted(), forKey: key)
   }
 }
