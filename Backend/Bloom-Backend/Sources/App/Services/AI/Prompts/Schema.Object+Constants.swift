@@ -38,52 +38,6 @@ extension Schema.Object {
     ]
   )
 
-  static let logFood = Schema.Object(
-    properties: [
-      "name": Schema.Parameter(type: .string, description: "The name you would give the food. Capitalize using title case."),
-      "meal":Schema.Parameter(
-        enum: SocketMessage.DetectedFood.Meal.self,
-        description: "The meal you think this food is for. You can use the current time, as well as the type of food to determine this."
-      ),
-      "foodItems": Schema.Parameter(
-        description: "A list of individual food items detected.",
-        arrayOf: .object(Schema.Object(
-          properties: [
-            "name": Schema.Parameter(type: .string, description: "The name of this food item. Capitalize using title case."),
-            "servingName": Schema.Parameter(type: .string, description: "A name for a single serving of the food item. It should not contain the name of the item itself, and should contain a number. It should include the mass of the serving in brackets. Example: \"6 crackers (20 g)\""),
-            "servingCount": Schema.Parameter(type: .number, description: "The number of servings of the food item you detect."),
-            "calories": Schema.Parameter(ref: "quantity"),
-            "fat": Schema.Parameter(ref: "quantity"),
-            "carbohydrates": Schema.Parameter(ref: "quantity"),
-            "protein": Schema.Parameter(ref: "quantity"),
-            "saturatedFat": Schema.Parameter(ref: "quantity"),
-            "transFat": Schema.Parameter(ref: "quantity"),
-            "polyunsaturatedFat": Schema.Parameter(ref: "quantity"),
-            "monounsaturatedFat": Schema.Parameter(ref: "quantity"),
-            "fiber": Schema.Parameter(ref: "quantity"),
-            "sugar": Schema.Parameter(ref: "quantity"),
-            "cholesterol": Schema.Parameter(ref: "quantity"),
-            "sodium": Schema.Parameter(ref: "quantity"),
-            "calcium": Schema.Parameter(ref: "quantity"),
-            "iron": Schema.Parameter(ref: "quantity"),
-            "potassium": Schema.Parameter(ref: "quantity"),
-            "magnesium": Schema.Parameter(ref: "quantity"),
-            "zinc": Schema.Parameter(ref: "quantity"),
-            "vitaminA": Schema.Parameter(ref: "quantity"),
-            "vitaminB6": Schema.Parameter(ref: "quantity"),
-            "vitaminB12": Schema.Parameter(ref: "quantity"),
-            "vitaminC": Schema.Parameter(ref: "quantity"),
-            "vitaminD": Schema.Parameter(ref: "quantity"),
-            "vitaminE": Schema.Parameter(ref: "quantity")
-          ]
-        ))
-      )
-    ],
-    references: [
-      "quantity" : .quantity
-    ]
-  )
-
   static let logWater = Schema.Object(
     properties: [
       "amount" : Schema.Parameter(

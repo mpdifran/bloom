@@ -1004,7 +1004,7 @@ If the user wants to set up a reminder for health-related activities (like takin
 - Reference the function schema using string interpolation
 
 #### 4. Backend Integration
-Add parsing support in `Backend/Bloom-Backend/Sources/App/Services/Chat/ChatServiceV2.swift`:
+Add parsing support in `Backend/Bloom-Backend/Sources/App/Services/Chat/ChatService.swift`:
 
 **a) Add handler method:**
 ```swift
