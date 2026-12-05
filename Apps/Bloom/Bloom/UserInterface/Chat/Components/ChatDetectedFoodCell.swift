@@ -33,11 +33,15 @@ struct ChatDetectedFoodCell: View {
     self._date = State(initialValue: date ?? .now)
     self._meal = State(initialValue: meal)
     self._hasAddedFood = State(initialValue: hasPerformedAction)
+    self._loggedID = State(initialValue: dbID)
   }
 
   @State private var meal: FoodItemLog.Meal
   @State private var date: Date
   @State private var hasAddedFood: Bool
+  /// The saved log's ID. Kept in state so the card can offer Undo as soon as the food is logged:
+  /// `dbID` only reflects what the message held when the card was built.
+  @State private var loggedID: String?
   @State private var saveComplete = false
   @State private var saveUndone = false
   @State private var presentedSheet: AnyView?
@@ -99,6 +103,12 @@ struct ChatDetectedFoodCell: View {
     .onAppear {
       loadMealIfLogged()
     }
+    .onChange(of: dbID) { _, newValue in
+      // Bud's auto-log can finish after the card is on screen.
+      guard let newValue else { return }
+      loggedID = newValue
+      hasAddedFood = true
+    }
   }
 }
 
@@ -106,9 +116,9 @@ private extension ChatDetectedFoodCell {
 
   var logFoodButton: some View {
     Group {
-      if hasAddedFood, let _ = dbID {
+      if hasAddedFood, loggedID != nil {
         AsyncButton {
-          try unsave()
+          try await unsave()
         } label: {
           HStack {
             Image(systemSymbol: .arrowCounterclockwise)
@@ -140,9 +150,9 @@ private extension ChatDetectedFoodCell {
   }
 
   func loadMealIfLogged() {
-    guard let dbID else { return }
+    guard let loggedID else { return }
 
-    if let log = try? modelContext.fetchFoodItemLog(id: dbID) {
+    if let log = try? modelContext.fetchFoodItemLog(id: loggedID) {
       self.meal = log.meal
       self.date = log.date
     } else {
@@ -172,6 +182,7 @@ private extension ChatDetectedFoodCell {
     hasAddedFood = true
     try modelContext.markChatMessageActionTaken(id: chatMessageID, hasPerformedAction: hasAddedFood)
     try modelContext.storeDBID(id: chatMessageID, dbID: foodLogID)
+    loggedID = foodLogID
 
     saveComplete.toggle()
     SoundPlayer.playLogHealthData()
@@ -181,15 +192,15 @@ private extension ChatDetectedFoodCell {
     }
   }
 
-  func unsave() throws {
-    guard let dbID else { return }
+  func unsave() async throws {
+    guard let loggedID else { return }
 
-    try modelContext.delete(
-      model: FoodItemLog.self,
-      where: #Predicate<FoodItemLog> { log in
-        log.id == dbID
-      }
-    )
+    // Delete through the view model so the day's nutrition in HealthKit is recalculated too. A plain
+    // modelContext delete left the food's calories in Health.
+    if let log = try modelContext.fetchFoodItemLog(id: loggedID) {
+      try await nutritionViewModel.delete(modelContext: modelContext, foodItemLogs: [log])
+    }
+    self.loggedID = nil
     hasAddedFood = false
     try modelContext.markChatMessageActionTaken(id: chatMessageID, hasPerformedAction: hasAddedFood)
 

@@ -195,6 +195,7 @@ private extension ChatHealthQueryPerformer {
   func fetchNutrition(query: SocketMessage.Query) async -> String {
     let dateRange = query.dateRange
     let averages = HealthVitalData.NutritionAverages(
+      averageCalories: await formattedAverage(for: .dietaryEnergyConsumed, unit: .kilocalorie(), dateRange: dateRange),
       averageProtein: await formattedAverage(for: .dietaryProtein, unit: .gram(), dateRange: dateRange),
       averageCarbohydrates: await formattedAverage(for: .dietaryCarbohydrates, unit: .gram(), dateRange: dateRange),
       averageFat: await formattedAverage(for: .dietaryFatTotal, unit: .gram(), dateRange: dateRange),

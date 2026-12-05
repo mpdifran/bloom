@@ -434,6 +434,7 @@ extension ChatVitalConverter {
     let dateRange = DateRange.fromDateToNow(date)
 
     return HealthVitalData.NutritionAverages(
+      averageCalories: await formattedAverage(for: .dietaryEnergyConsumed, unit: .kilocalorie(), dateRange: dateRange),
       averageProtein: await formattedAverage(for: .dietaryProtein, unit: .gram(), dateRange: dateRange),
       averageCarbohydrates: await formattedAverage(for: .dietaryCarbohydrates, unit: .gram(), dateRange: dateRange),
       averageFat: await formattedAverage(for: .dietaryFatTotal, unit: .gram(), dateRange: dateRange),

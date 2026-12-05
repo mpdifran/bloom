@@ -87,17 +87,28 @@ private extension AIScanFoodItemCell {
     }
   }
 
+  /// Nutrients are per serving, so the headline is the total for the servings entered beside it,
+  /// updating as they're edited. The per-serving value shows under it as "72 × 3".
   @ViewBuilder
   var caloriesView: some View {
     if let calories = food.calories?.value {
-      VStack(spacing: 0) {
-        Text(verbatim: "\(calories.format())")
+      VStack(alignment: .trailing, spacing: 0) {
+        Text(verbatim: "\((calories * internalFoodItemServingAmount).format())")
           .bold()
           .font(.title2)
           .foregroundStyle(.tint)
+          .contentTransition(.numericText())
+          .animation(.default, value: internalFoodItemServingAmount)
         Text("Cal")
           .font(.caption)
           .foregroundStyle(.secondary)
+        if internalFoodItemServingAmount != 1 {
+          Text(
+            verbatim: "\(calories.format()) × \(internalFoodItemServingAmount.formatted(.number.precision(.fractionLength(0...2))))"
+          )
+          .font(.caption2)
+          .foregroundStyle(.secondary)
+        }
       }
       .fontDesign(.rounded)
     }
@@ -124,13 +135,15 @@ private extension AIScanFoodItemCell {
 }
 
 #Preview {
-  AIScanFoodItemCell(
-    foodItemServing: .constant(
-      FoodItemServingAmount(
-        serving: 2,
-        foodItem: .Preview.ritzCrackers
+  PreviewEnvironment {
+    AIScanFoodItemCell(
+      foodItemServing: .constant(
+        FoodItemServingAmount(
+          serving: 2,
+          foodItem: .Preview.ritzCrackers
+        )
       )
     )
-  )
-  .padding()
+    .padding()
+  }
 }

@@ -161,6 +161,7 @@ extension HealthVitalData {
   }
 
   public struct NutritionAverages: SendableNetworkModel {
+    public let averageCalories: String?
     public let averageProtein: String?
     public let averageCarbohydrates: String?
     public let averageFat: String?
@@ -184,6 +185,7 @@ extension HealthVitalData {
     public let averageVitaminE: String?
 
     public init(
+      averageCalories: String? = nil,
       averageProtein: String?,
       averageCarbohydrates: String?,
       averageFat: String?,
@@ -206,6 +208,7 @@ extension HealthVitalData {
       averageVitaminD: String?,
       averageVitaminE: String?
     ) {
+      self.averageCalories = averageCalories
       self.averageProtein = averageProtein
       self.averageCarbohydrates = averageCarbohydrates
       self.averageFat = averageFat
