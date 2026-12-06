@@ -88,7 +88,7 @@ private extension AIScanFoodItemCell {
   }
 
   /// Nutrients are per serving, so the headline is the total for the servings entered beside it,
-  /// updating as they're edited. The per-serving value shows under it as "72 × 3".
+  /// updating as they're edited. The per-serving value shows under it as "72 cal × 3".
   @ViewBuilder
   var caloriesView: some View {
     if let calories = food.calories?.value {
@@ -104,7 +104,7 @@ private extension AIScanFoodItemCell {
           .foregroundStyle(.secondary)
         if internalFoodItemServingAmount != 1 {
           Text(
-            verbatim: "\(calories.format()) × \(internalFoodItemServingAmount.formatted(.number.precision(.fractionLength(0...2))))"
+            "\(calories.format()) cal × \(internalFoodItemServingAmount.formatted(.number.precision(.fractionLength(0...2))))"
           )
           .font(.caption2)
           .foregroundStyle(.secondary)

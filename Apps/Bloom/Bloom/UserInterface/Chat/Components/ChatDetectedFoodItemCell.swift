@@ -52,7 +52,7 @@ private extension ChatDetectedFoodItemCell {
 
   /// Nutrients are per serving, so the headline is the total eaten: the same number the Nutrition
   /// screen shows once it's logged. When there's more (or less) than one serving, the per-serving
-  /// value is shown under it as "72 × 3" so the math is visible.
+  /// value is shown under it as "72 cal × 3" so the math is visible.
   @ViewBuilder
   var caloriesView: some View {
     if let calories = food.calories?.value {
@@ -65,7 +65,7 @@ private extension ChatDetectedFoodItemCell {
           .font(.caption)
           .foregroundStyle(.secondary)
         if foodItemServing.serving != 1 {
-          Text(verbatim: "\(calories.format()) × \(servingCountText)")
+          Text("\(calories.format()) cal × \(servingCountText)")
             .font(.caption2)
             .foregroundStyle(.secondary)
         }

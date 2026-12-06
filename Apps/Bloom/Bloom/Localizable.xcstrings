@@ -7,6 +7,41 @@
     " • ": {
       "shouldTranslate": false
     },
+    "%@ cal × %@": {
+      "comment": "Calories in one serving times the number of servings, shown under a food's total calories. Example: \"95 cal × 2\"",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kcal × %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kcal × %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ cal × %2$@"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ cal × %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kcal × %2$@"
+          }
+        }
+      }
+    },
     "-12 (younger)": {
       "localizations": {
         "de": {
