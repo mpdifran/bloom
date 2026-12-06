@@ -29,6 +29,29 @@ struct DetectedFoodParsingTests {
     #expect(sut.foodItems.count == expectedNumberOfFoodItems)
   }
 
+  @Test func replacesPreviousIsOptionalAndDecoded() throws {
+    let food = #"{"name": "Toast", "meal": "lunch", "foodItems": []}"#
+    let correction = #"{"name": "Toast", "meal": "lunch", "foodItems": [], "replacesPrevious": true}"#
+
+    #expect(try decoder.decode(DetectedFood.self, from: Data(food.utf8)).replacesPrevious == nil)
+    #expect(try decoder.decode(DetectedFood.self, from: Data(correction.utf8)).replacesPrevious == true)
+  }
+
+  /// Older apps log every food as a new entry, so the field may only be described to apps that
+  /// replace one, and the base prompt (sent to every app) must not mention it.
+  @Test func onlyTheReplacingPromptDescribesReplacesPrevious() {
+    #expect(!String.Prompt.chatAssistant.contains("replacesPrevious"))
+    #expect(!String.Prompt.foodCorrectionInApp.contains("replacesPrevious"))
+    #expect(String.Prompt.foodCorrectionByReplacing.contains(#""replacesPrevious": true"#))
+  }
+
+  /// Clients already in the wild declare 1 and must keep getting search.
+  @Test func capabilityThresholdsDontMoveWithTheCurrentVersion() {
+    #expect(SocketMessage.sourcesProtocolVersion == 1)
+    #expect(SocketMessage.foodReplacementProtocolVersion == 2)
+    #expect(SocketMessage.currentProtocolVersion >= SocketMessage.foodReplacementProtocolVersion)
+  }
+
   @Test func perServingValuesAreKept() throws {
     let item = try decodeItem(servingCount: 3, calories: 72, totalCalories: 216, protein: 6.3)
 

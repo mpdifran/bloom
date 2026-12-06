@@ -136,6 +136,10 @@ final actor ChatController: ObservableObject {
   private var currentRequestID: String?
   private var toolCallIDs = Set<String>()
   private var toolRequestCount = 0
+  /// Rich messages being auto-logged right now. The actor is reentrant across the log's `await`,
+  /// so a second copy of the same message (socket and push both deliver it) could otherwise slip
+  /// past the stored-message check and log the food twice.
+  private var autoLoggingMessageIDs = Set<String>()
 }
 
 extension ChatController {
@@ -465,6 +469,18 @@ private extension ChatController {
         return
       }
 
+      // Caught before auto-logging, not at insert: by then a duplicate has already logged its
+      // food, water or weight a second time.
+      let messageID = richContentMessage.id
+      if !richContentMessage.isTemporary {
+        guard !messageExists(id: messageID), !autoLoggingMessageIDs.contains(messageID) else {
+          print("Ignoring duplicate rich message \(messageID)")
+          return
+        }
+        autoLoggingMessageIDs.insert(messageID)
+      }
+      defer { autoLoggingMessageIDs.remove(messageID) }
+
       self.queryAreas[conversationID] = []
 
       let data: Data?
@@ -476,7 +492,7 @@ private extension ChatController {
       case .detectedFood(let content):
         data = try? JSONEncoder.bloomModel.encode(content)
         if !richContentMessage.isTemporary {
-          dbID = try? await self.autoLog(detectedFood: content)
+          dbID = try? await self.autoLog(detectedFood: content, conversationID: conversationID)
         }
       case .logWeight(let content):
         data = try? JSONEncoder.bloomModel.encode(content)
@@ -841,8 +857,9 @@ private extension ChatController {
     return sample.uuid.uuidString
   }
 
-  func autoLog(detectedFood: SocketMessage.DetectedFood) async throws -> String {
+  func autoLog(detectedFood: SocketMessage.DetectedFood, conversationID: String) async throws -> String {
     let servings = detectedFood.foodItemServings.map { $0.asServing() }
+    let replacesPrevious = detectedFood.replacesPrevious == true
 
     return try await Task { @MainActor in
       let modelContext = ContainerHolder.shared.createContext()
@@ -855,10 +872,57 @@ private extension ChatController {
         date: detectedFood.date ?? .now,
         meal: detectedFood.meal.asMeal
       )
+      // Removed only once the correction is saved, so a failed log never loses the original.
+      if replacesPrevious {
+        await Self.removeLastLoggedFood(conversationID: conversationID, modelContext: modelContext)
+      }
       SoundPlayer.playLogHealthData()
       return foodLogID
     }
     .value
+  }
+
+  /// Bud is correcting a food: removes the entry made by the most recent still-logged food card in
+  /// this conversation, and clears the card so it no longer claims to be logged. The correction's
+  /// own message isn't stored yet, so the newest logged card is the one being corrected. An undone
+  /// card keeps its `dbID`, which is why `hasPerformedAction` is checked too.
+  @MainActor
+  static func removeLastLoggedFood(conversationID: String, modelContext: ModelContext) async {
+    var descriptor = FetchDescriptor<ChatMessage>(
+      predicate: #Predicate<ChatMessage> { message in
+        message.conversation?.id == conversationID
+          && message.hasPerformedAction
+          && message.dbID != nil
+          && message.richContent != nil
+      },
+      sortBy: [SortDescriptor(\.date, order: .reverse)]
+    )
+    descriptor.fetchLimit = 20
+
+    let decoder = JSONDecoder.bloomModel
+    guard
+      let messages = try? modelContext.fetch(descriptor),
+      let message = messages.first(where: { message in
+        message.richContent.flatMap { try? decoder.decode(SocketMessage.DetectedFood.self, from: $0) } != nil
+      }),
+      let dbID = message.dbID
+    else { return }
+
+    do {
+      // Through the view model, so the day's nutrition in Health is recalculated too.
+      if let log = try modelContext.fetchFoodItemLog(id: dbID) {
+        try await NutritionTrackingViewModel.shared.delete(modelContext: modelContext, foodItemLogs: [log])
+      }
+      message.dbID = nil
+      message.hasPerformedAction = false
+      try modelContext.save()
+    } catch {
+      TelemetryDeck.errorOccurred(
+        id: "ChatController.removeLastLoggedFood",
+        category: .thrownException,
+        message: error.localizedDescription
+      )
+    }
   }
 
   func autoLog(logWeight: SocketMessage.LogWeight) async throws -> String {

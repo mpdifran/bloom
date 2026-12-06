@@ -14,17 +14,23 @@ public extension SocketMessage {
     public let meal: Meal
     public let foodItemServings: [EstimateFoodCaloriesResponse.Serving]
     public let date: Date?
+    /// Bud is correcting the food it most recently logged in this conversation: the app removes
+    /// that entry and logs this one in its place. Only sent to clients at protocol version 2 or
+    /// later; older apps ignore the key.
+    public let replacesPrevious: Bool?
 
     public init(
       name: String,
       meal: Meal,
       foodItemServings: [EstimateFoodCaloriesResponse.Serving],
-      date: Date? = nil
+      date: Date? = nil,
+      replacesPrevious: Bool? = nil
     ) {
       self.name = name
       self.meal = meal
       self.foodItemServings = foodItemServings
       self.date = date
+      self.replacesPrevious = replacesPrevious
     }
   }
 }

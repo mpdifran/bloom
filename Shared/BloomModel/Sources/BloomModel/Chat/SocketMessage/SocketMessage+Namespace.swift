@@ -18,5 +18,14 @@ public extension SocketMessage {
   ///
   /// - 0 (absent): clients from before this existed. Must keep working indefinitely.
   /// - 1: can render ``SocketMessage/SourceRef``, so may be sent web search results.
-  static let currentProtocolVersion = 1
+  /// - 2: honours ``SocketMessage/DetectedFood/replacesPrevious``, so Bud may correct a food it
+  ///   logged by logging it again instead of adding a second entry.
+  static let currentProtocolVersion = 2
+
+  /// The first version that can render web search sources. Gate on this, never on
+  /// ``currentProtocolVersion``: that moves, and clients already in the wild declare older values.
+  static let sourcesProtocolVersion = 1
+
+  /// The first version that honours ``SocketMessage/DetectedFood/replacesPrevious``.
+  static let foodReplacementProtocolVersion = 2
 }

@@ -104,10 +104,10 @@ struct ChatDetectedFoodCell: View {
       loadMealIfLogged()
     }
     .onChange(of: dbID) { _, newValue in
-      // Bud's auto-log can finish after the card is on screen.
-      guard let newValue else { return }
+      // Bud's auto-log can finish after the card is on screen, and a later correction from Bud
+      // removes this card's entry and clears its ID.
       loggedID = newValue
-      hasAddedFood = true
+      hasAddedFood = newValue != nil
     }
   }
 }

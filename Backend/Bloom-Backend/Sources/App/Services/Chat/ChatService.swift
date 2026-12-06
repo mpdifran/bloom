@@ -302,8 +302,10 @@ private extension ChatService {
     // Web search is gated on the protocol version rather than the app version: a client that
     // declares version 1 can render the citations OpenAI requires web results to carry, and one
     // that declares nothing cannot. The feature flag is the second half of the gate.
-    let canRenderSources = (protocolVersion ?? 0) >= SocketMessage.currentProtocolVersion
-    let webSearchEnabled = application.webSearchEnabled && canRenderSources
+    let canRenderSources = (protocolVersion ?? 0) >= SocketMessage.sourcesProtocolVersion
+    // Tools are dropped once a request has used its tool calls, and search goes with them, so the
+    // prompt has to follow what is attached, not the flag.
+    let webSearchEnabled = application.webSearchEnabled && canRenderSources && shouldIncludeTools
 
     var tools = [OpenAIKit.Response.Tool]()
     if shouldIncludeTools {
@@ -357,7 +359,14 @@ private extension ChatService {
     // can search, cannot, and answers as though it had - confidently and without citations.
     if webSearchEnabled {
       instructions += "\n" + .Prompt.webSearch
+    } else {
+      instructions += "\n" + .Prompt.noWebSearch
     }
+
+    // Older clients log every food JSON as a new entry, so only clients that replace one may be
+    // told how to correct a food by sending it again.
+    let canReplaceFood = (protocolVersion ?? 0) >= SocketMessage.foodReplacementProtocolVersion
+    instructions += "\n" + (canReplaceFood ? .Prompt.foodCorrectionByReplacing : .Prompt.foodCorrectionInApp)
 
     if let languageInstruction = ChatLanguageInstruction.instruction(forLocaleTag: locale, interfaceTag: interfaceLocale) {
       instructions += "\n" + languageInstruction
@@ -703,7 +712,8 @@ private extension ChatService {
       name: arguments.name,
       meal: arguments.meal,
       foodItemServings: arguments.foodItems.map { $0.asServing() },
-      date: arguments.date
+      date: arguments.date,
+      replacesPrevious: arguments.replacesPrevious
     )
 
     return .detectedFood(food)
