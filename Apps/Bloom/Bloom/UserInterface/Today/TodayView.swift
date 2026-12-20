@@ -216,7 +216,7 @@ private extension TodayView {
   @ViewBuilder
   var yearInBloomSection: some View {
     HStack {
-      Image(.YIB_2025)
+      Image(.YIB_2026)
         .resizable()
         .scaledToFill()
         .frame(width: 90, height: 60)
