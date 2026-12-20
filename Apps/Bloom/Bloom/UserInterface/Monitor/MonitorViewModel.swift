@@ -110,6 +110,7 @@ final class MonitorViewModel {
   /// Recomputes the badge count and applies it to the app icon. The You tab and the
   /// monitor card read `badgeCount` directly.
   func updateBadges() {
+    forgetSeenStatesForRecoveredMonitors()
     badgeCount = unseenConcerningCount
     UNUserNotificationCenter.current().setBadgeCount(badgeCount)
   }
@@ -156,6 +157,14 @@ final class MonitorViewModel {
   }
 
   // MARK: - Private Helpers
+
+  /// A monitor back to Good starts fresh, so returning to a state the user saw before badges again.
+  /// Only Good counts: Unavailable is often a gap in the data, not a recovery.
+  private func forgetSeenStatesForRecoveredMonitors() {
+    for result in results where result.state == .good && seenMonitorStates[result.monitorType] != nil {
+      seenMonitorStates[result.monitorType] = nil
+    }
+  }
 
   private static func loadSeenStates() -> [MonitorType: MonitorStateValue] {
     let stored = UserDefaults.standard.dictionary(forKey: seenStatesKey) as? [String: String] ?? [:]
