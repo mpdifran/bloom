@@ -357,6 +357,8 @@ private extension RootView {
       } label: {
         Label("You", systemSymbol: .figure)
       }
+      // Leads people to the Monitor screen (pushed from You) when a monitor needs attention.
+      .badge(MonitorViewModel.shared.badgeCount)
       Tab(value: TabKind.workouts) {
         WorkoutsTabView()
       } label: {
@@ -384,6 +386,10 @@ private extension RootView {
       #endif
     }
     .tabBarMinimizeBehavior(.onScrollDown)
+    .task {
+      // Load cached monitor states at launch so the You tab badge shows before You is opened.
+      await MonitorViewModel.shared.loadCached()
+    }
     .tabViewBottomAccessory {
       ChatBudAccessoryView()
         .onTapGesture {

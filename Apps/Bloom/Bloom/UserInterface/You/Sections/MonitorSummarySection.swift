@@ -25,6 +25,11 @@ struct MonitorSummarySection: View {
       MiniMonitorCard(type: .sleep, state: viewModel.result(for: .sleep)?.state ?? .unavailable)
     }
     .cardContainer()
+    .overlay(alignment: .topTrailing) {
+      if viewModel.badgeCount > 0 {
+        badge
+      }
+    }
     .selectable()
     .onTapGesture {
       presentedNavigationDestination = MonitorView().asAny
@@ -34,6 +39,19 @@ struct MonitorSummarySection: View {
       await viewModel.loadCached()
       await viewModel.refreshIfNeeded()
     }
+  }
+
+  /// Matches the app icon and You tab badges; cleared once the Monitor screen is opened.
+  private var badge: some View {
+    Text(viewModel.badgeCount, format: .number)
+      .font(.caption2)
+      .bold()
+      .monospacedDigit()
+      .foregroundStyle(.white)
+      .frame(minWidth: 20, minHeight: 20)
+      .background(Capsule().fill(.red))
+      .offset(x: 6, y: -6)
+      .accessibilityLabel(Text("\(viewModel.badgeCount) monitors need attention"))
   }
 }
 

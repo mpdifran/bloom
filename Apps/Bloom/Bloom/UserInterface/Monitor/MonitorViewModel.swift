@@ -31,11 +31,22 @@ final class MonitorViewModel {
   /// Staleness threshold: 5 minutes
   private let stalenessInterval: TimeInterval = 5 * 60
 
-  /// Tracks the monitor states that were present when user last viewed the tab.
+  /// Tracks the monitor states that were present when the user last viewed the Monitor screen.
   /// Used to determine if there are "unseen" alerts that should show a badge.
-  private var seenMonitorStates: [MonitorType: MonitorStateValue] = [:]
+  /// Persisted so a badge the user has already cleared doesn't come back on the next launch.
+  private var seenMonitorStates: [MonitorType: MonitorStateValue] {
+    didSet { Self.saveSeenStates(seenMonitorStates) }
+  }
 
-  private init() { }
+  /// Number of unseen concerning monitors. Drives the app icon badge, the You tab badge,
+  /// and the badge on the monitor card on the You tab. Zero when badges are turned off.
+  private(set) var badgeCount = 0
+
+  private static let seenStatesKey = "monitor.badges.seenStates"
+
+  private init() {
+    seenMonitorStates = Self.loadSeenStates()
+  }
 
   // MARK: - Staleness
 
@@ -96,8 +107,10 @@ final class MonitorViewModel {
     }
   }
 
-  /// Updates badge count on tab and app icon based on current results
+  /// Recomputes the badge count and applies it to the app icon. The You tab and the
+  /// monitor card read `badgeCount` directly.
   func updateBadges() {
+    badgeCount = unseenConcerningCount
     UNUserNotificationCenter.current().setBadgeCount(badgeCount)
   }
 
@@ -111,8 +124,8 @@ final class MonitorViewModel {
 
   // MARK: - Computed Properties
 
-  /// Badge count for tab and app icon - only counts unseen concerning states
-  var badgeCount: Int {
+  /// Only counts unseen concerning states
+  private var unseenConcerningCount: Int {
     guard MonitorNotificationPreferences.shared.badgesEnabled else { return 0 }
     return results.filter { result in
       guard result.state.isConcerning else { return false }
@@ -143,6 +156,22 @@ final class MonitorViewModel {
   }
 
   // MARK: - Private Helpers
+
+  private static func loadSeenStates() -> [MonitorType: MonitorStateValue] {
+    let stored = UserDefaults.standard.dictionary(forKey: seenStatesKey) as? [String: String] ?? [:]
+    var states: [MonitorType: MonitorStateValue] = [:]
+    for (type, state) in stored {
+      if let type = MonitorType(rawValue: type), let state = MonitorStateValue(rawValue: state) {
+        states[type] = state
+      }
+    }
+    return states
+  }
+
+  private static func saveSeenStates(_ states: [MonitorType: MonitorStateValue]) {
+    let stored = Dictionary(uniqueKeysWithValues: states.map { ($0.key.rawValue, $0.value.rawValue) })
+    UserDefaults.standard.set(stored, forKey: seenStatesKey)
+  }
 
   /// Ensures all monitor types have a result, filling in unavailable placeholders.
   private func ensureAllMonitorTypes(_ results: [MonitorResult]) -> [MonitorResult] {
