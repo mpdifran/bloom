@@ -47,6 +47,13 @@ struct OnboardingHealthKitTreatmentView: View {
     .ignoresSafeArea(.all, edges: .top)
     .sensoryFeedback(.impact, trigger: didContinue)
     .shelf {
+      Text("If you agree to Bloom using your Health data this way, tap Continue. You can change what you share anytime in the Health app.")
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .horizontallyCentered()
+        .padding(.horizontal)
+
       AsyncButton {
         didContinue.toggle()
         if hasShownPermissionSheet {
@@ -119,8 +126,8 @@ private extension OnboardingHealthKitTreatmentView {
     .fixedSize(horizontal: false, vertical: true)
   }
 
-  /// What the user agrees to by continuing, which is recorded as their consent: keep every purpose,
-  /// and that AI analysis leaves the device, on this screen rather than only in the details sheet.
+  /// What "this way" refers to in the line above Continue, which is recorded as consent: keep every
+  /// purpose, and that AI analysis leaves the device, on this screen rather than only in the details sheet.
   var summarySection: some View {
     VStack(alignment: .leading, spacing: 16) {
       summaryRow(

@@ -60327,6 +60327,42 @@
           }
         }
       }
+    },
+    "If you agree to Bloom using your Health data this way, tap Continue. You can change what you share anytime in the Health app.": {
+      "comment": "Above the Continue button on the onboarding Health permission screen. Continuing is recorded as consent. 'Continue' must match the button's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du zustimmst, dass Bloom deine Health-Daten so verwendet, tippe auf „Weiter“. Du kannst in der Health-App jederzeit ändern, was du teilst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si aceptas que Bloom use tus datos de Salud de esta forma, toca Continuar. Puedes cambiar lo que compartes en cualquier momento en la app Salud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous acceptez que Bloom utilise vos données Santé de cette façon, touchez Continuer. Vous pouvez modifier à tout moment ce que vous partagez dans l’app Santé."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu acceptes que Bloom utilise tes données Santé de cette façon, touche Continuer. Tu peux modifier à tout moment ce que tu partages dans l’app Santé."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je ermee akkoord gaat dat Bloom je gezondheidsgegevens zo gebruikt, tik je op ‘Ga door’. Je kunt in de Gezondheid-app altijd wijzigen wat je deelt."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

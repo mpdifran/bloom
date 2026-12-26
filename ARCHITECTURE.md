@@ -1469,7 +1469,7 @@ which the current wire format cannot express.
 - **It leads with biological age.** The intro says what sharing Health data gets the user before the permission screen asks for it, and the result keeps that promise. The result comes after personal details because the calculation needs the birth year.
 - **Nothing may trap the user.** No Health access and no data look the same to the app, so the result screen has a "not enough data yet" state, and offers Continue after 8 seconds even if it is still calculating.
 - **`Step`'s raw value is stored** so people resume where they left off. A new step takes an unused number whatever its place in the order. 2 is retired.
-- **Continuing from the Health screen is recorded as consent.** No line on the screen says so, and age is checked on the next step, from the birth year. The screen's text has to name every purpose, and that AI analysis leaves the device. Change what it says and raise `healthDataConsentScreenVersion`.
+- **Continuing from the Health screen is recorded as consent.** The line above the button asks for it. Keep it friendly, but keep it. Age isn't part of it: the next step checks that, from the birth year. The screen's text has to name every purpose, and that AI analysis leaves the device. Change what it says and raise `healthDataConsentScreenVersion`.
 - **Funnel**: each step sends one "OB ..." signal when it appears (login sends "View Login" and "Did Log In"). "OB Bio Age Outcome" says only `calculated` or `notEnoughData`.
 
 ## Age Assurance
