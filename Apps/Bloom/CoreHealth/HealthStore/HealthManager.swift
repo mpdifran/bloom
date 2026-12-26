@@ -266,6 +266,19 @@ public extension HealthManager {
     await checkHeightFromHealthKit()
   }
 
+  /// Up to 3.3.2, a missing birthday was saved as the current year. That blocked onboarding with "You
+  /// must be at least 18", without the user having picked anything. Clears it for whoever is stuck.
+  func clearPlaceholderBirthYear() {
+    if Self.isPlaceholderBirthYear(birthYear) {
+      birthYear = 0
+    }
+  }
+
+  /// The placeholder was only ever written from 2026 on, and nobody born since can use Bloom before 2044.
+  nonisolated static func isPlaceholderBirthYear(_ year: Int) -> Bool {
+    year >= 2026
+  }
+
   func checkHeightFromHealthKit() async {
     if heightCM < 1 {
       let quantity = await HealthStoreFetcher.shared.fetchLatestSample(for: .height)?.quantity

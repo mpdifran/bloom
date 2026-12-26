@@ -89,6 +89,7 @@ struct OnboardingUserDetailsView: View {
       await advanceIndex()
     }
     .onAppear {
+      healthManager.clearPlaceholderBirthYear()
       TelemetryDeck.signal("OB User Details")
     }
   }
