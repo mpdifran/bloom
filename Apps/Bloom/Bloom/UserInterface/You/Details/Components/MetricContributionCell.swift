@@ -44,11 +44,11 @@ struct MetricContributionCell: View {
         .foregroundStyle(tintColor, tintColor.tertiary)
 
       VStack(alignment: .leading, spacing: 2) {
-        Text(contribution.metric.rawValue)
+        Text(contribution.metric.displayName)
           .bold()
           .fontDesign(.rounded)
 
-        Text(contribution.metric.category.rawValue)
+        Text(contribution.metric.category.displayName)
           .font(.caption)
           .foregroundStyle(.secondary)
       }

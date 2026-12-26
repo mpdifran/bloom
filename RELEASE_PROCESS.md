@@ -26,7 +26,7 @@ gh release create "X.X.X" --target <commit-sha> --title "X.X.X" --notes "<releas
 
 Increment the version by a **patch** (e.g., `3.1.4` → `3.1.5`). Always bump by patch — change it later if the scope of upcoming work warrants a minor or major version change.
 
-The version is controlled by `MARKETING_VERSION` in the Xcode project build settings (`Apps/Bloom/Bloom.xcodeproj`). This is the single source of truth — all targets inherit this value. Change it in one place in the Bloom target's build settings and all targets will pick it up.
+The version is controlled by `MARKETING_VERSION` in the Xcode project build settings (`Apps/Bloom/Bloom.xcodeproj`). In `project.pbxproj` it's set at the project level, once for each of the four build configurations: change all four together. Leave the entries at `1.0`, which belong to the tests.
 
 ### 3. Commit and Push
 

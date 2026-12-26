@@ -144,7 +144,10 @@ private extension OnboardingUserDetailsView {
         .padding(.horizontal)
         .transition(.move(edge: .leading))
 
-      Text("This helps me personalize your insights and make sure Bloom is the right fit.")
+      Text(showsBirthday
+        ? "I need your birth year to work out your biological age."
+        : "This helps me personalize your insights and make sure Bloom is the right fit."
+      )
         .padding(.horizontal)
         .secondaryOnboardingTextStyle()
         .foregroundStyle(.secondary)

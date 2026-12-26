@@ -79,6 +79,12 @@ private extension OnboardingLoginView {
       .bold()
       .fontDesign(.rounded)
 
+    Text("There’s no password to remember, and you can hide your email.")
+      .font(.subheadline)
+      .foregroundStyle(.secondary)
+      .multilineTextAlignment(.center)
+      .fixedSize(horizontal: false, vertical: true)
+
     SignInWithAppleButton(.continue,
       onRequest: { (request) in
         authorizationState = UUID().uuidString

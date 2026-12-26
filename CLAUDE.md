@@ -27,6 +27,14 @@ Bloom is a comprehensive health and wellness ecosystem consisting of:
 - **macOS App (Gardener)**: Admin tool for food item management and data verification
 - **Backend**: Vapor-based API with PostgreSQL, Redis, WebSocket support, and OpenAI integration
 
+## Branches, Builds & Deploys
+
+- Work lands on `develop`, the default branch. Never commit to `main`: `ff-develop-into-main.yml` fast-forwards it to `develop` daily (04:00 UTC, often starting hours late), and fails if the two diverge.
+- **A push to `main` ships.** Xcode Cloud archives the iOS/watchOS app and uploads it to TestFlight, and the backend deploys to Heroku, running new migrations as it starts (`Procfile`, `--auto-migrate`).
+- `localization.yml` runs on every push to `develop` and `main`: see "CI gates" in ARCHITECTURE.md. Nothing on GitHub compiles the app or runs its tests.
+- This repository is public. Don't add workflows for a self-hosted runner, which would run whatever a fork's pull request asks, and keep secrets and internal details out of commits.
+- Adding a capability takes two steps: enable it on the App ID in the developer portal, then add the entitlement. An entitlement the App ID lacks can fail the signed TestFlight build, though simulator builds still pass.
+
 ## Essential Commands
 
 ### iOS/watchOS Development
@@ -61,6 +69,7 @@ swift run   # Requires Redis: brew install redis && brew services start redis
 ### Testing
 - Run tests through Xcode (⌘U) or Xcode Cloud
 - Backend tests: `swift test` in Backend/Bloom-Backend directory
+- App tests from the command line: use the `Bloom` scheme. `Bloom [Dev]` builds the app, but can't run tests: `TEST_HOST` expects `Bloom.app`, and the Dev app is `Bloom [Dev].app`
 - **Note**: You may build the iOS app, from the command line (`xcodebuild` with the workspace) or through Xcode (e.g. rendering a preview), when you want to confirm a change compiles or looks right. You don't have to build after every change - the build is slow, so save it for changes where it's worth checking.
 - **Simulator against the local backend** (no Sign in with Apple needed):
   - Start Postgres (`brew services start postgresql@17`) and Redis, create `bloom-db-dev` once (`createdb bloom-db-dev`), then `swift run App serve --hostname 127.0.0.1 --port 8080` in Backend/Bloom-Backend. Migrations run on boot.
@@ -74,20 +83,22 @@ swift run   # Requires Redis: brew install redis && brew services start redis
 ## Architecture Highlights
 
 ### Data Flow
-1. **SwiftData Models**: Located in `DataContainer/Schema/` - local persistence layer
+1. **SwiftData Models**: Located in `DataContainer/SwiftData/Schema/` - local persistence layer. `Aliases/ModelTypaliases.swift` says which version of each model is current; never edit a shipped version
 2. **Shared Models**: `Shared/BloomModel/` - models shared between client and server
 3. **HealthKit Integration**: `CoreHealth/` framework handles all health data operations
-4. **Backend Communication**: Uses URLSession with custom endpoints in `Network/URLRequests/`
+4. **Backend Communication**: The `CoreNetwork/` framework: URLSession with endpoints in `URLRequests/URLRequest+Endpoints.swift`, and WebSockets for chat
 
 ### Key Architectural Decisions
-- **Modular Frameworks**: BloomFoundation (utilities), CoreHealth (HealthKit), DataContainer (SwiftData), ScreenControl (Family Controls)
+- **Modular Frameworks**: BloomFoundation (utilities), BloomUI (views shared with widgets), CoreHealth (HealthKit), CoreNetwork (API), DataContainer (SwiftData), ScreenControl (Family Controls)
 - **App Extensions**: DeviceActivityMonitor, DeviceActivityReport, ShieldAction, ShieldConfiguration for Screen Time features
-- **Strict Concurrency**: Swift 6 with complete concurrency checking enabled
-- **WebSocket Support**: Real-time communication for chat and live updates
+- **Strict Concurrency**: Swift 5 language mode with complete concurrency checking (`SWIFT_STRICT_CONCURRENCY = complete`)
+- **WebSocket Support**: Real-time communication for chat and live updates. Read `CHAT_ARCHITECTURE.md` before changing chat
+- **AI models**: a budget decision; see "AI Model Selection & Cost Control" in ARCHITECTURE.md before choosing or switching one
+- **Crash reporting**: goes to our own backend, not a third-party SDK. Gardener still uses BugSnag
 
 ### Important Patterns
 - **ViewModels**: Suffix with `ViewModel`, use `@Observable` macro
-- **Actors**: Model actors in `DataContainer/ModelActors/` for thread-safe data access
+- **Actors**: Model actors in `DataContainer/SwiftData/ModelActors/` for thread-safe data access
 - **Networking**: All API endpoints defined in `URLRequest+Endpoints.swift`
 - **Error Handling**: Consistent error types per module
 
@@ -97,6 +108,11 @@ swift run   # Requires Redis: brew install redis && brew services start redis
 - All HealthKit operations go through `HealthManager`
 - Use `CoreHealth` framework types, not raw HKTypes
 - Respect privacy - never log personal health data
+- Apple never says whether *read* access was granted, only that the sheet was answered. Don't wait for "authorized"; handle having no data
+
+### Permission Prompts & Onboarding
+- The button before a system permission prompt says "Continue" or "Next", never "Allow": App Review rejected 3.3 over an "Allow Access" button (guideline 5.1.1(iv)). Say why the data is needed in the text above it, and don't add a "Not now" that skips the system prompt.
+- Onboarding is `OnboardingRootViewTreatment`. See "Onboarding" in ARCHITECTURE.md before adding, moving or removing a step
 
 ### When Adding New Features
 1. Check if similar functionality exists in the codebase first
@@ -107,7 +123,7 @@ swift run   # Requires Redis: brew install redis && brew services start redis
 ### Configuration
 - Development/Production configs in `Configuration/` directory
 - API endpoints and keys configured via .xcconfig files
-- Backend config via environment variables (see docker-compose.yml)
+- Backend config via environment variables (see `Application+Keys.swift`)
 
 ### Common Pitfalls
 - Always use the workspace file, not individual xcodeproj files
@@ -128,7 +144,7 @@ swift run   # Requires Redis: brew install redis && brew services start redis
 - This is required for any preview in the app - don't forget it!
 
 ### ScrollView Guidelines
-- Use BloomScrollView for any scrollviews in the app. If the view is presented modally, and the chat bar is not visible, you can set showsChatBar to false. Otherwise the safe area will be inset at the bottom of the scroll view.
+- Use BloomScrollView for any scrollviews in the app. It adds padding on every edge; pass `padding:` to choose which.
 
 ### List View Development
 - Whenever you're building a cell in a list, use .cardContainer() to wrap it properly. You don't need to add padding, the view modifier will take care of that.

@@ -17,8 +17,8 @@ Architecture docs: [ARCHITECTURE.md](ARCHITECTURE.md) · [WATCH_ARCHITECTURE.md]
 
 ## Requirements
 
-- Xcode 16+, Swift 6 (strict concurrency enabled)
-- iOS 18.0+ / watchOS 11+
+- Xcode 26+, Swift 6 toolchain
+- iOS 26.0+ / watchOS 11+
 - Backend: Swift 6 toolchain, Docker (or local Postgres + Redis)
 
 ## Getting started
@@ -40,7 +40,6 @@ SwiftLint runs as part of the Xcode build.
 
 ```bash
 cd Backend/Bloom-Backend
-cp .env.example .env     # fill in values — see comments in the file
 docker-compose build
 docker-compose up app
 ```

@@ -1462,6 +1462,16 @@ predating the rename keep working. Remove it once they have all been rebuilt.
 Making this a genuine patch means distinguishing "absent" from "explicitly null" in the request,
 which the current wire format cannot express.
 
+## Onboarding
+
+`OnboardingRootViewTreatment` steps through: warm opening, personalization, biological age intro, Health permission, personal details, biological age result, goals, notifications, other permissions, login, finish. The older screens still in use are in `Onboarding/Control/`, along with several nothing shows any more.
+
+- **It leads with biological age.** The intro says what sharing Health data gets the user before the permission screen asks for it, and the result keeps that promise. The result comes after personal details because the calculation needs the birth year.
+- **Nothing may trap the user.** No Health access and no data look the same to the app, so the result screen has a "not enough data yet" state, and offers Continue after 8 seconds even if it is still calculating.
+- **`Step`'s raw value is stored** so people resume where they left off. A new step takes an unused number whatever its place in the order. 2 is retired.
+- **The Health screen is the consent record.** Its text has to name every purpose, and that AI analysis leaves the device. Change what it says and raise `healthDataConsentScreenVersion`.
+- **Funnel**: each step sends one "OB ..." signal when it appears (login sends "View Login" and "Did Log In"). "OB Bio Age Outcome" says only `calculated` or `notEnoughData`.
+
 ## Age Assurance
 
 Bloom is 18+. Two checks enforce it:
@@ -1469,7 +1479,7 @@ Bloom is 18+. Two checks enforce it:
 - **Birth year** (`OnboardingUserDetailsView`), for everyone. Skipped when Apple Health has an adult's birthday. It stays required because biological age and goals need it.
 - **Apple's Declared Age Range** (`requiresAdultAgeRange()` on `RootView`), at each launch, only where `isEligibleForAgeFeatures` says the law requires it (Texas SB 2420, California AB 1043). Someone reported as under 18 gets `AgeRestrictedView` instead of the app, whatever birth year they entered. No answer means the birth year decides.
 
-`AgeSignal` is never stored, logged, or sent to analytics, the backend or Bud: those laws limit what it may be used for. The API needs the `com.apple.developer.declared-age-range` entitlement, and can only be tried on a device (Settings > Developer > Sandbox Apple Account > Manage > Age Assurance).
+`AgeSignal` is never stored, logged, or sent to analytics, the backend or Bud: those laws limit what it may be used for. The API needs the `com.apple.developer.declared-age-range` entitlement. **It isn't in `Bloom.entitlements` yet**, because the Declared Age Range capability isn't enabled on the App IDs; until both are done the check never blocks anyone. It can only be tried on a device (Settings > Developer > Sandbox Apple Account > Manage > Age Assurance).
 
 ## Localization
 
@@ -1551,20 +1561,18 @@ cd Apps/Bloom && python3 Scripts/sync-fr-ca.py
 
 ### CI gates
 
-Three checks run on every push and PR to `main` and `develop` (`.github/workflows/localization.yml`).
+Four checks run on every push and PR to `main` and `develop` (`.github/workflows/localization.yml`).
 They're plain JSON checks over the catalogs — no Xcode, no simulator:
 
 | Script | Catches |
 |---|---|
 | `validate-localization.py` | Placeholder mismatches between a string and its translations (a `String(format:)` crash). Also runs as a build phase. |
+| `check-unlocalized-literals.py` | A literal shown on screen that never reaches a catalog. |
 | `check-localization-coverage.py` | A shipped string with no translation in de, es, fr, fr-CA or nl. |
 | `sync-fr-ca.py --check` | French moved on and fr-CA wasn't re-synced. |
 
-Coverage is measured against `Scripts/localization-baseline.json`, which records the gaps that
-already existed so the gate blocks *regressions* without demanding the backlog be cleared first. A
-string missing from the baseline fails CI. When you translate a baseline entry, re-run
-`check-localization-coverage.py --write-baseline` so the backlog only shrinks. Use `--strict` to see
-what full coverage would require.
+Coverage is absolute: there is no baseline of accepted gaps, so a new string ships with all five
+translations or CI fails.
 
 Coverage is deliberately not a build phase — failing a local build the moment someone types a new
 `Text("...")` would be miserable.

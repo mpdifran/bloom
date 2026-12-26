@@ -131,6 +131,10 @@ private extension OnboardingHealthKitTreatmentView {
   var summarySection: some View {
     VStack(alignment: .leading, spacing: 16) {
       summaryRow(
+        symbol: .gaugeWithDotsNeedle33percent,
+        text: "I’ll estimate your biological age from your heart, activity, sleep, and body data."
+      )
+      summaryRow(
         symbol: .chartLineUptrendXyaxis,
         text: "I’ll track your goals and trends, and save what you log, like weight, hydration, or meals."
       )

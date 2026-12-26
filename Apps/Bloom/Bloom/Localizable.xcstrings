@@ -59679,6 +59679,654 @@
           }
         }
       }
+    },
+    "How old is your body, really?": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie alt ist dein Körper wirklich?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué edad tiene tu cuerpo en realidad?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel âge a vraiment votre corps ?"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel âge a vraiment ton corps ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoe oud is je lichaam echt?"
+          }
+        }
+      }
+    },
+    "Your biological age can be higher or lower than your actual age. I’ll estimate yours from your health data, and show you what can bring it down.": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein biologisches Alter kann über oder unter deinem tatsächlichen Alter liegen. Ich schätze deins anhand deiner Gesundheitsdaten und zeige dir, was es senken kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu edad biológica puede ser mayor o menor que tu edad real. Calcularé una estimación con tus datos de salud y te mostraré qué puede reducirla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre âge biologique peut être supérieur ou inférieur à votre âge réel. J’estimerai le vôtre à partir de vos données de santé et je vous montrerai ce qui peut le faire baisser."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton âge biologique peut être supérieur ou inférieur à ton âge réel. J’estimerai le tien à partir de tes données de santé et je te montrerai ce qui peut le faire baisser."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je biologische leeftijd kan hoger of lager zijn dan je werkelijke leeftijd. Ik schat die van jou op basis van je gezondheidsgegevens en laat zien wat hem kan verlagen."
+          }
+        }
+      }
+    },
+    "Example": {
+      "comment": "Caption under a sample biological age, so nobody takes it for their own.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispiel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejemplo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exemple"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exemple"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbeeld"
+          }
+        }
+      }
+    },
+    "Heart: resting heart rate, cardio fitness, and recovery": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herz: Ruhepuls, Cardiofitness und Erholung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corazón: frecuencia en reposo, capacidad cardiorrespiratoria y recuperación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cœur : fréquence au repos, capacité cardio et récupération"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cœur : fréquence au repos, capacité cardio et récupération"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hart: hartslag in rust, cardioconditie en herstel"
+          }
+        }
+      }
+    },
+    "Activity: workouts, movement, and walking speed": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktivität: Trainings, Bewegung und Gehtempo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actividad: entrenamientos, movimiento y velocidad al caminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité : entraînements, mouvement et vitesse de marche"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité : entraînements, mouvement et vitesse de marche"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activiteit: work-outs, beweging en wandelsnelheid"
+          }
+        }
+      }
+    },
+    "Sleep: quality, length, and consistency": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlaf: Qualität, Dauer und Regelmäßigkeit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sueño: calidad, duración y regularidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sommeil : qualité, durée et régularité"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sommeil : qualité, durée et régularité"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slaap: kwaliteit, duur en regelmaat"
+          }
+        }
+      }
+    },
+    "I’ll estimate your biological age from your heart, activity, sleep, and body data.": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich schätze dein biologisches Alter anhand deiner Herz-, Aktivitäts-, Schlaf- und Körperdaten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimaré tu edad biológica con tus datos de corazón, actividad, sueño y cuerpo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’estimerai votre âge biologique à partir de vos données de cœur, d’activité, de sommeil et de corps."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’estimerai ton âge biologique à partir de tes données de cœur, d’activité, de sommeil et de corps."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik schat je biologische leeftijd op basis van je hart-, activiteits-, slaap- en lichaamsgegevens."
+          }
+        }
+      }
+    },
+    "I need your birth year to work out your biological age.": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich brauche dein Geburtsjahr, um dein biologisches Alter zu berechnen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesito tu año de nacimiento para calcular tu edad biológica."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’ai besoin de votre année de naissance pour calculer votre âge biologique."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’ai besoin de ton année de naissance pour calculer ton âge biologique."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik heb je geboortejaar nodig om je biologische leeftijd te berekenen."
+          }
+        }
+      }
+    },
+    "Working out your biological age...": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein biologisches Alter wird berechnet ..."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculando tu edad biológica..."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calcul de votre âge biologique..."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calcul de ton âge biologique..."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je biologische leeftijd wordt berekend..."
+          }
+        }
+      }
+    },
+    "Your Biological Age": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein biologisches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu edad biológica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre âge biologique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton âge biologique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je biologische leeftijd"
+          }
+        }
+      }
+    },
+    "This is an early estimate from the data I have so far. It gets more accurate as more comes in.": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist eine erste Schätzung anhand der bisherigen Daten. Sie wird genauer, je mehr dazukommen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es una primera estimación con los datos que tengo hasta ahora. Será más precisa a medida que lleguen más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C’est une première estimation à partir des données dont je dispose. Elle gagnera en précision à mesure que d’autres arriveront."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C’est une première estimation à partir des données dont je dispose. Elle gagnera en précision à mesure que d’autres arriveront."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is een eerste schatting op basis van de gegevens die ik nu heb. Hij wordt nauwkeuriger naarmate er meer binnenkomen."
+          }
+        }
+      }
+    },
+    "Younger than your actual age. Nice work!": {
+      "comment": "Onboarding, under the user's biological age when it is lower than their actual age.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jünger als dein tatsächliches Alter. Gut gemacht!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menor que tu edad real. ¡Buen trabajo!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus jeune que votre âge réel. Bravo !"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus jeune que ton âge réel. Bravo !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jonger dan je werkelijke leeftijd. Goed bezig!"
+          }
+        }
+      }
+    },
+    "Let’s work on bringing that down": {
+      "comment": "Onboarding, under the user's biological age when it is higher than their actual age.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass uns daran arbeiten, es zu senken"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vamos a trabajar para reducirla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travaillons ensemble à le faire baisser"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travaillons ensemble à le faire baisser"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laten we werken aan een lagere leeftijd"
+          }
+        }
+      }
+    },
+    "Right in step with your actual age": {
+      "comment": "Onboarding, under the user's biological age when it equals their actual age.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genau auf dem Stand deines tatsächlichen Alters"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual que tu edad real"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exactement comme votre âge réel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exactement comme ton âge réel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precies gelijk aan je werkelijke leeftijd"
+          }
+        }
+      }
+    },
+    "Your biological age is on its way": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein biologisches Alter kommt bald"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu edad biológica está en camino"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre âge biologique arrive bientôt"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton âge biologique arrive bientôt"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je biologische leeftijd komt eraan"
+          }
+        }
+      }
+    },
+    "I don’t have enough health data to estimate it yet. As your sleep, workouts, and heart data come in, I’ll show it in the app.": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich habe noch nicht genug Gesundheitsdaten für eine Schätzung. Sobald Schlaf-, Trainings- und Herzdaten eintreffen, zeige ich es dir in der App."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no tengo suficientes datos de salud para estimarla. Cuando lleguen tus datos de sueño, entrenamientos y corazón, te la mostraré en la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je n’ai pas encore assez de données de santé pour l’estimer. Dès que vos données de sommeil, d’entraînement et de cœur arriveront, je l’afficherai dans l’app."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je n’ai pas encore assez de données de santé pour l’estimer. Dès que tes données de sommeil, d’entraînement et de cœur arriveront, je l’afficherai dans l’app."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik heb nog niet genoeg gezondheidsgegevens voor een schatting. Zodra je slaap-, work-out- en hartgegevens binnenkomen, laat ik hem in de app zien."
+          }
+        }
+      }
+    },
+    "You can change what you share with Bloom at any time in the Health app.": {
+      "comment": "Onboarding, on the biological age screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst in der Health-App jederzeit ändern, was du mit Bloom teilst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cambiar lo que compartes con Bloom en cualquier momento en la app Salud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez modifier à tout moment ce que vous partagez avec Bloom dans l’app Santé."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu peux modifier à tout moment ce que tu partages avec Bloom dans l’app Santé."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt in de Gezondheid-app altijd wijzigen wat je met Bloom deelt."
+          }
+        }
+      }
+    },
+    "There’s no password to remember, and you can hide your email.": {
+      "comment": "Above the Sign in with Apple button.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du brauchst dir kein Passwort zu merken und kannst deine E-Mail-Adresse verbergen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tienes que recordar ninguna contraseña y puedes ocultar tu correo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun mot de passe à retenir, et vous pouvez masquer votre adresse e-mail."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun mot de passe à retenir, et tu peux masquer ton adresse courriel."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hoeft geen wachtwoord te onthouden en je kunt je e-mailadres verbergen."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

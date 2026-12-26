@@ -19,11 +19,11 @@ struct MissingMetricCell: View {
         .foregroundStyle(.tint, .tint.tertiary)
 
       VStack(alignment: .leading, spacing: 2) {
-        Text(metric.rawValue)
+        Text(metric.displayName)
           .bold()
           .fontDesign(.rounded)
 
-        Text(metric.category.rawValue)
+        Text(metric.category.displayName)
           .font(.caption)
           .foregroundStyle(.secondary)
       }
