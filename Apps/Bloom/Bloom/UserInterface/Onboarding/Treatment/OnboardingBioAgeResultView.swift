@@ -41,7 +41,7 @@ struct OnboardingBioAgeResultView: View {
       }
     }
     .removeScrollEdgeEffect(shouldHide: phase.isNotEnoughData)
-    // Its picture runs up behind the status bar.
+    // Its scenery runs up behind the status bar.
     .ignoresSafeArea(.all, edges: phase.isNotEnoughData ? .top : [])
     .animation(.default, value: phase.name)
     .sensoryFeedback(.success, trigger: shownBioAge)
@@ -202,14 +202,16 @@ private extension OnboardingBioAgeResultView {
   }
 
   var notEnoughDataSection: some View {
-    VStack(spacing: 24) {
-      Image(.budLounging)
+    ZStack {
+      Image(.eveningScenery)
         .resizable()
         .scaledToFit()
         .parallaxOverscroll()
-        .accessibilityHidden(true)
+        .zStackAlignment(.top)
 
       VStack(spacing: 20) {
+        BudImage(.budSmoothie, dimension: 200)
+
         Text("Your biological age is on its way")
           .primaryOnboardingTextStyle()
 
@@ -224,6 +226,7 @@ private extension OnboardingBioAgeResultView {
       .fixedSize(horizontal: false, vertical: true)
       .horizontallyCentered()
       .padding(.horizontal)
+      .padding(.top, 120)
     }
   }
 
