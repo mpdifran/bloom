@@ -24,25 +24,24 @@ struct OnboardingBioAgeResultView: View {
   @State private var didContinue = false
 
   var body: some View {
-    BloomScrollView(padding: .bottom) {
-      switch phase {
-      case .calculating:
-        calculatingSection
-          .padding(.horizontal)
-          .padding(.top, 56)
-      case .calculated(let result):
-        VStack(spacing: 20) {
-          resultSection(result)
+    BloomScrollView {
+      VStack(spacing: 20) {
+        // Stays put while the words under him change, unless there's an age to show instead.
+        if !phase.isCalculated {
+          BudImage(.budThinking, dimension: 200)
         }
-        .padding(.horizontal)
-        .padding(.top, 56)
-      case .notEnoughData:
-        notEnoughDataSection
+
+        switch phase {
+        case .calculating:
+          calculatingSection
+        case .calculated(let result):
+          resultSection(result)
+        case .notEnoughData:
+          notEnoughDataSection
+        }
       }
+      .padding(.top, 40)
     }
-    .removeScrollEdgeEffect(shouldHide: phase.isNotEnoughData)
-    // Its scenery runs up behind the status bar.
-    .ignoresSafeArea(.all, edges: phase.isNotEnoughData ? .top : [])
     .animation(.default, value: phase.name)
     .sensoryFeedback(.success, trigger: shownBioAge)
     .sensoryFeedback(.impact, trigger: didContinue)
@@ -91,8 +90,8 @@ private extension OnboardingBioAgeResultView {
       return false
     }
 
-    var isNotEnoughData: Bool {
-      if case .notEnoughData = self { return true }
+    var isCalculated: Bool {
+      if case .calculated = self { return true }
       return false
     }
   }
@@ -127,7 +126,6 @@ private extension OnboardingBioAgeResultView {
 
   var calculatingSection: some View {
     VStack(spacing: 20) {
-      BudImage(.budThinking, dimension: 200)
       ProgressView()
         .controlSize(.large)
       Text("Working out your biological age...")
@@ -202,32 +200,21 @@ private extension OnboardingBioAgeResultView {
   }
 
   var notEnoughDataSection: some View {
-    ZStack {
-      Image(.eveningScenery)
-        .resizable()
-        .scaledToFit()
-        .parallaxOverscroll()
-        .zStackAlignment(.top)
+    VStack(spacing: 20) {
+      Text("Your biological age is on its way")
+        .primaryOnboardingTextStyle()
 
-      VStack(spacing: 20) {
-        BudImage(.budSmoothie, dimension: 200)
+      Text("I don’t have enough health data to estimate it yet. As your sleep, workouts, and heart data come in, I’ll show it in the app.")
+        .secondaryOnboardingTextStyle()
 
-        Text("Your biological age is on its way")
-          .primaryOnboardingTextStyle()
-
-        Text("I don’t have enough health data to estimate it yet. As your sleep, workouts, and heart data come in, I’ll show it in the app.")
-          .secondaryOnboardingTextStyle()
-
-        Text("You can change what you share with Bloom at any time in the Health app.")
-          .font(.subheadline)
-          .foregroundStyle(.secondary)
-      }
-      .multilineTextAlignment(.center)
-      .fixedSize(horizontal: false, vertical: true)
-      .horizontallyCentered()
-      .padding(.horizontal)
-      .padding(.top, 120)
+      Text("You can change what you share with Bloom at any time in the Health app.")
+        .font(.subheadline)
+        .foregroundStyle(.secondary)
     }
+    .multilineTextAlignment(.center)
+    .fixedSize(horizontal: false, vertical: true)
+    .horizontallyCentered()
+    .transition(.opacity)
   }
 
   /// The two biggest factors that pass `isIncluded`, the biggest first.
