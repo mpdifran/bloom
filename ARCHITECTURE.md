@@ -1462,6 +1462,15 @@ predating the rename keep working. Remove it once they have all been rebuilt.
 Making this a genuine patch means distinguishing "absent" from "explicitly null" in the request,
 which the current wire format cannot express.
 
+## Age Assurance
+
+Bloom is 18+. Two checks enforce it:
+
+- **Birth year** (`OnboardingUserDetailsView`), for everyone. Skipped when Apple Health has an adult's birthday. It stays required because biological age and goals need it.
+- **Apple's Declared Age Range** (`requiresAdultAgeRange()` on `RootView`), at each launch, only where `isEligibleForAgeFeatures` says the law requires it (Texas SB 2420, California AB 1043). Someone reported as under 18 gets `AgeRestrictedView` instead of the app, whatever birth year they entered. No answer means the birth year decides.
+
+`AgeSignal` is never stored, logged, or sent to analytics, the backend or Bud: those laws limit what it may be used for. The API needs the `com.apple.developer.declared-age-range` entitlement, and can only be tried on a device (Settings > Developer > Sandbox Apple Account > Manage > Age Assurance).
+
 ## Localization
 
 The app localizes through **String Catalogs** (`Localizable.xcstrings`), one per target that owns

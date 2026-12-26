@@ -17,6 +17,10 @@ struct OnboardingUserDetailsView: View {
 
   @State private var index = 0
   @State private var onContinueToggle = false
+  /// Skips the birthday when Apple Health already gave us an adult's. Decided once, so the fields
+  /// don't disappear while someone is correcting them.
+  @State private var showsBirthday = HealthManager.shared.healthStore.birthday() == nil
+    || HealthManager.shared.age() < AgeSignal.minimumAge
 
   @FocusState private var isFocused: Bool
 
@@ -106,19 +110,21 @@ private extension OnboardingUserDetailsView {
   }
 
   var cannotContinue: Bool {
-    let birthYear = healthManager.birthYear
-    guard birthYear > 0 else { return true }
-    let currentYear = Calendar.current.component(.year, from: .now)
-    let age = currentYear - birthYear
-    return age < 18
+    healthManager.birthYear == 0 || isUnderage
+  }
+
+  var isUnderage: Bool {
+    healthManager.birthYear > 0 && healthManager.age() < AgeSignal.minimumAge
   }
 
   var statusText: String? {
-    let birthYear = healthManager.birthYear
-    guard birthYear > 0 else { return nil }
-    let currentYear = Calendar.current.component(.year, from: .now)
-    let age = currentYear - birthYear
-    if age < 18 {
+    if healthManager.birthYear == 0 {
+      return String(
+        localized: "Choose your birth year to continue.",
+        comment: "Shown during onboarding above a disabled Continue button until a birth year is picked."
+      )
+    }
+    if isUnderage {
       return String(
         localized: "You must be at least 18 years old to use Bloom.",
         comment: "Shown during onboarding when the entered birth year makes the user under 18."
@@ -154,33 +160,38 @@ private extension OnboardingUserDetailsView {
 
     if index >= 3 {
       VStack {
-        LabeledContent("Birth Month (Optional)") {
-          Picker("", selection: $healthManager.birthMonth) {
-            Text("Not Set").tag(0)
-            ForEach(1...12, id: \.self) { month in
-              Text(Calendar.current.monthSymbols[month - 1]).tag(month)
+        if showsBirthday {
+          LabeledContent("Birth Month (Optional)") {
+            Picker("", selection: $healthManager.birthMonth) {
+              Text("Not Set").tag(0)
+              ForEach(1...12, id: \.self) { month in
+                Text(Calendar.current.monthSymbols[month - 1]).tag(month)
+              }
             }
+            .pickerStyle(.menu)
           }
-          .pickerStyle(.menu)
-        }
-        .bold()
-        .frame(height: 40)
+          .bold()
+          .frame(height: 40)
 
-        Divider()
+          Divider()
 
-        LabeledContent("Birth Year") {
-          Picker("", selection: $healthManager.birthYear) {
-            ForEach((1924...Calendar.current.component(.year, from: .now)).reversed(), id: \.self) { year in
-              Text(String(year))
-                .tag(year)
+          LabeledContent("Birth Year") {
+            Picker("", selection: $healthManager.birthYear) {
+              if healthManager.birthYear == 0 {
+                Text("Not Set").tag(0)
+              }
+              ForEach((1924...Calendar.current.component(.year, from: .now)).reversed(), id: \.self) { year in
+                Text(String(year))
+                  .tag(year)
+              }
             }
+            .pickerStyle(.menu)
           }
-          .pickerStyle(.menu)
-        }
-        .bold()
-        .frame(height: 40)
+          .bold()
+          .frame(height: 40)
 
-        Divider()
+          Divider()
+        }
 
         LabeledContent("Sex") {
           Picker("", selection: $healthManager.sexKind) {

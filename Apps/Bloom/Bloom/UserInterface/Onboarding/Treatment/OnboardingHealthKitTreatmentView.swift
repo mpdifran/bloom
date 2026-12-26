@@ -22,7 +22,7 @@ struct OnboardingHealthKitTreatmentView: View {
   @State private var isWaitingForPermissionSheet = false
   @State private var hasShownPermissionSheet = false
   @State private var didContinue = false
-  @State private var index = 0
+  @State private var presentedSheet: AnyView?
   @State private var error: Error?
 
   var body: some View {
@@ -34,26 +34,21 @@ struct OnboardingHealthKitTreatmentView: View {
           .parallaxOverscroll()
           .zStackAlignment(.top)
 
-
         VStack(spacing: 20) {
           BudImage(.budHealthApp, dimension: 200)
           explanationSection
-
-          detailsSection
+          summarySection
         }
         .padding(.horizontal)
-        .padding(.top, 160)
+        .padding(.top, 120)
       }
     }
     .removeScrollEdgeEffect(shouldHide: true)
     .ignoresSafeArea(.all, edges: .top)
-    .animation(.default, value: index)
-    .sensoryFeedback(.selection, trigger: index)
     .sensoryFeedback(.impact, trigger: didContinue)
-    .shelf(isVisible: index >= 5) {
+    .shelf {
       Text("I confirm I’m the age of majority where I live and consent to Bloom reading and writing my Health app data for the purposes described above.")
         .font(.caption)
-        .bold()
         .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
         .horizontallyCentered()
@@ -62,6 +57,7 @@ struct OnboardingHealthKitTreatmentView: View {
       AsyncButton {
         didContinue.toggle()
         if hasShownPermissionSheet {
+          // The sheet failed, and has already said so. Don't trap the user here.
           await onContinue()
         } else {
           await recordOptIn()
@@ -82,12 +78,10 @@ struct OnboardingHealthKitTreatmentView: View {
       }
       .buttonStyle(.primary)
 
-      privacyEmailView
+      linksSection
     }
     .alert(error: $error)
-    .task {
-      await advanceIndex()
-    }
+    .sheet($presentedSheet)
     .onAppear {
       TelemetryDeck.signal("OB HealthKit")
     }
@@ -97,102 +91,89 @@ struct OnboardingHealthKitTreatmentView: View {
       readTypes: HealthPermissionChecker.shared.readTypes(),
       trigger: healthPermissionTrigger
     ) { result in
-
-      MainTask {
-        isWaitingForPermissionSheet = false
-      }
-
-      switch result {
-      case .success:
-        break
-      case .failure(let error):
-        MainTask {
+      Task { @MainActor in
+        switch result {
+        case .success:
+          // Success only means the sheet was answered. Apple hides which types were allowed, so
+          // don't check: waiting for "authorized" once left people stuck here.
+          await onContinue()
+        case .failure(let error):
           self.error = error
         }
+        isWaitingForPermissionSheet = false
       }
     }
   }
 }
 
-extension OnboardingHealthKitTreatmentView {
+private extension OnboardingHealthKitTreatmentView {
 
-  func advanceIndex() async {
-    await Delay(800)
-    index += 1
-    await Delay(1000)
-    index += 1
-    await Delay(300)
-    index += 1
-    await Delay(300)
-    index += 1
-    await Delay(500)
-    withAnimation {
-      index += 1
+  var explanationSection: some View {
+    VStack(alignment: .leading, spacing: 16) {
+      HStack {
+        Image(.healthAppIcon)
+          .resizable()
+          .frame(square: 40)
+        Text("Your Data, Your Choice")
+          .primaryOnboardingTextStyle()
+        Spacer()
+      }
+
+      Text(explanationText)
+        .secondaryOnboardingTextStyle()
+        .multilineTextAlignment(.leading)
+    }
+    .fixedSize(horizontal: false, vertical: true)
+  }
+
+  /// What the consent below refers to as "the purposes described above": keep every purpose, and
+  /// that AI analysis leaves the device, on this screen rather than only in the details sheet.
+  var summarySection: some View {
+    VStack(alignment: .leading, spacing: 16) {
+      summaryRow(
+        symbol: .chartLineUptrendXyaxis,
+        text: "I’ll track your goals and trends, and save what you log, like weight, hydration, or meals."
+      )
+      summaryRow(
+        symbol: .heartFill,
+        text: "I analyze your Personal Data on your device by default."
+      )
+      summaryRow(
+        symbol: .brainFill,
+        text: "If you subscribe to Bloom Plus, I’ll securely send your data to our servers only when needed for AI analysis. Your data is never used to train AI models."
+      )
+    }
+    .horizontalAlignment(.leading)
+    .cardContainer()
+  }
+
+  func summaryRow(symbol: SFSymbol, text: LocalizedStringKey) -> some View {
+    HStack(alignment: .firstTextBaseline, spacing: 12) {
+      Image(systemSymbol: symbol)
+        .foregroundStyle(.tint)
+        .frame(width: 24)
+      Text(text)
+        .fontDesign(.rounded)
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
     }
   }
 
-  var privacyEmailView: some View {
+  var linksSection: some View {
     HStack {
       Link("Privacy Policy", destination: .privacyPolicy)
         .bold()
         .frame(height: 40)
         .horizontallyCentered()
 
-      Link("Questions? Email Us!", destination: .emailBloom(subject: "Privacy Questions"))
-        .bold()
-        .frame(height: 40)
-        .horizontallyCentered()
+      Button("Learn More") {
+        presentedSheet = HealthDataPrivacyDetailsView().asAny
+      }
+      .bold()
+      .frame(height: 40)
+      .horizontallyCentered()
     }
     .font(.subheadline)
-  }
-
-  @ViewBuilder
-  var explanationSection: some View {
-    VStack(alignment: .leading, spacing: 16) {
-      if index >= 1 {
-        HStack {
-          Image(.healthAppIcon)
-            .resizable()
-            .frame(square: 40)
-          Text("Your Data, Your Choice")
-            .primaryOnboardingTextStyle()
-          Spacer()
-        }
-
-        Text(explanationText)
-          .secondaryOnboardingTextStyle()
-          .multilineTextAlignment(.leading)
-      }
-    }
-    .fixedSize(horizontal: false, vertical: true)
-  }
-
-  var detailsSection: some View {
-    VStack {
-      if index >= 2 {
-        PrivacyDetailCard(
-          symbol: .trophyFill,
-          title: "Set and Track Goals",
-          detail: "Set goals for the metrics you care about and stay on track over time."
-        )
-      }
-
-      if index >= 3 {
-        PrivacyDetailCard(
-          symbol: .chartLineUptrendXyaxis,
-          title: "Charts and Visualizations",
-          detail: "I’ll help you visualize your health trends and show typical ranges for context."
-        )
-      }
-
-      if index >= 4 {
-        PrivacyDetailCard(
-          symbol: .squareAndArrowDownOnSquareFill,
-          title: "Writing Data",
-          detail: "Bloom can help record things like weight, hydration, or what you eat."
-        )
-      }
-    }
   }
 }
 
@@ -244,7 +225,7 @@ private extension OnboardingHealthKitTreatmentView {
   func recordOptIn() async {
     await ConsentManager.shared.recordConsent(
       healthData: true,
-      healthDataConsentScreenVersion: "OnboardingHealthKitView.v1"
+      healthDataConsentScreenVersion: "OnboardingHealthKitView.v2"
     )
     ConsentManager.shared.markConsentAsChecked()
   }

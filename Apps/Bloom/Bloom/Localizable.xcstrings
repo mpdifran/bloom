@@ -2496,6 +2496,150 @@
         }
       }
     },
+    "Bloom is for adults": {
+      "comment": "Title shown instead of the app when Apple reports that the person is under 18.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom ist für Erwachsene"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom es para adultos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom est réservé aux adultes"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom est réservé aux adultes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom is voor volwassenen"
+          }
+        }
+      }
+    },
+    "Choose your birth year to continue.": {
+      "comment": "Shown during onboarding above a disabled Continue button until a birth year is picked.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle dein Geburtsjahr, um fortzufahren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige tu año de nacimiento para continuar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez votre année de naissance pour continuer."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis ton année de naissance pour continuer."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies je geboortejaar om door te gaan."
+          }
+        }
+      }
+    },
+    "I’ll track your goals and trends, and save what you log, like weight, hydration, or meals.": {
+      "comment": "Purpose line on the onboarding Health permission screen. Spoken by Bud, the app's mascot.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich behalte deine Ziele und Trends im Blick und speichere, was du einträgst, zum Beispiel Gewicht, Flüssigkeit oder Mahlzeiten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigo tus objetivos y tendencias, y guardo lo que registras, como el peso, la hidratación o las comidas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je suis vos objectifs et vos tendances, et j’enregistre ce que vous saisissez, comme le poids, l’hydratation ou les repas."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je suis tes objectifs et tes tendances, et j’enregistre ce que tu saisis, comme le poids, l’hydratation ou les repas."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik volg je doelen en trends en bewaar wat je bijhoudt, zoals gewicht, vochtinname of maaltijden."
+          }
+        }
+      }
+    },
+    "Your Apple Account says you’re under 18, so you can’t use Bloom yet. If that’s wrong, update your age range in Settings and check again.": {
+      "comment": "Shown instead of the app when Apple reports that the person is under 18. Settings is the iPhone's Settings app.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laut deinem Apple Account bist du unter 18 und kannst Bloom noch nicht nutzen. Falls das nicht stimmt, ändere deine Altersspanne in den Einstellungen und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según tu cuenta de Apple, tienes menos de 18 años, así que todavía no puedes usar Bloom. Si no es correcto, actualiza tu rango de edad en Ajustes y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D’après votre compte Apple, vous avez moins de 18 ans et ne pouvez pas encore utiliser Bloom. Si c’est une erreur, modifiez votre tranche d’âge dans Réglages, puis réessayez."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D’après ton compte Apple, tu as moins de 18 ans et ne peux pas encore utiliser Bloom. Si c’est une erreur, modifie ta tranche d’âge dans Réglages, puis réessaie."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgens je Apple Account ben je jonger dan 18, dus je kunt Bloom nog niet gebruiken. Klopt dat niet? Pas je leeftijdscategorie aan in Instellingen en probeer het opnieuw."
+          }
+        }
+      }
+    },
     "• 4 or more drinks within a few hours": {
       "localizations": {
         "de": {

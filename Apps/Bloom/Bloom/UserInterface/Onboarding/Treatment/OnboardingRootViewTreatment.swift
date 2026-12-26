@@ -9,23 +9,28 @@ import SwiftUI
 import CoreHealth
 
 extension OnboardingRootViewTreatment {
+  /// The raw value is stored, so someone who updates partway through onboarding resumes where they
+  /// were. 2 was the separate privacy screen, now part of `healthKit`: don't reuse it.
   enum Step: Int, CaseIterable {
-    case warmOpening
-    case personalization
-    case trust
-    case healthKit
-    case personalDetails
-    case goalSetup
-    case notifications
-    case otherPermissions
-    case login
-    case finish
+    case warmOpening = 0
+    case personalization = 1
+    case healthKit = 3
+    case personalDetails = 4
+    case goalSetup = 5
+    case notifications = 6
+    case otherPermissions = 7
+    case login = 8
+    case finish = 9
+
+    init(storedValue: Int) {
+      self = storedValue == 2 ? .healthKit : Step(rawValue: storedValue) ?? .warmOpening
+    }
 
     var stepNumber: Int? {
       switch self {
       case .warmOpening: return 1
       case .personalization: return 2
-      case .trust, .healthKit: return 3
+      case .healthKit: return 3
       case .personalDetails: return 4
       case .goalSetup: return 5
       case .notifications, .otherPermissions: return 6
@@ -50,7 +55,7 @@ struct OnboardingRootViewTreatment: View {
   @Environment(\.dismiss) private var dismiss
 
   var step: Step {
-    Step(rawValue: currentStepRawValue) ?? .warmOpening
+    Step(storedValue: currentStepRawValue)
   }
 
   var body: some View {
@@ -64,10 +69,6 @@ struct OnboardingRootViewTreatment: View {
       case .personalization:
         OnboardingPersonalizationView(isYes: wasYesInWarmingStep) { (focus) in
           self.personalizationFocusRawValue = focus?.rawValue
-          setStep(.trust)
-        }
-      case .trust:
-        OnboardingTrustView {
           setStep(.healthKit)
         }
       case .healthKit:

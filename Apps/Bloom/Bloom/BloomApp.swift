@@ -64,6 +64,7 @@ struct BloomApp: App {
   var body: some Scene {
     WindowGroup {
       RootView()
+        .requiresAdultAgeRange()
         .tint(.accent)
         .onForeground {
           NutritionTrackingViewModel.shared.updateMealForCurrentTime()

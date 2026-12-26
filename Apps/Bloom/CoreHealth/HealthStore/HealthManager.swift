@@ -261,8 +261,6 @@ public extension HealthManager {
       if let month = components.month {
         birthMonth = month
       }
-    } else if birthYear == 0 {
-      birthYear = Calendar.current.component(.year, from: .now)
     }
 
     await checkHeightFromHealthKit()
