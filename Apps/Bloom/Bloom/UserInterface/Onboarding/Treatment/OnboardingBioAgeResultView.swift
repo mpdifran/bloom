@@ -22,13 +22,19 @@ struct OnboardingBioAgeResultView: View {
   @State private var shownBioAge: Double?
   @State private var isTakingLong = false
   @State private var didContinue = false
+  /// Where the meter is while there's no age yet, in years either side of the middle.
+  @State private var bounceOffset = 0.0
+
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
     BloomScrollView {
       VStack(spacing: 20) {
-        // Stays put while the words under him change, unless there's an age to show instead.
-        if !phase.isCalculated {
+        // One meter for both, so it settles from bouncing about onto the age.
+        if phase.isNotEnoughData {
           BudImage(.budThinking, dimension: 200)
+        } else {
+          meterSection
         }
 
         switch phase {
@@ -58,6 +64,9 @@ struct OnboardingBioAgeResultView: View {
     }
     .task {
       await calculate()
+    }
+    .task {
+      await bounceMeter()
     }
     .task {
       await Delay(8000)
@@ -90,16 +99,22 @@ private extension OnboardingBioAgeResultView {
       return false
     }
 
-    var isCalculated: Bool {
-      if case .calculated = self { return true }
+    var isNotEnoughData: Bool {
+      if case .notEnoughData = self { return true }
       return false
+    }
+
+    var result: BiologicalAgeResult? {
+      if case .calculated(let result) = self { return result }
+      return nil
     }
   }
 
   func calculate() async {
     let calculator = BiologicalAgeCalculator.shared
 
-    async let minimumWait: Void = Delay(1500)
+    // Long enough to see the meter bounce.
+    async let minimumWait: Void = Delay(2500)
     // Refreshing does nothing until the stored result has been loaded.
     await calculator.loadLatestResult()
     // Forced, as an earlier result may predate the birth year or the Health data just shared.
@@ -120,14 +135,45 @@ private extension OnboardingBioAgeResultView {
     await Delay(300)
     shownBioAge = result?.biologicalAge
   }
+
+  func bounceMeter() async {
+    guard !reduceMotion else { return }
+
+    var side = -1.0
+    while phase.isCalculating, !Task.isCancelled {
+      bounceOffset = side * .random(in: 2...9)
+      side *= -1
+      await Delay(550)
+    }
+  }
 }
 
 private extension OnboardingBioAgeResultView {
 
+  var meterSection: some View {
+    VStack(spacing: 8) {
+      Text("Your Biological Age")
+        .secondaryOnboardingTextStyle()
+        .foregroundStyle(.secondary)
+
+      BiologicalAgeMeter(
+        chronologicalAge: phase.result?.actualAge ?? 0,
+        biologicalAge: phase.isCalculating ? bounceOffset : shownBioAge,
+        centerContentKind: phase.isCalculating ? .thinking : .bioAge
+      )
+      .frame(square: 240)
+      .accessibilityHidden(phase.isCalculating)
+    }
+    .horizontallyCentered()
+    .transition(.opacity)
+  }
+
   var calculatingSection: some View {
     VStack(spacing: 20) {
-      ProgressView()
-        .controlSize(.large)
+      if reduceMotion {
+        ProgressView()
+          .controlSize(.large)
+      }
       Text("Working out your biological age...")
         .secondaryOnboardingTextStyle()
         .multilineTextAlignment(.center)
@@ -139,16 +185,6 @@ private extension OnboardingBioAgeResultView {
   @ViewBuilder
   func resultSection(_ result: BiologicalAgeResult) -> some View {
     VStack(spacing: 8) {
-      Text("Your Biological Age")
-        .secondaryOnboardingTextStyle()
-        .foregroundStyle(.secondary)
-
-      BiologicalAgeMeter(
-        chronologicalAge: result.actualAge,
-        biologicalAge: shownBioAge
-      )
-      .frame(square: 240)
-
       Text(title(for: result))
         .primaryOnboardingTextStyle()
         .multilineTextAlignment(.center)
