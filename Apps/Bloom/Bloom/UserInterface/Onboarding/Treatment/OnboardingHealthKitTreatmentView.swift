@@ -47,13 +47,6 @@ struct OnboardingHealthKitTreatmentView: View {
     .ignoresSafeArea(.all, edges: .top)
     .sensoryFeedback(.impact, trigger: didContinue)
     .shelf {
-      Text("I confirm I’m the age of majority where I live and consent to Bloom reading and writing my Health app data for the purposes described above.")
-        .font(.caption)
-        .foregroundStyle(.secondary)
-        .multilineTextAlignment(.center)
-        .horizontallyCentered()
-        .padding(.horizontal)
-
       AsyncButton {
         didContinue.toggle()
         if hasShownPermissionSheet {
@@ -126,8 +119,8 @@ private extension OnboardingHealthKitTreatmentView {
     .fixedSize(horizontal: false, vertical: true)
   }
 
-  /// What the consent below refers to as "the purposes described above": keep every purpose, and
-  /// that AI analysis leaves the device, on this screen rather than only in the details sheet.
+  /// What the user agrees to by continuing, which is recorded as their consent: keep every purpose,
+  /// and that AI analysis leaves the device, on this screen rather than only in the details sheet.
   var summarySection: some View {
     VStack(alignment: .leading, spacing: 16) {
       summaryRow(
@@ -229,7 +222,7 @@ private extension OnboardingHealthKitTreatmentView {
   func recordOptIn() async {
     await ConsentManager.shared.recordConsent(
       healthData: true,
-      healthDataConsentScreenVersion: "OnboardingHealthKitView.v2"
+      healthDataConsentScreenVersion: "OnboardingHealthKitView.v3"
     )
     ConsentManager.shared.markConsentAsChecked()
   }
