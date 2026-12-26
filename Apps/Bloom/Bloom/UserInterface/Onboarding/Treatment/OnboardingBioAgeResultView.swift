@@ -24,19 +24,25 @@ struct OnboardingBioAgeResultView: View {
   @State private var didContinue = false
 
   var body: some View {
-    BloomScrollView {
-      VStack(spacing: 20) {
-        switch phase {
-        case .calculating:
-          calculatingSection
-        case .calculated(let result):
+    BloomScrollView(padding: .bottom) {
+      switch phase {
+      case .calculating:
+        calculatingSection
+          .padding(.horizontal)
+          .padding(.top, 56)
+      case .calculated(let result):
+        VStack(spacing: 20) {
           resultSection(result)
-        case .notEnoughData:
-          notEnoughDataSection
         }
+        .padding(.horizontal)
+        .padding(.top, 56)
+      case .notEnoughData:
+        notEnoughDataSection
       }
-      .padding(.top, 40)
     }
+    .removeScrollEdgeEffect(shouldHide: phase.isNotEnoughData)
+    // Its picture runs up behind the status bar.
+    .ignoresSafeArea(.all, edges: phase.isNotEnoughData ? .top : [])
     .animation(.default, value: phase.name)
     .sensoryFeedback(.success, trigger: shownBioAge)
     .sensoryFeedback(.impact, trigger: didContinue)
@@ -82,6 +88,11 @@ private extension OnboardingBioAgeResultView {
 
     var isCalculating: Bool {
       if case .calculating = self { return true }
+      return false
+    }
+
+    var isNotEnoughData: Bool {
+      if case .notEnoughData = self { return true }
       return false
     }
   }
@@ -191,24 +202,29 @@ private extension OnboardingBioAgeResultView {
   }
 
   var notEnoughDataSection: some View {
-    VStack(spacing: 20) {
-      BudImage(.budLounging, dimension: 200)
+    VStack(spacing: 24) {
+      Image(.budLounging)
+        .resizable()
+        .scaledToFit()
+        .parallaxOverscroll()
+        .accessibilityHidden(true)
 
-      Text("Your biological age is on its way")
-        .primaryOnboardingTextStyle()
-        .multilineTextAlignment(.center)
+      VStack(spacing: 20) {
+        Text("Your biological age is on its way")
+          .primaryOnboardingTextStyle()
 
-      Text("I don’t have enough health data to estimate it yet. As your sleep, workouts, and heart data come in, I’ll show it in the app.")
-        .secondaryOnboardingTextStyle()
-        .multilineTextAlignment(.center)
+        Text("I don’t have enough health data to estimate it yet. As your sleep, workouts, and heart data come in, I’ll show it in the app.")
+          .secondaryOnboardingTextStyle()
 
-      Text("You can change what you share with Bloom at any time in the Health app.")
-        .font(.subheadline)
-        .foregroundStyle(.secondary)
-        .multilineTextAlignment(.center)
+        Text("You can change what you share with Bloom at any time in the Health app.")
+          .font(.subheadline)
+          .foregroundStyle(.secondary)
+      }
+      .multilineTextAlignment(.center)
+      .fixedSize(horizontal: false, vertical: true)
+      .horizontallyCentered()
+      .padding(.horizontal)
     }
-    .fixedSize(horizontal: false, vertical: true)
-    .horizontallyCentered()
   }
 
   /// The two biggest factors that pass `isIncluded`, the biggest first.
