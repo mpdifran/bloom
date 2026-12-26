@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import BloomUI
 import CoreHealth
 import SFSafeSymbols
 
@@ -13,6 +14,8 @@ extension BiologicalAgeMeter {
   enum CenterContentKind {
     case bioAge
     case profileImage
+    /// Bud thinking, with no number: for while the age is being worked out.
+    case thinking
   }
 }
 
@@ -114,12 +117,18 @@ struct BiologicalAgeMeter: View {
                 .zStackAlignment(.bottom)
                 .offset(y: size * 0.05)
             }
+        case .thinking:
+          BudImage(.budThinking, dimension: size * 0.5)
+            .transition(.opacity)
         }
       }
       .frame(width: geometry.size.width, height: geometry.size.height)
     }
     .aspectRatio(1, contentMode: .fit)
-    .animation(.easeInOut(duration: 1.5), value: biologicalAge)
+    .animation(
+      centerContentKind == .thinking ? .spring(duration: 0.7, bounce: 0.45) : .easeInOut(duration: 1.5),
+      value: biologicalAge
+    )
   }
 }
 
