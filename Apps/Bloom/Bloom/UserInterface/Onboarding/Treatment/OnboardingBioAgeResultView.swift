@@ -159,7 +159,7 @@ private extension OnboardingBioAgeResultView {
       BiologicalAgeMeter(
         chronologicalAge: phase.result?.actualAge ?? 0,
         biologicalAge: phase.isCalculating ? bounceOffset : shownBioAge,
-        centerContentKind: phase.isCalculating ? .thinking : .bioAge
+        centerContentKind: phase.isCalculating ? .loading : .bioAge
       )
       .frame(square: 240)
       .accessibilityHidden(phase.isCalculating)
@@ -169,16 +169,10 @@ private extension OnboardingBioAgeResultView {
   }
 
   var calculatingSection: some View {
-    VStack(spacing: 20) {
-      if reduceMotion {
-        ProgressView()
-          .controlSize(.large)
-      }
-      Text("Working out your biological age...")
-        .secondaryOnboardingTextStyle()
-        .multilineTextAlignment(.center)
-    }
-    .horizontallyCentered()
+    Text("Working out your biological age...")
+      .secondaryOnboardingTextStyle()
+      .multilineTextAlignment(.center)
+      .horizontallyCentered()
     .transition(.opacity)
   }
 
