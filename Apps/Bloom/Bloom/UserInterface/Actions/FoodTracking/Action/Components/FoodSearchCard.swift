@@ -201,33 +201,46 @@ private extension FoodSearchCard {
   func performSearch() {
     didSearchToggle.toggle()
     isFocused = false
-    onSearch(searchQuery)
+
+    guard searchQuery.isNotEmpty else {
+      onSearch(searchQuery)
+      return
+    }
+    SignedInAction(presentedSheet: $presentedSheet, reason: .foodSearch) {
+      onSearch(searchQuery)
+    }
   }
 
   func showMagicScan() {
-    EntitledAction(presentedSheet: $presentedSheet) {
+    EntitledAction(presentedSheet: $presentedSheet, signInReason: .aiFoodLogging) {
       presentedSheet = MagicScannerCameraView(performDismiss: performDismiss).asAny
     }
   }
 
   func showFoodUploadView() {
-    presentedSheet = FoodUploadScannerView() { foodItem in
-      onUploadNewFood(foodItem)
-    }.asAny
+    SignedInAction(presentedSheet: $presentedSheet, reason: .foodUpload) {
+      presentedSheet = FoodUploadScannerView() { foodItem in
+        onUploadNewFood(foodItem)
+      }.asAny
+    }
   }
 
   func showBarcodeScannerPicker() {
-    presentedSheet = BarcodeScannerPickerView(selectFoodItem: { foodItem in
-      onFoodItemPicked?(foodItem)
-    }).asAny
+    SignedInAction(presentedSheet: $presentedSheet, reason: .barcodeScan) {
+      presentedSheet = BarcodeScannerPickerView(selectFoodItem: { foodItem in
+        onFoodItemPicked?(foodItem)
+      }).asAny
+    }
   }
 
   func showBarcodeScanner() {
-    presentedSheet = BarcodeScannerView().asAny
+    SignedInAction(presentedSheet: $presentedSheet, reason: .barcodeScan) {
+      presentedSheet = BarcodeScannerView().asAny
+    }
   }
 
   func showVoiceLogger() {
-    EntitledAction(presentedSheet: $presentedSheet) {
+    EntitledAction(presentedSheet: $presentedSheet, signInReason: .aiFoodLogging) {
       presentedSheet = VoiceLoggerView(performDismiss: performDismiss).asAny
     }
   }

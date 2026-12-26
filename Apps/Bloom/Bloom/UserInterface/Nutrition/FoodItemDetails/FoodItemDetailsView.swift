@@ -363,6 +363,14 @@ private extension FoodItemDetailsView {
     .cardContainer(includePadding: false)
   }
 
+  func reportIssue() {
+    SignedInAction(presentedSheet: $presentedSheet, reason: .foodReport) {
+      presentedSheet = FoodItemIssueReportView(foodItem: foodItem) {
+        hasMarkedAsInaccurate = true
+      }.asAny
+    }
+  }
+
   var accuracySection: some View {
     Group {
       if hasMarkedAsInaccurate {
@@ -370,9 +378,7 @@ private extension FoodItemDetailsView {
           .disabled(true)
       } else {
         Button("Report an Issue", systemImage: "exclamationmark.triangle.fill", role: .destructive) {
-          presentedSheet = FoodItemIssueReportView(foodItem: foodItem) {
-            hasMarkedAsInaccurate = true
-          }.asAny
+          reportIssue()
         }
       }
     }
@@ -385,9 +391,7 @@ private extension FoodItemDetailsView {
       if !hasMarkedAsInaccurate {
         // TODO: Only show this when the FoodItem is not AI generated.
         Button("Report an Issue", systemImage: "exclamationmark.triangle") {
-          presentedSheet = FoodItemIssueReportView(foodItem: foodItem) {
-            hasMarkedAsInaccurate = true
-          }.asAny
+          reportIssue()
         }
       }
 

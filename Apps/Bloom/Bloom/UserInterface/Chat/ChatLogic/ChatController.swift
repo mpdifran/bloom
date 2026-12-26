@@ -154,6 +154,14 @@ extension ChatController {
     }
   }
   
+  /// Closes the connection, which belongs to whoever was signed in when it opened.
+  func disconnect() {
+    webSocketDataTask?.cancel()
+    webSocketDisconnectionTask?.cancel()
+    webSocketErrorTask?.cancel()
+    onDisconnection()
+  }
+
   func reconnectWebSocket() async {
     // Clean up existing connection
     onDisconnection()

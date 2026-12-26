@@ -137,6 +137,8 @@ extension UserController {
   }
 
   func identify() async {
+    guard isAuthenticated else { return }
+
     do {
       if email != nil || givenName != nil || familyName != nil {
         if let lastIdentifyDate, lastIdentifyDate.timeIntervalSinceNow > -7 * 24 * 60 * 60 {
@@ -167,6 +169,12 @@ extension UserController {
   func authenticate(userIdentifier: UserIdentifier, authRequest: AuthenticationRequest) async throws {
     let authResponse = try await NetworkRequester.shared.authenticate(request: authRequest)
 
+    await completeSignIn(userIdentifier: userIdentifier, authResponse: authResponse)
+  }
+
+  /// Everything that has to catch up when someone signs in, which can be long after they started
+  /// using the app.
+  private func completeSignIn(userIdentifier: UserIdentifier, authResponse: AuthenticationResponse) async {
     self.email = authResponse.identity.email
     self.givenName = authResponse.identity.givenName
     self.familyName = authResponse.identity.familyName
@@ -188,10 +196,37 @@ extension UserController {
       }
     }
 
+    // The server has to know what they agreed to before any health data reaches it.
+    await ConsentManager.shared.syncPendingConsentIfNeeded()
+
     // Notify token manager of authentication state change
     // This will handle remote notification registration if needed
     await PushNotificationTokenManager.shared.handleAuthenticationStateChange(isAuthenticated: true)
+
+    Task {
+      await TodayInsightsManager.shared.refreshContentIfNeeded()
+    }
   }
+
+  #if DEBUG && targetEnvironment(simulator)
+  /// Sign in with Apple can't finish on a simulator. With a token from a local backend in the app
+  /// group's defaults, the sign-in sheet offers it instead, and the rest of signing in is the same.
+  static var simulatorSignInToken: String? {
+    UserDefaults.group.string(forKey: "simulator_sign_in_token")
+  }
+
+  func signInWithSimulatorToken() async throws {
+    guard let token = Self.simulatorSignInToken else { return }
+
+    await completeSignIn(
+      userIdentifier: UserIdentifier("simulator"),
+      authResponse: AuthenticationResponse(
+        authToken: AuthToken(token),
+        identity: AuthIdentifyResponse(email: nil, givenName: nil, familyName: nil, appleUserIdentifier: nil)
+      )
+    )
+  }
+  #endif
 
   func logout() async throws {
     try await NetworkRequester.shared.signOut()
@@ -205,6 +240,7 @@ extension UserController {
     lastIdentifyDate = nil
 
     registerDetailsWithRevenueCat()
+    ChatController.shared.disconnect()
 
     // Notify token manager of logout
     await PushNotificationTokenManager.shared.handleAuthenticationStateChange(isAuthenticated: false)
@@ -222,6 +258,7 @@ extension UserController {
     lastIdentifyDate = nil
 
     registerDetailsWithRevenueCat()
+    ChatController.shared.disconnect()
 
     // Notify token manager of account deletion
     await PushNotificationTokenManager.shared.handleAuthenticationStateChange(isAuthenticated: false)

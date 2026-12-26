@@ -77,6 +77,7 @@ swift run   # Requires Redis: brew install redis && brew services start redis
   - Write settings into the app's own containers with `xcrun simctl spawn <udid> defaults write <path-without-.plist> ...`. Writing to a bare domain name (`defaults write group.com.lotus-labs.bloom.dev ...`) goes to the simulator's shared prefs, which the app ignores.
     - App Group plist (`simctl get_app_container <udid> com.lotus-labs.bloom.dev groups` → `Library/Preferences/group.com.lotus-labs.bloom.dev`): `APIHost.overrideEnabled` = true, `APIHost.base` = `http://127.0.0.1:8080`, `APIHost.wsBase` = `ws://127.0.0.1:8080`, `simulator_auth_token`, `simulator_user_identifier`.
     - App plist (`get_app_container ... data` → `Library/Preferences/com.lotus-labs.bloom.dev`): `hasShownOnboardingV3` = true, `FeatureFlag.bypassPaywall` = true.
+    - To start signed out and sign in from the app, set `simulator_sign_in_token` (App Group) instead of the auth token and identifier.
   - Then in the app: turn on Chat with Bud, and grant Health access from Settings → Grant New Permissions (logging food fails without it). `axe` drives the UI; the system Health sheet only takes coordinate taps.
 - **Note**: SwiftLint will crash when run via command line - don't run it during development. The Xcode build process handles linting automatically
 
@@ -119,6 +120,7 @@ swift run   # Requires Redis: brew install redis && brew services start redis
 2. Follow existing patterns for ViewModels, networking, and data persistence
 3. Add appropriate telemetry events using TelemetryDeck
 4. Consider watch app implications for health-related features
+5. Signing in is optional. A feature that calls the backend asks for an account first: see "Optional Sign-In" in ARCHITECTURE.md
 
 ### Configuration
 - Development/Production configs in `Configuration/` directory

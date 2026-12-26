@@ -10,6 +10,7 @@ import BloomModel
 import BloomUI
 import AppUI
 import TelemetryDeck
+import CoreNetwork
 
 struct MonitorInsightCardLoader: View {
   let monitorType: MonitorType
@@ -19,11 +20,14 @@ struct MonitorInsightCardLoader: View {
   @State private var manager = MonitorInsightManager.shared
   @State private var presentedSheet: AnyView?
   @ObservedObject private var aiFeatureSettings = AIFeatureSettings.shared
+  @ObservedObject private var authTokenManager = AuthTokenManager.shared
 
   var body: some View {
     Group {
       if !aiFeatureSettings.monitorEnabled {
         EmptyView()
+      } else if !authTokenManager.isAuthenticated, manager.insight(for: monitorType) == nil {
+        SignInPromptCell(reason: .insights)
       } else {
         MonitorInsightCard(
           insight: manager.insight(for: monitorType)?.insight,
@@ -39,7 +43,9 @@ struct MonitorInsightCardLoader: View {
         )
       }
     }
-    .task {
+    .task(id: authTokenManager.isAuthenticated) {
+      // Just after signing in, the server may not know yet what they agreed to share.
+      await ConsentManager.shared.syncPendingConsentIfNeeded()
       await manager.loadInsightIfNeeded(
         for: monitorType,
         currentResult: currentResult
@@ -62,7 +68,7 @@ struct MonitorInsightCardLoader: View {
 
     TelemetryDeck.signal("Ask Bud Attempted", parameters: ["source": "Monitor Insight"])
 
-    EntitledAction(presentedSheet: $presentedSheet, focus: .monitor) {
+    EntitledAction(presentedSheet: $presentedSheet, focus: .monitor, signInReason: .chat) {
       let contextBody = buildContextBody(insight: insight)
       let context = ChatContext(
         title: "\(monitorType.displayName) Monitor Insight",

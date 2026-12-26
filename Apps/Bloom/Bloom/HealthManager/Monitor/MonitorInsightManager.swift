@@ -60,6 +60,7 @@ final class MonitorInsightManager {
   ) async {
     guard AIFeatureSettings.shared.monitorEnabled else { return }
     guard EntitlementController.shared.hasBloomPro == true else { return }
+    guard AuthTokenManager.shared.isAuthenticated else { return }
     guard !isLoading(for: monitorType) else { return }
 
     // Check if cache is still valid: same state AND same calendar day
@@ -79,6 +80,7 @@ final class MonitorInsightManager {
   ) async {
     guard AIFeatureSettings.shared.monitorEnabled else { return }
     guard EntitlementController.shared.hasBloomPro == true else { return }
+    guard AuthTokenManager.shared.isAuthenticated else { return }
 
     clearCache(for: monitorType)
     await loadInsight(for: monitorType, currentResult: currentResult)

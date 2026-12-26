@@ -16,23 +16,19 @@ final class PushNotificationTokenManagerTests: XCTestCase {
         PushNotificationTokenManager.shared.clearToken()
     }
     
-    func testTokenStorageAndRetrieval() async {
+    /// The backend keeps the token on the account. Storing it with nobody signed in would count it as
+    /// registered, and it would never be sent once they did sign in.
+    func testTokenIsNotStoredWhileSignedOut() async throws {
+        try XCTSkipIf(UserController.shared.isAuthenticated, "Needs a signed-out simulator")
         clearManagerState()
-        
+
         let manager = PushNotificationTokenManager.shared
-        let testTokenData = Data([0x01, 0x02, 0x03, 0x04])
-        
-        // Initially, no token should be stored
+        await manager.handleNewToken(Data([0x01, 0x02, 0x03, 0x04]))
+
         XCTAssertNil(manager.currentToken)
-        
-        // Simulate receiving a new token
-        await manager.handleNewToken(testTokenData)
-        
-        // Check that token is stored correctly
-        XCTAssertNotNil(manager.currentToken)
-        XCTAssertEqual(manager.currentToken, "01020304")
+        XCTAssertFalse(manager.isRegistering)
     }
-    
+
     func testTokenRefreshInterval() async {
         clearManagerState()
         

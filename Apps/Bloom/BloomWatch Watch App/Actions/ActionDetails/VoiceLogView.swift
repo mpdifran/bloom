@@ -16,6 +16,7 @@ struct VoiceLogView: View {
   @State private var transcribedText = ""
   @State private var isProcessing = false
   @State private var showingSuccess = false
+  @State private var errorMessage: String?
 
   var body: some View {
     NavigationStack {
@@ -23,6 +24,13 @@ struct VoiceLogView: View {
         // Text input with dictation
         TextField("What did you eat?", text: $transcribedText, axis: .vertical)
           .lineLimit(3...6)
+
+        if let errorMessage {
+          Text(errorMessage)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+        }
 
         Spacer(minLength: 0)
 
@@ -62,6 +70,7 @@ struct VoiceLogView: View {
     guard !transcribedText.isEmpty, !isProcessing else { return }
 
     isProcessing = true
+    errorMessage = nil
 
     Task {
       let message = WatchVoiceFoodLogMessage(
@@ -87,6 +96,7 @@ struct VoiceLogView: View {
           performDismiss?()
         } else {
           WKInterfaceDevice.current().play(.failure)
+          errorMessage = response.errorMessage
         }
       } catch {
         isProcessing = false

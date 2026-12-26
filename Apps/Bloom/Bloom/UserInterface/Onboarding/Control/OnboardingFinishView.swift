@@ -89,7 +89,12 @@ private extension OnboardingFinishView {
           Task {
             await Delay(300)
             presentedSheet = WelcomeToBloomPlusView {
-              onContinue()
+              Task {
+                await Delay(300)
+                // Most of what they just bought needs an account. They can still say no.
+                _ = await SignInIfNeeded(presentedSheet: $presentedSheet, reason: .subscription)
+                onContinue()
+              }
             }.asAny
           }
         } else {

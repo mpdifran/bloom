@@ -161,6 +161,8 @@ extension FoodLoggingActionCardView.ViewModel {
       lastSearchedQuery = ""
       return
     }
+    // The view asks them to sign in, rather than an error interrupting their typing.
+    guard AuthTokenManager.shared.isAuthenticated else { return }
 
     searchTask = Task {
       do {

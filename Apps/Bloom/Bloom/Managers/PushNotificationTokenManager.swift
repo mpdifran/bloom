@@ -27,6 +27,10 @@ final class PushNotificationTokenManager: ObservableObject {
   // MARK: - Token Management
 
   func handleNewToken(_ tokenData: Data) async {
+    // The backend keeps the token on the account, so without one there is nowhere to send it.
+    // Storing it here would count it as registered.
+    guard UserController.shared.isAuthenticated else { return }
+
     let tokenString = tokenData.map { String(format: "%02.2hhx", $0) }.joined()
 
     logger.info("Received new APNs token")
@@ -46,6 +50,8 @@ final class PushNotificationTokenManager: ObservableObject {
   }
 
   func refreshTokenIfNeeded() async {
+    guard UserController.shared.isAuthenticated else { return }
+
     guard shouldRefreshToken() else {
       logger.info("Token refresh not needed")
       return
@@ -131,10 +137,11 @@ final class PushNotificationTokenManager: ObservableObject {
   }
 
   func handleAuthenticationStateChange(isAuthenticated: Bool) async {
+    // Signing in also starts afresh: whatever was registered before was for another account, or none.
+    clearToken()
+
     if isAuthenticated {
       await refreshTokenIfNeeded()
-    } else {
-      clearToken()
     }
   }
 }

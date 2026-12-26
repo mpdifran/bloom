@@ -12,6 +12,7 @@ import DataContainer
 import CoreHealth
 import BloomModel
 import BloomFoundation
+import CoreNetwork
 
 extension FoodLoggingActionCardView {
   enum FoodItemHistoryTab: NamedCaseIterable {
@@ -60,7 +61,7 @@ struct FoodLoggingActionCardView: View {
 
   @FocusState private var isFocused: Bool
 
-  @ObservedObject private var userController = UserController.shared
+  @ObservedObject private var authTokenManager = AuthTokenManager.shared
   @ObservedObject private var nutritionViewModel = NutritionTrackingViewModel.shared
   @StateObject private var locationViewModel = LocationManagerViewModel.shared
 
@@ -106,14 +107,16 @@ struct FoodLoggingActionCardView: View {
             }
 
             Button {
-              presentedSheet = FoodUploadScannerView { foodItem in
-                viewModel.results = [FoodItemSection(
-                  id: "uploadedFood",
-                  title: "Uploaded Food",
-                  category: .branded,
-                  foodItems: [foodItem]
-                )]
-              }.asAny
+              SignedInAction(presentedSheet: $presentedSheet, reason: .foodUpload) {
+                presentedSheet = FoodUploadScannerView { foodItem in
+                  viewModel.results = [FoodItemSection(
+                    id: "uploadedFood",
+                    title: "Uploaded Food",
+                    category: .branded,
+                    foodItems: [foodItem]
+                  )]
+                }.asAny
+              }
             } label: {
               Label("Upload a Food", systemSymbol: .plusViewfinder)
             }
@@ -279,6 +282,12 @@ private extension FoodLoggingActionCardView {
           otherMealsSection
         }
 
+        if !authTokenManager.isAuthenticated && searchQuery.isNotEmpty && selectedHistoryTab != .meals {
+          SignInPromptCell(reason: .foodSearch) {
+            viewModel.debounceSearch(for: searchQuery)
+          }
+        }
+
         // Show backend results below (only for frequent/recent tabs)
         if selectedHistoryTab != .meals && filteredBackendResults.isNotEmpty {
           backendResultsSection
@@ -411,7 +420,7 @@ private extension FoodLoggingActionCardView {
 
   var aiGenerateButton: some View {
     AsyncButton {
-      await AsyncEntitledAction(presentedSheet: $presentedSheet) {
+      await AsyncEntitledAction(presentedSheet: $presentedSheet, signInReason: .aiFoodLogging) {
         await generateWithAI()
       }
     } label: {

@@ -10,6 +10,7 @@ import AppUI
 import BloomModel
 import DataContainer
 import CoreHealth
+import CoreNetwork
 
 extension FoodItemPicker {
   enum FoodItemHistoryTab: NamedCaseIterable {
@@ -37,6 +38,8 @@ struct FoodItemPicker: View {
   @Bindable private var viewModel = ViewModel()
 
   @ObservedObject private var nutritionViewModel = NutritionTrackingViewModel.shared
+
+  @ObservedObject private var authTokenManager = AuthTokenManager.shared
 
   @State private var searchQuery = ""
   @State private var selectedHistoryTab = FoodItemHistoryTab.frequent
@@ -166,6 +169,12 @@ private extension FoodItemPicker {
           frequentTabContent
         case .recent:
           recentTabContent
+        }
+
+        if !authTokenManager.isAuthenticated && searchQuery.isNotEmpty {
+          SignInPromptCell(reason: .foodSearch) {
+            viewModel.debounceSearch(for: searchQuery)
+          }
         }
 
         // Show backend results below

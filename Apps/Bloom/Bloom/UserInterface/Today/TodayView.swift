@@ -15,6 +15,7 @@ import BloomModel
 import BloomUI
 import CoreHealth
 import TelemetryDeck
+import CoreNetwork
 
 @MainActor
 struct TodayView: View {
@@ -40,6 +41,8 @@ struct TodayView: View {
   @ObservedObject private var habitsViewModel = HabitsViewModel.shared
   @ObservedObject private var remindersManager = RemindersManager.shared
   @ObservedObject private var entitlementController = EntitlementController.shared
+  @ObservedObject private var authTokenManager = AuthTokenManager.shared
+  @ObservedObject private var aiFeatureSettings = AIFeatureSettings.shared
   @State private var todayViewModel = ViewModel.shared
   @State private var vitalsViewModel = YouStatsViewModel.shared
 
@@ -264,6 +267,12 @@ private extension TodayView {
       )
       .padding(.horizontal)
       .padding(.bottom)
+
+      if !authTokenManager.isAuthenticated, aiFeatureSettings.todayInsightsEnabled, todayViewModel.todayContent == nil {
+        SignInPromptCell(reason: .insights)
+          .padding(.horizontal)
+          .padding(.bottom, 8)
+      }
 
       if isYearInBloomVisible {
         yearInBloomSection
@@ -728,7 +737,7 @@ extension TodayView {
   func handleAskBudAction(title: String, content: String, source: String) {
     TelemetryDeck.signal("Ask Bud Attempted", parameters: ["source": source])
 
-    EntitledAction(presentedSheet: $presentedSheet) {
+    EntitledAction(presentedSheet: $presentedSheet, signInReason: .chat) {
       let context = ChatContext(title: title, context: content, source: .todayInsight)
       tabController.chatContexts = [context]
       tabController.isShowingChat = true

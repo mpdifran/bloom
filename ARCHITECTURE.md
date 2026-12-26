@@ -1464,13 +1464,27 @@ which the current wire format cannot express.
 
 ## Onboarding
 
-`OnboardingRootViewTreatment` steps through: warm opening, personalization, biological age intro, Health permission, personal details, biological age result, goals, notifications, other permissions, login, finish. The older screens still in use are in `Onboarding/Control/`, along with several nothing shows any more.
+`OnboardingRootViewTreatment` steps through: warm opening, personalization, biological age intro, Health permission, personal details, biological age result, goals, notifications, other permissions, finish. The older screens still in use are in `Onboarding/Control/`, along with several nothing shows any more.
 
 - **It leads with biological age.** The intro says what sharing Health data gets the user before the permission screen asks for it, and the result keeps that promise. The result comes after personal details because the calculation needs the birth year.
 - **Nothing may trap the user.** No Health access and no data look the same to the app, so the result screen has a "not enough data yet" state, and offers Continue after 8 seconds even if it is still calculating.
-- **`Step`'s raw value is stored** so people resume where they left off. A new step takes an unused number whatever its place in the order. 2 is retired.
+- **`Step`'s raw value is stored** so people resume where they left off. A new step takes an unused number whatever its place in the order. 2 and 8 are retired.
 - **Continuing from the Health screen is recorded as consent.** The line above the button asks for it. Keep it friendly, but keep it. Age isn't part of it: the next step checks that, from the birth year. The screen's text has to name every purpose, and that AI analysis leaves the device. Change what it says and raise `healthDataConsentScreenVersion`.
-- **Funnel**: each step sends one "OB ..." signal when it appears (login sends "View Login" and "Did Log In"). "OB Bio Age Outcome" says only `calculated` or `notEnoughData`.
+- **Funnel**: each step sends one "OB ..." signal when it appears. "OB Bio Age Outcome" says only `calculated` or `notEnoughData`.
+
+## Optional Sign-In
+
+An account is only asked for when someone uses something that needs one. `AuthTokenManager.shared.isAuthenticated` can be false anywhere in the app, for as long as the user likes, subscribed or not.
+
+- **Every backend route except sign-in needs an account.** `URLSession.authenticatedBloomRequest` throws `SignInRequiredError` before anything is sent. That is the backstop: a feature asks first, so nobody meets it as an error.
+- **Asking**: `SignedInAction(presentedSheet:reason:)` for something free that needs an account (food search, barcodes). `EntitledAction`, `AsyncEntitledAction` and `EntitledPresent` take a `signInReason` for something that also needs Bloom Plus: paywall, welcome screen, sign-in, then the action. Closing the sheet drops the action. A new feature that calls the backend goes through one of these, with its own `SignInReason`.
+- **Never ask mid-typing or on appear.** Where content would be, show `SignInPromptCell` (Today and Monitor insights, food search results).
+- **Background work** (push token, insights, sales, magic scan status, identify) returns early when signed out, without storing anything that says it succeeded.
+- **Consent given while signed out is kept** by `ConsentManager` and sent first thing after sign-in. Recording it must not throw: the screen after subscribing waits for it.
+- **Signing in** ends in `UserController.completeSignIn`, which catches up on all of it. Views that depend on it observe `AuthTokenManager`, not `UserController`.
+- **Subscriptions belong to the app's own user ID**, not the account, so buying before signing in is fine.
+- **Funnel**: "View Login" and "Did Log In", each with the `reason`.
+- **Simulator**: Sign in with Apple can't finish there. With `simulator_sign_in_token` in the App Group's defaults, a debug build's sheet offers "Use Simulator Account".
 
 ## Age Assurance
 

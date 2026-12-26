@@ -30,7 +30,6 @@ struct RootView: View {
   @State private var shouldShowLogPeriodSheet = false
   @State private var alertDetails: AlertDetails?
 
-  @ObservedObject private var userController = UserController.shared
 
   @Environment(\.dismiss) private var dismiss
   @Environment(\.modelContext) private var modelContext
@@ -67,8 +66,6 @@ struct RootView: View {
           .zStackAlignment(.topTrailing)
         #endif
         }
-      } else if !userController.isAuthenticated {
-        OnboardingLoginView { }
       } else {
         newContentView
       }
@@ -80,7 +77,6 @@ struct RootView: View {
       }
     }
     .alert(alertDetails: $alertDetails)
-    .animation(.easeInOut(duration: 1), value: userController.isAuthenticated)
     .animation(.easeInOut(duration: 1), value: hasShownOnboarding)
     .onChange(of: tabController.toggleToDismiss) { oldValue, newValue in
       dismiss()
@@ -123,10 +119,7 @@ struct RootView: View {
 private extension RootView {
 
   func checkModalSheetToPresent() async {
-    guard
-      hasShownOnboarding,
-      userController.isAuthenticated
-    else { return }
+    guard hasShownOnboarding else { return }
 
     let sheetKind = await RootViewModalPresentationManager.shared.determineSheetToPresent()
 
@@ -193,11 +186,11 @@ private extension RootView {
         // Do nothing
       }
     case "/action/magic-scan":
-      EntitledAction(presentedSheet: $presentedSheet) {
+      EntitledAction(presentedSheet: $presentedSheet, signInReason: .aiFoodLogging) {
         presentedSheet = MagicScannerCameraView().asAny
       }
     case "/action/barcode-scan":
-      EntitledAction(presentedSheet: $presentedSheet) {
+      EntitledAction(presentedSheet: $presentedSheet, signInReason: .barcodeScan) {
         presentedSheet = BarcodeScannerView().asAny
       }
     case "/action/log-food":
@@ -220,7 +213,7 @@ private extension RootView {
     case "/action/log-blood-pressure":
       presentedSheet = BloodPressureActionCardView(performDismiss: nil).asAny
     case "/action/voice-logger":
-      EntitledAction(presentedSheet: $presentedSheet) {
+      EntitledAction(presentedSheet: $presentedSheet, signInReason: .aiFoodLogging) {
         presentedSheet = VoiceLoggerView(performDismiss: nil).asAny
       }
     case "/vital/sleep-quality":
@@ -393,7 +386,7 @@ private extension RootView {
     .tabViewBottomAccessory {
       ChatBudAccessoryView()
         .onTapGesture {
-          EntitledAction(presentedSheet: $presentedSheet) {
+          EntitledAction(presentedSheet: $presentedSheet, signInReason: .chat) {
             tabController.shouldFocusNewChatOnOpen = true
             tabController.isShowingChat = true
             selectionToggle.toggle()

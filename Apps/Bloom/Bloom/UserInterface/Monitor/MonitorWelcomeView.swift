@@ -86,7 +86,7 @@ private extension MonitorWelcomeView {
           Task {
             await Delay(300)
             presentedSheet = WelcomeToBloomPlusView {
-              // MonitorView will reactively show content
+              // MonitorView will reactively show content, and ask for the account its insights need.
             }.asAny
           }
         }).asAny

@@ -88,8 +88,8 @@ final class TodayInsightsManager {
     guard let content = todayContent,
           let data = content.budState.data(using: .utf8),
           let budState = try? JSONDecoder().decode(TodayReportResponse.BudState.self, from: data) else {
-      // Return nil when insights enabled but content unavailable
-      return nil
+      // Return nil when insights enabled but content unavailable. Without an account none is coming.
+      return AuthTokenManager.shared.isAuthenticated ? nil : .proudCoach
     }
     return budState
   }
@@ -138,6 +138,7 @@ final class TodayInsightsManager {
     guard isInsightsEnabled() else {
       return
     }
+    guard AuthTokenManager.shared.isAuthenticated else { return }
 
     isLoadingContent = true
     hasLoadError = false

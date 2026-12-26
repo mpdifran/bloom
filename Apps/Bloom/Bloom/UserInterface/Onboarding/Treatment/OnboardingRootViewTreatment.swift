@@ -11,7 +11,8 @@ import CoreHealth
 extension OnboardingRootViewTreatment {
   /// The raw value is stored, so someone who updates partway through onboarding resumes where they
   /// were, and a new step takes a new number whatever its place. 2 was the separate privacy screen,
-  /// now part of `healthKit`: don't reuse it.
+  /// now part of `healthKit`, and 8 was signing in, which now waits until a feature needs it: don't
+  /// reuse them.
   enum Step: Int, CaseIterable {
     case warmOpening = 0
     case personalization = 1
@@ -20,13 +21,16 @@ extension OnboardingRootViewTreatment {
     case goalSetup = 5
     case notifications = 6
     case otherPermissions = 7
-    case login = 8
     case finish = 9
     case bioAgeIntro = 10
     case bioAgeResult = 11
 
     init(storedValue: Int) {
-      self = storedValue == 2 ? .healthKit : Step(rawValue: storedValue) ?? .warmOpening
+      switch storedValue {
+      case 2: self = .healthKit
+      case 8: self = .finish
+      default: self = Step(rawValue: storedValue) ?? .warmOpening
+      }
     }
 
     var stepNumber: Int? {
@@ -38,12 +42,11 @@ extension OnboardingRootViewTreatment {
       case .bioAgeResult: return 5
       case .goalSetup: return 6
       case .notifications, .otherPermissions: return 7
-      case .login: return 8
       case .finish: return nil
       }
     }
 
-    static let stepCount = 8
+    static let stepCount = 7
   }
 }
 
@@ -102,10 +105,6 @@ struct OnboardingRootViewTreatment: View {
         }
       case .otherPermissions:
         OnboardingCalendarWeatherView {
-          setStep(.login)
-        }
-      case .login:
-        OnboardingLoginView {
           setStep(.finish)
         }
       case .finish:

@@ -145,7 +145,7 @@ private extension WorkoutsTabView {
   var workoutTemplatesSection: some View {
     VStack {
       Button {
-        EntitledPresent(presentedSheet: $presentedSheet) {
+        EntitledPresent(presentedSheet: $presentedSheet, signInReason: .workoutPlan) {
           CreateWorkoutPlanView()
         }
       } label: {

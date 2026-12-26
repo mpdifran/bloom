@@ -41,6 +41,7 @@ struct SettingsView: View {
   @Environment(ThemeController.self) private var themeController
 
   @ObservedObject private var userController = UserController.shared
+  @ObservedObject private var authTokenManager = AuthTokenManager.shared
   @ObservedObject private var entitlementController = EntitlementController.shared
   @State private var shouldRequestHealthPermissions = false
   @State private var isSwipingAnItem = false
@@ -484,26 +485,29 @@ private extension SettingsView {
         .padding(.horizontal)
 
       SettingsSectionContainer {
-        SettingsCell("Email") {
-          Text(userController.email ?? "--")
-        }
+        if authTokenManager.isAuthenticated {
+          SettingsCell("Email") {
+            Text(userController.email ?? "--")
+          }
 
-        Divider()
+          Divider()
 
-        Group {
-          if userController.isAuthenticated {
-            AsyncButton {
-              try await UserController.shared.logout()
-            } label: {
-              Text("Sign Out")
-            }
+          AsyncButton {
+            try await UserController.shared.logout()
+          } label: {
+            Text("Sign Out")
+          }
+          .bold()
+          .frame(minHeight: 60)
+        } else {
+          SettingsCell("Sign In", iconType: .disclosure) { }
+          .onTapGesture {
+            SignedInAction(presentedSheet: $presentedSheet, reason: .settings) { }
           }
         }
-        .bold()
-        .frame(minHeight: 60)
       }
 
-      if userController.isAuthenticated {
+      if authTokenManager.isAuthenticated {
         SettingsSectionContainer {
           AsyncButton(role: .destructive) {
             try await withCheckedThrowingContinuation { continuation in

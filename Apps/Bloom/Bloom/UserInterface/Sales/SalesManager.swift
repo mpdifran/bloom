@@ -157,6 +157,8 @@ actor SalesManager {
   /// - Fetches every 3 days normally
   /// - Fetches every 1 day if there's an active sale in the cache
   func refreshSalesIfNeeded() async {
+    guard UserController.shared.isAuthenticated else { return }
+
     let now = Date()
 
     // Determine refresh interval based on whether there's an active sale

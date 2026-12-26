@@ -1,5 +1,5 @@
 //
-//  OnboardingLoginViewModel.swift
+//  SignInViewModel.swift
 //  Bloom
 //
 //  Created by Mark DiFranco on 2025-07-25.
@@ -9,7 +9,7 @@ import SwiftUI
 import AuthenticationServices
 import BloomModel
 
-extension OnboardingLoginView.ViewModel {
+extension SignInView.ViewModel {
     enum AuthError: LocalizedError {
         case invalidCredentials
 
@@ -25,22 +25,16 @@ extension OnboardingLoginView.ViewModel {
     }
 }
 
-extension OnboardingLoginView {
+extension SignInView {
   @MainActor @Observable
   final class ViewModel {
     var isAuthenticating = false
   }
 }
 
-extension OnboardingLoginView.ViewModel {
+extension SignInView.ViewModel {
 
   func authenticate(using credential: ASAuthorizationAppleIDCredential) async throws {
-    isAuthenticating = true
-
-    defer {
-      isAuthenticating = false
-    }
-
     guard
       let identityTokenData = credential.identityToken,
       let authCodeData = credential.authorizationCode,

@@ -2532,6 +2532,146 @@
         }
       }
     },
+    "Bud needs an account to chat with you.": {
+      "comment": "Why Bloom is asking the user to sign in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud braucht einen Account, um mit dir zu chatten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud necesita que tengas una cuenta para chatear contigo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud a besoin d’un compte pour discuter avec vous."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud a besoin d’un compte pour discuter avec toi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud heeft een account nodig om met je te chatten."
+          }
+        }
+      }
+    },
+    "Bud needs an account to create your workout plan.": {
+      "comment": "Why Bloom is asking the user to sign in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud braucht einen Account, um deinen Trainingsplan zu erstellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud necesita que tengas una cuenta para crear tu plan de entrenamiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud a besoin d’un compte pour créer votre programme d’entraînement."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud a besoin d’un compte pour créer ton programme d’entraînement."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud heeft een account nodig om je trainingsplan te maken."
+          }
+        }
+      }
+    },
+    "Bud needs an account to log food for you.": {
+      "comment": "Why Bloom is asking the user to sign in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud braucht einen Account, um Essen für dich einzutragen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud necesita que tengas una cuenta para registrar tu comida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud a besoin d’un compte pour enregistrer vos aliments."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud a besoin d’un compte pour enregistrer tes aliments."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud heeft een account nodig om voeding voor je vast te leggen."
+          }
+        }
+      }
+    },
+    "Bud needs an account to write your insights.": {
+      "comment": "Why Bloom is asking the user to sign in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud braucht einen Account, um deine Erkenntnisse zu schreiben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud necesita que tengas una cuenta para escribir tus análisis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud a besoin d’un compte pour rédiger vos analyses."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud a besoin d’un compte pour rédiger tes analyses."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bud heeft een account nodig om je inzichten te schrijven."
+          }
+        }
+      }
+    },
     "Choose your birth year to continue.": {
       "comment": "Shown during onboarding above a disabled Continue button until a birth year is picked.",
       "extractionState": "manual",
@@ -2600,6 +2740,319 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ik volg je doelen en trends en bewaar wat je bijhoudt, zoals gewicht, vochtinname of maaltijden."
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht jetzt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas maintenant"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas maintenant"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet nu"
+          }
+        }
+      }
+    },
+    "One last step to use chat, insights, and AI food logging.": {
+      "comment": "Why Bloom is asking the user to sign in, right after they subscribed to Bloom Plus.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur noch ein Schritt, dann kannst du Chat, Erkenntnisse und das Eintragen von Essen mit KI nutzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un último paso para usar el chat, los análisis y el registro de comida con IA."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une dernière étape pour utiliser le chat, les analyses et l’enregistrement d’aliments par IA."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une dernière étape pour utiliser le chat, les analyses et l’enregistrement d’aliments par IA."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog één stap om chat, inzichten en voeding vastleggen met AI te gebruiken."
+          }
+        }
+      }
+    },
+    "Sign In": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmelden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in"
+          }
+        }
+      }
+    },
+    "Sign in to Bloom on your iPhone to use this.": {
+      "comment": "Error shown on iPhone or Apple Watch when a feature needs an account and nobody is signed in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich auf deinem iPhone bei Bloom an, um das zu nutzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión en Bloom en tu iPhone para usar esto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous à Bloom sur votre iPhone pour utiliser cette fonction."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecte-toi à Bloom sur ton iPhone pour utiliser cette fonction."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in bij Bloom op je iPhone om dit te gebruiken."
+          }
+        }
+      }
+    },
+    "With an account, you can search foods, scan barcodes, and use Bud’s AI features.": {
+      "comment": "Why the user might want to sign in, shown when they choose Sign In in Settings.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit einem Account kannst du Lebensmittel suchen, Barcodes scannen und Buds KI-Funktionen nutzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con una cuenta puedes buscar alimentos, escanear códigos de barras y usar las funciones de IA de Bud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec un compte, vous pouvez chercher des aliments, scanner des codes-barres et utiliser les fonctions d’IA de Bud."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec un compte, tu peux chercher des aliments, scanner des codes-barres et utiliser les fonctions d’IA de Bud."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met een account kun je voeding zoeken, barcodes scannen en de AI-functies van Bud gebruiken."
+          }
+        }
+      }
+    },
+    "You need an account to add to Bloom’s food database.": {
+      "comment": "Why Bloom is asking the user to sign in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du brauchst einen Account, um die Lebensmitteldatenbank von Bloom zu ergänzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesitas una cuenta para añadir alimentos a la base de datos de Bloom."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il vous faut un compte pour ajouter un aliment à la base de Bloom."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il te faut un compte pour ajouter un aliment à la base de Bloom."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt een account nodig om iets aan de voedingsdatabase van Bloom toe te voegen."
+          }
+        }
+      }
+    },
+    "You need an account to look up barcodes.": {
+      "comment": "Why Bloom is asking the user to sign in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du brauchst einen Account, um Barcodes nachzuschlagen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesitas una cuenta para consultar códigos de barras."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il vous faut un compte pour rechercher des codes-barres."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il te faut un compte pour rechercher des codes-barres."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt een account nodig om barcodes op te zoeken."
+          }
+        }
+      }
+    },
+    "You need an account to report a food.": {
+      "comment": "Why Bloom is asking the user to sign in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du brauchst einen Account, um ein Lebensmittel zu melden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesitas una cuenta para informar de un problema con un alimento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il vous faut un compte pour signaler un aliment."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il te faut un compte pour signaler un aliment."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt een account nodig om voeding te melden."
+          }
+        }
+      }
+    },
+    "You need an account to search Bloom’s food database.": {
+      "comment": "Why Bloom is asking the user to sign in.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du brauchst einen Account, um die Lebensmitteldatenbank von Bloom zu durchsuchen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesitas una cuenta para buscar en la base de datos de alimentos de Bloom."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il vous faut un compte pour chercher dans la base d’aliments de Bloom."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il te faut un compte pour chercher dans la base d’aliments de Bloom."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt een account nodig om in de voedingsdatabase van Bloom te zoeken."
           }
         }
       }

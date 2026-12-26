@@ -20,7 +20,10 @@ final class ConsentManager: ObservableObject {
   @AppStorage("pendingHealthDataConsent") private var pendingHealthDataConsent: Bool?
   @AppStorage("pendingHealthDataConsentScreenVersion") private var pendingHealthDataConsentScreenVersion: String?
   @AppStorage("pendingGranularConsent") private var pendingGranularConsent: Bool = false
+  @AppStorage("pendingExternalHealthDataScreenVersion") private var pendingExternalHealthDataScreenVersion: String?
   @AppStorage("hasCheckedConsentState") private var hasCheckedConsentState: Bool = false
+
+  private var pendingConsentSync: Task<Void, Never>?
 
   private init() { }
 }
@@ -54,44 +57,30 @@ extension ConsentManager {
   }
 
   /// Records granular consent for AI features and data categories.
-  /// Only sends to backend if user is authenticated.
+  /// Without an account it is kept until sign in, before which no health data can reach the backend.
   func recordGranularConsent(externalHealthDataScreenVersion: String) async throws {
+    guard UserController.shared.isAuthenticated else {
+      pendingGranularConsent = true
+      pendingExternalHealthDataScreenVersion = externalHealthDataScreenVersion
+      return
+    }
+
+    try await sendGranularConsent(externalHealthDataScreenVersion: externalHealthDataScreenVersion)
+  }
+
+  /// Sends the current choices, and which screen they agreed on if that is still owed.
+  func recordGranularConsentUpdate() async throws {
+    try await sendGranularConsent(externalHealthDataScreenVersion: pendingExternalHealthDataScreenVersion)
+    pendingExternalHealthDataScreenVersion = nil
+  }
+
+  private func sendGranularConsent(externalHealthDataScreenVersion: String?) async throws {
     let aiFeatures = AIFeatureSettings.shared
     let aiDataSharing = AIDataSharingSettings.shared
 
     let request = UpdateConsentRequest(
       healthDataConsentScreenVersion: nil,
       externalHealthDataScreenVersion: externalHealthDataScreenVersion,
-      healthDataConsent: true,
-      chatWithBudConsent: aiFeatures.chatEnabled,
-      todayInsightsConsent: aiFeatures.todayInsightsEnabled,
-      monitorConsent: aiFeatures.monitorEnabled,
-      biologicalAgeConsent: nil,
-      physicalActivityConsent: aiDataSharing.enabledCategories.contains(.physicalActivity),
-      bodyMetricsConsent: aiDataSharing.enabledCategories.contains(.bodyMetrics),
-      mentalWellnessConsent: aiDataSharing.enabledCategories.contains(.mentalWellness),
-      sleepConsent: aiDataSharing.enabledCategories.contains(.sleep),
-      nutritionConsent: aiDataSharing.enabledCategories.contains(.nutrition),
-      digestiveHealthConsent: aiDataSharing.enabledCategories.contains(.digestiveHealth),
-      menstrualHealthConsent: aiDataSharing.enabledCategories.contains(.menstrualHealth),
-      lifestyleConsent: aiDataSharing.enabledCategories.contains(.lifestyle),
-      demographicsConsent: aiDataSharing.enabledCategories.contains(.demographics),
-      goalsConsent: aiDataSharing.enabledCategories.contains(.goals),
-      locationConsent: aiDataSharing.enabledCategories.contains(.location),
-      weatherConsent: aiDataSharing.enabledCategories.contains(.weather),
-      calendarEventsConsent: aiDataSharing.enabledCategories.contains(.calendarEvents)
-    )
-
-    let _ = try await NetworkRequester.shared.updateConsent(request: request)
-  }
-
-  func recordGranularConsentUpdate() async throws {
-    let aiFeatures = AIFeatureSettings.shared
-    let aiDataSharing = AIDataSharingSettings.shared
-
-    let request = UpdateConsentRequest(
-      healthDataConsentScreenVersion: nil,
-      externalHealthDataScreenVersion: nil,
       healthDataConsent: true,
       chatWithBudConsent: aiFeatures.chatEnabled,
       todayInsightsConsent: aiFeatures.todayInsightsEnabled,
@@ -191,9 +180,22 @@ extension ConsentManager {
   /// Checks for pending consent and syncs to backend if user is authenticated.
   /// Call this after login or on app foreground.
   /// Silently fails and keeps pending consent for retry if sync fails.
+  /// Callers that overlap share one sync, so each can count on it having finished.
   func syncPendingConsentIfNeeded() async {
     guard UserController.shared.isAuthenticated else { return }
 
+    if let pendingConsentSync {
+      await pendingConsentSync.value
+      return
+    }
+
+    let sync = Task { await syncPendingConsent() }
+    pendingConsentSync = sync
+    await sync.value
+    pendingConsentSync = nil
+  }
+
+  private func syncPendingConsent() async {
     // Sync pending health data consent
     if pendingHealthDataConsent == true, let pendingHealthDataConsentScreenVersion {
       do {
@@ -232,6 +234,7 @@ extension ConsentManager {
     pendingHealthDataConsent = nil
     pendingHealthDataConsentScreenVersion = nil
     pendingGranularConsent = false
+    pendingExternalHealthDataScreenVersion = nil
   }
 }
 

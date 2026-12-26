@@ -55,7 +55,7 @@ final class MagicScanStatusChecker {
 
   /// Checks the status of specific processing identifiers
   func checkStatus(processingIdentifiers: [AIFoodProcessingIdentifier]) async {
-    guard !processingIdentifiers.isEmpty else {
+    guard !processingIdentifiers.isEmpty, UserController.shared.isAuthenticated else {
       return
     }
 

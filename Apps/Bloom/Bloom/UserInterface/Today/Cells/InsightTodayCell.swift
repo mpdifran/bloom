@@ -94,7 +94,7 @@ struct InsightCard: View {
   private func handleAskBudAction() {
     TelemetryDeck.signal("Ask Bud Attempted", parameters: ["source": "Today Insight"])
     
-    EntitledAction(presentedSheet: $presentedSheet, focus: .todayInsights) {
+    EntitledAction(presentedSheet: $presentedSheet, focus: .todayInsights, signInReason: .chat) {
       let context = ChatContext(title: insight.title, context: insight.body, source: .todayInsight)
       tabController.chatContexts = [context]
       tabController.isShowingChat = true

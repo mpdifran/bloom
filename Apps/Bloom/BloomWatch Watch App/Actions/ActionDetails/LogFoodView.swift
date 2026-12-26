@@ -18,6 +18,8 @@ struct LogFoodView: View {
   @State private var selectedFood: WatchFoodItem?
   @State private var searchText = ""
   @State private var searchResults: [WatchFoodItem] = []
+  /// Why the last search failed, in the phone's words, e.g. that the user needs to sign in there.
+  @State private var searchError: String?
   @State private var isSearching = false
   @State private var showingVoiceLog = false
   @FocusState private var isSearchFieldFocused: Bool
@@ -124,7 +126,14 @@ private extension LogFoodView {
           Image(systemName: "magnifyingglass")
             .font(.title2)
             .foregroundStyle(.secondary)
-          Text("No results")
+          Group {
+            if let searchError {
+              Text(searchError)
+            } else {
+              Text("No results")
+            }
+          }
+          .multilineTextAlignment(.center)
             .font(.footnote)
             .foregroundStyle(.secondary)
         }
@@ -147,6 +156,7 @@ private extension LogFoodView {
 
   func performSearch(query: String) {
     isSearching = true
+    searchError = nil
 
     Task {
       let message = WatchFoodSearchMessage(query: query)
@@ -161,6 +171,8 @@ private extension LogFoodView {
 
         if response.success {
           searchResults = response.foods
+        } else {
+          searchError = response.errorMessage
         }
       } catch {
         // Handle error silently
