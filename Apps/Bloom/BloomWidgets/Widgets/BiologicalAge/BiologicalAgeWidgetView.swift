@@ -71,9 +71,9 @@ private extension BiologicalAgeWidgetContent {
 
         if let factors = entry.data?.factors, !factors.isEmpty {
           // The meter already says how far from the actual age; these say why.
-          VStack(spacing: 4) {
+          VStack(alignment: .leading, spacing: 4) {
             ForEach(factors, id: \.metric) { factor in
-              factorRow(factor)
+              factorTag(factor)
             }
           }
           .padding(.vertical, 2)
@@ -97,22 +97,26 @@ private extension BiologicalAgeWidgetContent {
     }
   }
 
-  /// A factor's name, and the years it adds or takes off in the meter's colours.
-  func factorRow(_ factor: BiologicalAgeWidgetData.Factor) -> some View {
-    HStack(spacing: 6) {
+  /// A small tag: the factor's name, and the years it adds or takes off in the meter's colours.
+  func factorTag(_ factor: BiologicalAgeWidgetData.Factor) -> some View {
+    let color = factor.years > 0 ? Color.mutedPink : Color.mutedGreen
+
+    return HStack(spacing: 4) {
       Text(BiologicalAgeMetric(rawValue: factor.metric)?.displayName ?? factor.metric)
-        .font(.system(.footnote, design: .rounded, weight: .semibold))
+        .font(.system(.caption2, design: .rounded, weight: .semibold))
         .lineLimit(1)
         .minimumScaleFactor(0.75)
-        .frame(maxWidth: .infinity, alignment: .leading)
 
       Text(verbatim: (factor.years > 0 ? "+" : "") + factor.years.format(using: .oneDecimalPlace))
-        .font(.system(.subheadline, design: .rounded, weight: .heavy))
+        .font(.system(.caption2, design: .rounded, weight: .heavy))
         .monospacedDigit()
-        .foregroundStyle(factor.years > 0 ? Color.mutedPink : Color.mutedGreen)
+        .foregroundStyle(color)
         .lineLimit(1)
         .fixedSize()
     }
+    .padding(.horizontal, 8)
+    .padding(.vertical, 3)
+    .background(color.opacity(0.16), in: Capsule())
   }
 
   @ViewBuilder
