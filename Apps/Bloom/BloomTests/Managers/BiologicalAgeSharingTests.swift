@@ -1,6 +1,7 @@
 import XCTest
 import UIKit
 import BloomFoundation
+import CoreHealth
 @testable import Bloom
 
 /// The biological age that leaves the details screen: on the share card, and in the app group for
@@ -46,6 +47,69 @@ final class BiologicalAgeSharingTests: XCTestCase {
 
     XCTAssertEqual(BiologicalAgeWidgetCache.load(from: defaults), data)
     XCTAssertEqual(BiologicalAgeWidgetCache.load(from: defaults)?.comparison, .younger(years: 4.8))
+  }
+
+  func testTheWidgetGetsTheThreeFactorsThatMovedTheAgeMostWhicheverWay() {
+    let result = BiologicalAgeResult(
+      biologicalAge: 38.6,
+      actualAge: 40,
+      lastCalculated: Date(timeIntervalSince1970: 1_800_000_000),
+      metricContributions: [
+        contribution(.sleepScore, years: -0.3),
+        contribution(.vo2Max, years: -1.8),
+        contribution(.walkingSpeed, years: 0.02),
+        contribution(.bloodPressure, years: 1.2),
+        contribution(.restingHeartRate, years: -0.6),
+      ]
+    )
+
+    XCTAssertEqual(result.widgetData.factors, [
+      .init(metric: BiologicalAgeMetric.vo2Max.rawValue, years: -1.8),
+      .init(metric: BiologicalAgeMetric.bloodPressure.rawValue, years: 1.2),
+      .init(metric: BiologicalAgeMetric.restingHeartRate.rawValue, years: -0.6),
+    ])
+    XCTAssertEqual(result.widgetData.biologicalAge, 38.6)
+    XCTAssertEqual(result.widgetData.actualAge, 40)
+  }
+
+  func testAFactorThatWouldReadAsZeroIsLeftOutOfTheWidget() {
+    let result = BiologicalAgeResult(
+      biologicalAge: 39.5,
+      actualAge: 40,
+      lastCalculated: .now,
+      metricContributions: [
+        contribution(.sleepScore, years: -0.5),
+        contribution(.walkingSpeed, years: 0.02),
+        contribution(.zoneMinutes, years: -0.04),
+      ]
+    )
+
+    XCTAssertEqual(result.widgetData.factors.map(\.metric), [BiologicalAgeMetric.sleepScore.rawValue])
+  }
+
+  func testAResultWithNoFactorsStillReachesTheWidget() {
+    let result = BiologicalAgeResult(biologicalAge: 39.5, actualAge: 40, lastCalculated: .now)
+    XCTAssertEqual(result.widgetData.factors, [])
+  }
+
+  func testTheWidgetReadsBackTheFactorsTheAppSaved() throws {
+    let suiteName = "BiologicalAgeSharingTests-\(UUID().uuidString)"
+    let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+
+    let data = BiologicalAgeWidgetData(
+      biologicalAge: 35.2,
+      actualAge: 40,
+      lastCalculated: Date(timeIntervalSince1970: 1_800_000_000),
+      factors: [.init(metric: BiologicalAgeMetric.vo2Max.rawValue, years: -1.8)]
+    )
+    BiologicalAgeWidgetCache.save(data, in: defaults)
+
+    XCTAssertEqual(BiologicalAgeWidgetCache.load(from: defaults)?.factors, data.factors)
+  }
+
+  private func contribution(_ metric: BiologicalAgeMetric, years: Double) -> MetricContribution {
+    MetricContribution(metric: metric, rawValue: 0, equivalentAge: nil, ageDelta: years, weight: 1, weightedDelta: years)
   }
 
   // MARK: - Share card

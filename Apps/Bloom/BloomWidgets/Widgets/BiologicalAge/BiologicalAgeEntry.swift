@@ -4,6 +4,7 @@
 //
 
 import BloomFoundation
+import CoreHealth
 import Foundation
 import WidgetKit
 
@@ -16,7 +17,16 @@ struct BiologicalAgeEntry: TimelineEntry {
   static var placeholder: BiologicalAgeEntry {
     BiologicalAgeEntry(
       date: .now,
-      data: BiologicalAgeWidgetData(biologicalAge: 35.2, actualAge: 40, lastCalculated: .now)
+      data: BiologicalAgeWidgetData(
+        biologicalAge: 35.2,
+        actualAge: 40,
+        lastCalculated: .now,
+        factors: [
+          .init(metric: BiologicalAgeMetric.vo2Max.rawValue, years: -1.8),
+          .init(metric: BiologicalAgeMetric.restingHeartRate.rawValue, years: -1.1),
+          .init(metric: BiologicalAgeMetric.sleepScore.rawValue, years: 0.4),
+        ]
+      )
     )
   }
 

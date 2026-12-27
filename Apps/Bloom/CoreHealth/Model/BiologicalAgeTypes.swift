@@ -87,6 +87,33 @@ public struct BiologicalAgeResult: Sendable, Codable {
   }
 }
 
+// MARK: - Widget
+
+public extension BiologicalAgeResult {
+  /// How many factors the widget has room for.
+  static let widgetFactorCount = 3
+
+  /// What the Home Screen widget shows of this result: the ages, and the factors that moved the age
+  /// most, whichever way, leaving out any that would read as 0.0.
+  var widgetData: BiologicalAgeWidgetData {
+    let factors = (metricContributions ?? [])
+      .filter { ($0.weightedDelta * 10).rounded() != 0 }
+      .sorted {
+        // Ties go by name, so the same result always lists the same three.
+        (abs($0.weightedDelta), $1.metric.rawValue) > (abs($1.weightedDelta), $0.metric.rawValue)
+      }
+      .prefix(Self.widgetFactorCount)
+      .map { BiologicalAgeWidgetData.Factor(metric: $0.metric.rawValue, years: $0.weightedDelta) }
+
+    return BiologicalAgeWidgetData(
+      biologicalAge: biologicalAge,
+      actualAge: actualAge,
+      lastCalculated: lastCalculated,
+      factors: Array(factors)
+    )
+  }
+}
+
 // MARK: - MetricContribution
 
 public struct MetricContribution: Sendable, Identifiable, Codable {

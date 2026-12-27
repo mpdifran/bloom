@@ -85,13 +85,7 @@ final actor BiologicalAgeCalculator {
     UserDefaults.standard.set(data, forKey: Self.lastResultKey)
 
     // For the Home Screen widget, which reads the app group and can't work the age out itself.
-    BiologicalAgeWidgetCache.save(
-      BiologicalAgeWidgetData(
-        biologicalAge: result.biologicalAge,
-        actualAge: result.actualAge,
-        lastCalculated: result.lastCalculated
-      )
-    )
+    BiologicalAgeWidgetCache.save(result.widgetData)
 
     // Sync to watchOS. Awaited so a background-launched app can't be suspended mid-transfer.
     await syncToWatch(result)

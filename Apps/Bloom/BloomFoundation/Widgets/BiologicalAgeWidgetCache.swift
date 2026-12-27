@@ -13,11 +13,26 @@ public struct BiologicalAgeWidgetData: Codable, Sendable, Equatable {
   public let biologicalAge: Double
   public let actualAge: Double
   public let lastCalculated: Date
+  /// What moved the age most, the biggest first. The medium widget lists them.
+  public let factors: [Factor]
 
-  public init(biologicalAge: Double, actualAge: Double, lastCalculated: Date) {
+  /// One thing that went into the age, and the years it added (positive) or took off (negative).
+  public struct Factor: Codable, Sendable, Equatable {
+    /// The metric's raw value, not its name: the widget names it in the language it is shown in.
+    public let metric: String
+    public let years: Double
+
+    public init(metric: String, years: Double) {
+      self.metric = metric
+      self.years = years
+    }
+  }
+
+  public init(biologicalAge: Double, actualAge: Double, lastCalculated: Date, factors: [Factor] = []) {
     self.biologicalAge = biologicalAge
     self.actualAge = actualAge
     self.lastCalculated = lastCalculated
+    self.factors = factors
   }
 
   public var comparison: BiologicalAgeComparison {

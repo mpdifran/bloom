@@ -508,7 +508,7 @@ Apps/Bloom/
 - **Widget Types**: Support for both standard widgets and Control Center widgets (ControlWidget)
 
 **Implementation Notes:**
-- A widget shows what it can read: Health data it fetches itself (Steps), or something the app left in the app group for it. The Biological Age widget is the second kind: the app saves each result with `BiologicalAgeWidgetCache` (BloomFoundation), which also has the widget drawn again. The widget can't work the age out itself.
+- A widget shows what it can read: Health data it fetches itself (Steps), or something the app left in the app group for it. The Biological Age widget is the second kind: the app saves each result with `BiologicalAgeWidgetCache` (BloomFoundation), which also has the widget drawn again. What is saved is `BiologicalAgeResult.widgetData`: the ages and the three factors that moved the age most, each as its metric's raw value, which the widget turns into a name in its own language. The widget can't work the age out itself.
 - Use `AppIntentTimelineProvider` for widget timeline management
 - Configure App Intents to be accessible from both targets in Xcode's target membership settings
 - Follow WidgetKit best practices for timeline updates and relevance

@@ -5,6 +5,7 @@
 
 import BloomFoundation
 import BloomUI
+import CoreHealth
 import SwiftUI
 import WidgetKit
 
@@ -65,11 +66,21 @@ private extension BiologicalAgeWidgetContent {
           .font(.system(.caption, design: .rounded, weight: .bold))
           .foregroundStyle(.secondary)
 
-        summary
-          .font(.system(.headline, design: .rounded, weight: .bold))
-          // Two lines, shrunk to fit: three left a word alone on the last.
-          .lineLimit(entry.data == nil ? 3 : 2)
-          .minimumScaleFactor(0.75)
+        if let factors = entry.data?.factors, !factors.isEmpty {
+          // The meter already says how far from the actual age; these say why.
+          VStack(spacing: 3) {
+            ForEach(factors, id: \.metric) { factor in
+              factorRow(factor)
+            }
+          }
+          .padding(.vertical, 2)
+        } else {
+          summary
+            .font(.system(.headline, design: .rounded, weight: .bold))
+            // Two lines, shrunk to fit: three left a word alone on the last.
+            .lineLimit(entry.data == nil ? 3 : 2)
+            .minimumScaleFactor(0.75)
+        }
 
         if let data = entry.data {
           Text("Calculated \(data.lastCalculated, format: .relative(presentation: .named))")
@@ -81,6 +92,25 @@ private extension BiologicalAgeWidgetContent {
       .minimumScaleFactor(0.8)
 
       Spacer(minLength: 0)
+    }
+  }
+
+  /// A factor's name, and the years it adds or takes off in the meter's colours.
+  func factorRow(_ factor: BiologicalAgeWidgetData.Factor) -> some View {
+    HStack(spacing: 6) {
+      Text(BiologicalAgeMetric(rawValue: factor.metric)?.displayName ?? factor.metric)
+        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+
+      Spacer(minLength: 0)
+
+      Text(verbatim: (factor.years > 0 ? "+" : "") + factor.years.format(using: .oneDecimalPlace))
+        .font(.system(.subheadline, design: .rounded, weight: .heavy))
+        .monospacedDigit()
+        .foregroundStyle(factor.years > 0 ? Color.mutedPink : Color.mutedGreen)
+        .lineLimit(1)
+        .fixedSize()
     }
   }
 
