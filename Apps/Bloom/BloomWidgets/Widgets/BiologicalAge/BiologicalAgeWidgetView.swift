@@ -59,7 +59,10 @@ private extension BiologicalAgeWidgetContent {
 
   var mediumView: some View {
     HStack(spacing: 16) {
+      // The meter takes its square first, and the text everything left of the width. Sharing it
+      // out with spacers left the names shrunk and cut short with room to spare.
       meter
+        .layoutPriority(1)
 
       VStack(alignment: .leading, spacing: 4) {
         Text("Biological Age")
@@ -68,7 +71,7 @@ private extension BiologicalAgeWidgetContent {
 
         if let factors = entry.data?.factors, !factors.isEmpty {
           // The meter already says how far from the actual age; these say why.
-          VStack(spacing: 3) {
+          VStack(spacing: 4) {
             ForEach(factors, id: \.metric) { factor in
               factorRow(factor)
             }
@@ -90,8 +93,7 @@ private extension BiologicalAgeWidgetContent {
       }
       .lineLimit(3)
       .minimumScaleFactor(0.8)
-
-      Spacer(minLength: 0)
+      .frame(maxWidth: .infinity, alignment: .leading)
     }
   }
 
@@ -99,11 +101,10 @@ private extension BiologicalAgeWidgetContent {
   func factorRow(_ factor: BiologicalAgeWidgetData.Factor) -> some View {
     HStack(spacing: 6) {
       Text(BiologicalAgeMetric(rawValue: factor.metric)?.displayName ?? factor.metric)
-        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+        .font(.system(.footnote, design: .rounded, weight: .semibold))
         .lineLimit(1)
-        .minimumScaleFactor(0.7)
-
-      Spacer(minLength: 0)
+        .minimumScaleFactor(0.75)
+        .frame(maxWidth: .infinity, alignment: .leading)
 
       Text(verbatim: (factor.years > 0 ? "+" : "") + factor.years.format(using: .oneDecimalPlace))
         .font(.system(.subheadline, design: .rounded, weight: .heavy))
