@@ -23,9 +23,11 @@ struct ModelPricing: Sendable {
 
 extension ModelPricing {
 
-  /// Rates as published at https://developers.openai.com/api/docs/pricing (checked 2026-08-09).
+  /// Rates as published at https://developers.openai.com/api/docs/pricing (GPT-6 rates checked 2026-12-27).
   /// Keyed by `ModelID.id`. Update alongside any model map change.
   static let table: [String: ModelPricing] = [
+    "gpt-6.1-terra": ModelPricing(inputPerMillion: 1_000_000, outputPerMillion: 5_000_000),
+    "gpt-6-luna": ModelPricing(inputPerMillion: 100_000, outputPerMillion: 500_000),
     "gpt-5.6-sol": ModelPricing(inputPerMillion: 5_000_000, outputPerMillion: 30_000_000),
     "gpt-5.6-terra": ModelPricing(inputPerMillion: 2_000_000, outputPerMillion: 12_000_000),
     "gpt-5.6-luna": ModelPricing(inputPerMillion: 200_000, outputPerMillion: 1_200_000),

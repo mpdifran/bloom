@@ -57,7 +57,7 @@ extension OpenAIService {
 
   func generateConversationTitle(userMessage: String, userID: UserIdentifier? = nil, languageName: String? = nil) async -> String? {
     do {
-      let model = ModelID.GPT5_6.luna
+      let model = ModelID.GPT6.luna
 
       // Titles show up in the conversation list, so they follow the app's language too.
       let languageInstruction: [Chat.Message.Content] = languageName
@@ -187,7 +187,7 @@ extension OpenAIService {
     userID: UserIdentifier? = nil
   ) async -> OpenAIEstimateCaloriesResponse? {
     do {
-      let model = ModelID.GPT5_6.luna
+      let model = ModelID.GPT6.luna
 
       var messages: [Chat.Message] = [
         Chat.Message(
@@ -251,12 +251,12 @@ extension OpenAIService {
 
       let response = try await openAI.responses.createResponse(
         input: inputs,
-        model: .GPT5_6.luna,
+        model: .GPT6.luna,
         instructions: .Prompt.estimateCalories,
         text: Text(format: .init(type: .jsonSchema(.aiEstimate)))
       )
 
-      await recordUsage(model: .GPT5_6.luna, usage: response.usage, userID: userID)
+      await recordUsage(model: .GPT6.luna, usage: response.usage, userID: userID)
 
       return try response.parse(OpenAIEstimateCaloriesResponse.self)
     } catch {
@@ -267,7 +267,7 @@ extension OpenAIService {
 
   func estimateCalories(textDescription: String, userID: UserIdentifier? = nil) async -> OpenAIEstimateCaloriesResponse? {
     do {
-      let model = ModelID.GPT5_6.luna
+      let model = ModelID.GPT6.luna
 
       let messages: [Chat.Message] = [
         Chat.Message(
@@ -308,12 +308,12 @@ extension OpenAIService {
 
       let response = try await openAI.responses.createResponse(
         input: inputs,
-        model: .GPT5_6.luna,
+        model: .GPT6.luna,
         instructions: .Prompt.estimateCaloriesByText,
         text: Text(format: .init(type: .jsonSchema(.textAIEstimate)))
       )
 
-      await recordUsage(model: .GPT5_6.luna, usage: response.usage, userID: userID)
+      await recordUsage(model: .GPT6.luna, usage: response.usage, userID: userID)
 
       return try response.parse(OpenAIEstimateCaloriesResponse.self)
     } catch {
@@ -434,11 +434,11 @@ extension OpenAIService {
     }
 
     let response = try await openAI.chats.create(
-      model: .GPT5_6.luna,
+      model: .GPT6.luna,
       messages: messages
     )
 
-    await recordUsage(model: .GPT5_6.luna, usage: response.usage, userID: userID)
+    await recordUsage(model: .GPT6.luna, usage: response.usage, userID: userID)
 
     struct EvaluationResponse: Codable {
       let accuracyScore: Int
@@ -487,12 +487,12 @@ private extension OpenAIService {
       ]
 
       let response = try await openAI.chats.create(
-        model: .GPT5_6.luna,
+        model: .GPT6.luna,
         messages: messages,
         responseFormat: ResponseFormat(type: .jsonSchema(.nutritionLabelParse))
       )
 
-      await recordUsage(model: .GPT5_6.luna, usage: response.usage, userID: userID)
+      await recordUsage(model: .GPT6.luna, usage: response.usage, userID: userID)
 
       return try response.parse(OpenAINutritionLabelParseResponse.self)
     } catch {
@@ -532,12 +532,12 @@ private extension OpenAIService {
       ]
 
       let response = try await openAI.chats.create(
-        model: .GPT5_6.luna,
+        model: .GPT6.luna,
         messages: messages,
         responseFormat: ResponseFormat(type: .jsonSchema(.packagingParse))
       )
 
-      await recordUsage(model: .GPT5_6.luna, usage: response.usage, userID: userID)
+      await recordUsage(model: .GPT6.luna, usage: response.usage, userID: userID)
 
       return try response.parse(OpenAIPackagingParseResponse.self)
     } catch {
@@ -558,7 +558,7 @@ extension OpenAIService {
     contextText: String?,
     userID: UserIdentifier? = nil
   ) async throws -> [MagicScanStatusResponse.Serving] {
-    let model = ModelID.GPT5_6.luna
+    let model = ModelID.GPT6.luna
 
     var messages: [Chat.Message] = []
 
@@ -644,7 +644,7 @@ extension OpenAIService {
     userID: UserIdentifier? = nil
   ) async throws -> [MagicScanStatusResponse.Serving] {
     // Cheapest tier that handles vision; revisit if scan accuracy regresses.
-    let model = ModelID.GPT5_6.luna
+    let model = ModelID.GPT6.luna
 
     var messages: [Chat.Message] = []
 
@@ -782,12 +782,12 @@ extension OpenAIService {
     ]
 
     let chat = try await openAI.chats.create(
-      model: .GPT5_6.luna,
+      model: .GPT6.luna,
       messages: messages,
       responseFormat: ResponseFormat(type: .jsonSchema(.generateWorkoutPlan))
     )
 
-    await recordUsage(model: .GPT5_6.luna, usage: chat.usage, userID: userID)
+    await recordUsage(model: .GPT6.luna, usage: chat.usage, userID: userID)
 
     guard let response = try chat.parse(OpenAIGenerateWorkoutPlanResponse.self) else {
       throw Abort(.internalServerError)

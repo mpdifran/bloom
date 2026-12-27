@@ -45,6 +45,17 @@ struct DetectedFoodParsingTests {
     #expect(String.Prompt.foodCorrectionByReplacing.contains(#""replacesPrevious": true"#))
   }
 
+  /// Reported as "I can see the thinking process of the AI".
+  @Test func theBasePromptForbidsNarratingReasoning() {
+    #expect(String.Prompt.chatAssistant.contains("Never show your reasoning or planning"))
+  }
+
+  /// A model with no price is charged at the dearest rate, which would cut users off early.
+  @Test func theModelsInUseArePriced() {
+    #expect(ModelPricing.cost(model: .GPT6.terra, inputTokens: 1_000_000, outputTokens: 1_000_000) == 6_000_000)
+    #expect(ModelPricing.cost(model: .GPT6.luna, inputTokens: 1_000_000, outputTokens: 1_000_000) == 600_000)
+  }
+
   /// Clients already in the wild declare 1 and must keep getting search.
   @Test func capabilityThresholdsDontMoveWithTheCurrentVersion() {
     #expect(SocketMessage.sourcesProtocolVersion == 1)

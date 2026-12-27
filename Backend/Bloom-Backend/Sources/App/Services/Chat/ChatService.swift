@@ -35,7 +35,7 @@ final class ChatService: Sendable {
     self.logger = logger
   }
 
-  private let modelID = ModelID.GPT5_6.luna
+  private let modelID = ModelID.GPT6.terra
 
   private let encoder = JSONEncoder.bloomModel
   private let decoder = JSONDecoder.bloomModel
