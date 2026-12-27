@@ -66,7 +66,9 @@ public struct BiologicalAgeMeter: View {
             .font(.system(size: size * 0.22, weight: .heavy, design: .rounded))
             .contentTransition(.numericText(value: biologicalAge ?? 0))
 
+          // No age yet (a widget before the first result): no difference to show either.
           ageDifferenceBadge(size: size)
+            .opacity(biologicalAge == nil ? 0 : 1)
         }
       }
       .frame(width: geometry.size.width, height: geometry.size.height)

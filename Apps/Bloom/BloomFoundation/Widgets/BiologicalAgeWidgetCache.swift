@@ -27,7 +27,7 @@ public struct BiologicalAgeWidgetData: Codable, Sendable, Equatable {
 
 /// How a biological age stands against the actual one, to the one decimal place the meter shows:
 /// 0.04 of a year is no difference.
-public enum BiologicalAgeComparison: Equatable, Sendable {
+@frozen public enum BiologicalAgeComparison: Equatable, Sendable {
   case younger(years: Double)
   case older(years: Double)
   case same

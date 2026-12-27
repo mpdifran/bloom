@@ -76,6 +76,8 @@ private extension BiologicalAgeShareCard {
           .fixedSize(horizontal: false, vertical: true)
       }
       .padding(24)
+      // Without Bud's picture nothing else is as wide as the card.
+      .frame(maxWidth: .infinity)
     }
   }
 

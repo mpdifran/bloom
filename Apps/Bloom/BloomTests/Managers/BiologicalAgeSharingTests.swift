@@ -56,9 +56,10 @@ final class BiologicalAgeSharingTests: XCTestCase {
   }
 
   func testTheShareMessageForAnOlderAgeGivesTheAgeAndNoComparison() {
-    let card = BiologicalAgeShareCard(biologicalAge: 43.1, actualAge: 40)
+    // 2.6 years older: digits that are not also in the age itself.
+    let card = BiologicalAgeShareCard(biologicalAge: 43.1, actualAge: 40.5)
     XCTAssertTrue(card.shareMessage.contains(43.1.format(using: .oneDecimalPlace)), card.shareMessage)
-    XCTAssertFalse(card.shareMessage.contains(3.1.format(using: .oneDecimalPlace)), card.shareMessage)
+    XCTAssertFalse(card.shareMessage.contains(2.6.format(using: .oneDecimalPlace)), card.shareMessage)
   }
 
   func testTheCardRendersToAPictureTheShareSheetCanSend() throws {

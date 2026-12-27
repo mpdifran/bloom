@@ -19,7 +19,8 @@ jobs:
   # Best effort, and never in the way of the triage. It needs a Mac (atos, dwarfdump), and GitHub's
   # hosted Macs are often not to be had: from 2026-12-21 every run waited 15 minutes for one and was
   # then given up on, which stopped the triage too while both were one job. A report it misses is
-  # symbolicated by the next run that gets a Mac.
+  # symbolicated by the next run that gets a Mac. GitHub still marks such a run failed, whatever
+  # continue-on-error says, though the triage ran (checked 2026-12-27).
   #
   # GitHub-hosted rather than self-hosted: this repository is public, and a self-hosted runner on a
   # public repository runs whatever a fork's workflow asks it to.

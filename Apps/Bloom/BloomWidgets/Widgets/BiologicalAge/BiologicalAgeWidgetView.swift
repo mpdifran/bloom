@@ -67,7 +67,9 @@ private extension BiologicalAgeWidgetContent {
 
         summary
           .font(.system(.headline, design: .rounded, weight: .bold))
-          .fixedSize(horizontal: false, vertical: true)
+          // Two lines, shrunk to fit: three left a word alone on the last.
+          .lineLimit(entry.data == nil ? 3 : 2)
+          .minimumScaleFactor(0.75)
 
         if let data = entry.data {
           Text("Calculated \(data.lastCalculated, format: .relative(presentation: .named))")
