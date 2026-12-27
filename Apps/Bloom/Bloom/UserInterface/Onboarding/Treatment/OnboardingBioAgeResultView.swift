@@ -41,7 +41,10 @@ struct OnboardingBioAgeResultView: View {
         case .calculating:
           calculatingSection
         case .calculated(let result):
-          resultSection(result)
+          Group {
+            resultSection(result)
+          }
+          .transition(.replacing)
         case .notEnoughData:
           notEnoughDataSection
         }
@@ -126,14 +129,11 @@ private extension OnboardingBioAgeResultView {
 
     if let result {
       phase = .calculated(result)
+      shownBioAge = result.biologicalAge
     } else {
       phase = .notEnoughData
     }
     TelemetryDeck.signal("OB Bio Age Outcome", parameters: ["outcome": phase.name])
-
-    // A moment later, so the meter is on screen to animate to it.
-    await Delay(300)
-    shownBioAge = result?.biologicalAge
   }
 
   func bounceMeter() async {
@@ -141,7 +141,7 @@ private extension OnboardingBioAgeResultView {
 
     var side = -1.0
     while phase.isCalculating, !Task.isCancelled {
-      bounceOffset = side * .random(in: 2...9)
+      bounceOffset = side * .random(in: 3...7)
       side *= -1
       await Delay(550)
     }
@@ -173,7 +173,7 @@ private extension OnboardingBioAgeResultView {
       .secondaryOnboardingTextStyle()
       .multilineTextAlignment(.center)
       .horizontallyCentered()
-    .transition(.opacity)
+    .transition(.replacing)
   }
 
   @ViewBuilder
