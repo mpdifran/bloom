@@ -16,11 +16,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  triage:
-    # GitHub-hosted rather than self-hosted: this repository is public, and a self-hosted runner
-    # on a public repository runs whatever a fork's workflow asks it to. macOS for atos/dwarfdump.
+  # Best effort, and never in the way of the triage. It needs a Mac (atos, dwarfdump), and GitHub's
+  # hosted Macs are often not to be had: from 2026-12-21 every run waited 15 minutes for one and was
+  # then given up on, which stopped the triage too while both were one job. A report it misses is
+  # symbolicated by the next run that gets a Mac.
+  #
+  # GitHub-hosted rather than self-hosted: this repository is public, and a self-hosted runner on a
+  # public repository runs whatever a fork's workflow asks it to.
+  symbolicate:
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v5
         with:
@@ -30,6 +36,19 @@ jobs:
         env:
           CRASH_ADMIN_SECRET: ${{ secrets.CRASH_ADMIN_SECRET }}
         run: Apps/Bloom/Scripts/symbolicate-crashes.sh --limit 50 || echo "::warning::Symbolication failed; triaging what's there"
+
+  # On Linux, which is always to be had: the script needs only curl and jq. It waits for the
+  # symbolication so it reads resolved frames when there are any, and runs whether or not that
+  # worked.
+  triage:
+    needs: symbolicate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: develop
 
       - name: Triage crash groups
         env:

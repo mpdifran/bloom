@@ -210,6 +210,11 @@ ${CONTEXT}"
 
   if [[ "$HTTP_CODE" != "200" ]]; then
     echo "::warning::Claude API call failed for $APP (HTTP $HTTP_CODE): $BODY"
+    # Said in the summary too: the run stays green, so otherwise nobody hears that crashes came in
+    # and went unread (a key out of credits fails every call this way).
+    MESSAGE+="Bloom crashes - $APP
+$COUNT group(s) with new activity, not triaged: the Claude API call failed (HTTP $HTTP_CODE).
+"
     continue
   fi
 
@@ -218,6 +223,9 @@ ${CONTEXT}"
     # "refusal" after the fallback also declined, or "max_tokens" - either way the JSON isn't
     # complete, so there is nothing safe to write back.
     echo "::warning::Claude stopped with $STOP_REASON for $APP; skipping"
+    MESSAGE+="Bloom crashes - $APP
+$COUNT group(s) with new activity, not triaged: Claude stopped with $STOP_REASON.
+"
     continue
   fi
 
