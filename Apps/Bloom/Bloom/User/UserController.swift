@@ -240,7 +240,7 @@ extension UserController {
     lastIdentifyDate = nil
 
     registerDetailsWithRevenueCat()
-    ChatController.shared.disconnect()
+    await ChatController.shared.disconnect()
 
     // Notify token manager of logout
     await PushNotificationTokenManager.shared.handleAuthenticationStateChange(isAuthenticated: false)
@@ -258,7 +258,7 @@ extension UserController {
     lastIdentifyDate = nil
 
     registerDetailsWithRevenueCat()
-    ChatController.shared.disconnect()
+    await ChatController.shared.disconnect()
 
     // Notify token manager of account deletion
     await PushNotificationTokenManager.shared.handleAuthenticationStateChange(isAuthenticated: false)
