@@ -17,12 +17,10 @@ import CoreNetwork
 /// through `SignInIfNeeded`, `SignedInAction` or `EntitledAction`.
 struct SignInView: View {
   let reason: SignInReason
-  /// Called once, when the sheet has gone, with whether the user is signed in.
-  let onDismiss: (Bool) -> Void
+  let presentation: SignInPresentation
 
   @State private var authorizationState: String?
   @State private var error: Error?
-  @State private var hasCalledOnDismiss = false
   @State private var viewModel = ViewModel()
 
   @Environment(\.dismiss) private var dismiss
@@ -72,13 +70,11 @@ struct SignInView: View {
     .interactiveDismissDisabled(viewModel.isAuthenticating)
     .alert(error: $error)
     .onAppear {
+      presentation.didAppear()
       TelemetryDeck.signal("View Login", parameters: ["reason": reason.rawValue])
     }
     .onDisappear {
-      guard !hasCalledOnDismiss else { return }
-
-      hasCalledOnDismiss = true
-      onDismiss(AuthTokenManager.shared.isAuthenticated)
+      presentation.didDisappear()
     }
   }
 }
@@ -189,7 +185,7 @@ private extension SignInView {
 
   PreviewEnvironment {
     Button {
-      presentedSheet = SignInView(reason: .chat) { _ in }.asAny
+      presentedSheet = SignInView(reason: .chat, presentation: SignInPresentation { _ in }).asAny
     } label: {
       Text(verbatim: "Sign In")
     }

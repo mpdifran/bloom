@@ -16,14 +16,43 @@ import CoreNetwork
 func SignInIfNeeded(presentedSheet: Binding<AnyView?>, reason: SignInReason) async -> Bool {
   guard !AuthTokenManager.shared.isAuthenticated else { return true }
 
-  let isSignedIn = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
-    presentedSheet.wrappedValue = SignInView(reason: reason) { isSignedIn in
+  return await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+    let presentation = SignInPresentation { isSignedIn in
       continuation.resume(returning: isSignedIn)
-    }.asAny
+    }
+    presentedSheet.wrappedValue = SignInView(reason: reason, presentation: presentation).asAny
   }
-  // Whatever comes next may present from the same binding.
-  await Delay(300)
-  return isSignedIn
+}
+
+/// Knows when the sign-in sheet has really gone. A sheet presented as a full screen cover closes, as
+/// it is after the paywall, can disappear and come straight back. Taking that for the user closing
+/// it would drop what they were doing with the sheet still up.
+@MainActor
+final class SignInPresentation {
+  private var onDismiss: ((Bool) -> Void)?
+  private var isVisible = false
+
+  /// - Parameter onDismiss: Called once, when the sheet has gone and another can be presented, with
+  ///   whether the user is signed in.
+  init(onDismiss: @escaping (Bool) -> Void) {
+    self.onDismiss = onDismiss
+  }
+
+  func didAppear() {
+    isVisible = true
+  }
+
+  func didDisappear() {
+    isVisible = false
+
+    Task {
+      await Delay(400)
+      guard !isVisible else { return }
+
+      onDismiss?(AuthTokenManager.shared.isAuthenticated)
+      onDismiss = nil
+    }
+  }
 }
 
 /// Runs an action that needs an account, asking the user to sign in first if they haven't. Closing
