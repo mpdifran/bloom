@@ -137,7 +137,7 @@ struct BiologicalAgeMeter: View {
     }
     .aspectRatio(1, contentMode: .fit)
     .animation(
-      centerContentKind == .loading ? .spring(duration: 1.6, bounce: 0.3) : .easeInOut(duration: 1.5),
+      .easeInOut(duration: centerContentKind == .loading ? 2 : 1.5),
       value: biologicalAge
     )
   }
