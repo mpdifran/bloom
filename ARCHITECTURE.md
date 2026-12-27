@@ -893,7 +893,7 @@ cheapest tier that clears the quality bar for that endpoint, and justify anythin
 
 | Endpoint | Model | Rationale |
 |---|---|---|
-| Chat (`ChatService`) | `gpt-6.1-terra` | The paid feature, and the one with long threads, where the luna tier recalls poorly. Ten times luna's rate, on a few hundred answers a month (2026-12) |
+| Chat (`ChatService`) | `gpt-6-luna` | On 2026-12-27 the same ten messages (a question, logging a meal, a correction, a weight, a photo, web search, sleep data) passed every check on luna and on `gpt-6.1-terra`, at about 0.1 cents a message against 1 cent. Long threads were not compared: `gpt-6.1-terra` is the step up if recall there falls short |
 | Today insights, monitor insight (`HealthReportService`) | `gpt-6-luna` | Single-shot summarization, not recall-heavy |
 | Food estimation, nutrition label / packaging parse, magic scan (text + vision), workout plans | `gpt-6-luna` | High volume, short context |
 | Conversation titles, web domain classifier | `gpt-6-luna` | No reasoning required |

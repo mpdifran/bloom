@@ -209,8 +209,7 @@ extension Application {
 extension Application {
 
   /// Max AI spend for a single user per rolling day, in µ$. Configure via `AI_COST_DAILY_LIMIT_MICRODOLLARS`.
-  /// Default is $0.25/day, sized for the luna tier. Chat's model costs ten times as much, so a
-  /// deployment where people chat a lot sets this higher.
+  /// Default is $0.25/day, sized for the luna tier, which every call uses.
   var aiCostDailyLimit: Int {
     Environment.get("AI_COST_DAILY_LIMIT_MICRODOLLARS").flatMap(Int.init) ?? 250_000
   }
