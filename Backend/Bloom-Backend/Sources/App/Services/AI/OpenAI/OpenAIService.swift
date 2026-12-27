@@ -287,8 +287,8 @@ extension OpenAIService {
       let response = try await openAI.chats.create(
         model: model,
         messages: messages,
-        temperature: 0.3,
-        topP: 0.6,
+        // No temperature or topP: the models in use take only the default for each, and
+        // refuse the whole request otherwise.
         responseFormat: ResponseFormat(type: .jsonSchema(.textAIEstimate))
       )
 

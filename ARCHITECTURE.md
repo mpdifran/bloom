@@ -906,6 +906,10 @@ The GPT-5 family (`gpt-5`, `-mini`, `-nano`) and `o3` are shut down as of 2026-1
 
 Keep `reasoning: .init(effort: .low, ...)` on Responses API calls — reasoning tokens bill as output.
 
+Don't pass `temperature` or `topP`: `gpt-5.6-luna`, `gpt-6-luna` and `gpt-6.1-terra` take only the
+default for each and answer 400 to anything else (checked 2026-12-27). The text food estimate
+(`estimateCalories(textDescription:)`) sent both and failed every time until then.
+
 ### Cost-weighted usage limiting
 
 `AIUsageLimiter` caps per-user spend in **micro-dollars (µ$)**, not tokens — the model map spans a
