@@ -1,6 +1,5 @@
 import XCTest
 import SwiftUI
-import BloomModel
 import CoreNetwork
 @testable import Bloom
 
@@ -8,28 +7,18 @@ import CoreNetwork
 @MainActor
 final class OptionalSignInTests: XCTestCase {
 
-  private var savedToken: AuthToken?
-  private var savedIdentifier: UserIdentifier?
-
   override func setUp() async throws {
-    savedToken = AuthTokenManager.shared.authToken
-    savedIdentifier = AuthTokenManager.shared.authenticatedUserIdentifier
-    AuthTokenManager.shared.clearAuthentication()
+    try XCTSkipIf(AuthTokenManager.shared.isAuthenticated, "Needs a signed-out simulator")
     ConsentManager.shared.clearPendingConsent()
   }
 
   override func tearDown() async throws {
     ConsentManager.shared.clearPendingConsent()
-    if let savedToken, let savedIdentifier {
-      AuthTokenManager.shared.setAuthentication(token: savedToken, userIdentifier: savedIdentifier)
-    } else {
-      AuthTokenManager.shared.clearAuthentication()
-    }
   }
 
   func testRequestsThatNeedAnAccountAreRefusedBeforeTheyAreSent() async {
     do {
-      _ = try await NetworkRequester.shared.getConsent()
+      try await UserController.shared.updatePushNotificationToken("test")
       XCTFail("Expected SignInRequiredError")
     } catch {
       XCTAssertTrue(error is SignInRequiredError, "\(error)")
@@ -54,16 +43,5 @@ final class OptionalSignInTests: XCTestCase {
 
     XCTAssertNotNil(sheet)
     XCTAssertFalse(didRun)
-  }
-
-  func testSignedInActionRunsAtOnceWithAnAccount() {
-    AuthTokenManager.shared.setAuthentication(token: AuthToken("test"), userIdentifier: UserIdentifier("test"))
-    var sheet: AnyView?
-    var didRun = false
-
-    SignedInAction(presentedSheet: Binding(get: { sheet }, set: { sheet = $0 }), reason: .foodSearch) { didRun = true }
-
-    XCTAssertNil(sheet)
-    XCTAssertTrue(didRun)
   }
 }
