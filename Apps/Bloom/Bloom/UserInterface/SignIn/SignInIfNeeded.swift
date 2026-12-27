@@ -31,6 +31,7 @@ func SignInIfNeeded(presentedSheet: Binding<AnyView?>, reason: SignInReason) asy
 final class SignInPresentation {
   private var onDismiss: ((Bool) -> Void)?
   private var isVisible = false
+  private var hasAppeared = false
 
   /// - Parameter onDismiss: Called once, when the sheet has gone and another can be presented, with
   ///   whether the user is signed in.
@@ -38,8 +39,13 @@ final class SignInPresentation {
     self.onDismiss = onDismiss
   }
 
-  func didAppear() {
+  /// - Parameter onFirstAppear: Called the first time only, so coming back isn't counted as a view.
+  func didAppear(onFirstAppear: () -> Void) {
     isVisible = true
+    guard !hasAppeared else { return }
+
+    hasAppeared = true
+    onFirstAppear()
   }
 
   func didDisappear() {

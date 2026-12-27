@@ -70,8 +70,9 @@ struct SignInView: View {
     .interactiveDismissDisabled(viewModel.isAuthenticating)
     .alert(error: $error)
     .onAppear {
-      presentation.didAppear()
-      TelemetryDeck.signal("View Login", parameters: ["reason": reason.rawValue])
+      presentation.didAppear {
+        TelemetryDeck.signal("View Login", parameters: ["reason": reason.rawValue])
+      }
     }
     .onDisappear {
       presentation.didDisappear()
