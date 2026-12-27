@@ -365,6 +365,8 @@ Receives messages as binary/text data, decodes SocketMessage types:
 - Mark `hasPerformedAction: true`
 - Actions include: saving to HealthKit, creating reminders, etc.
 
+**A meal's photo (`ChatMealPhoto`):** a meal logged from chat keeps the photo sent with the request it answers (matched by `requestID`), cropped and resized as food logs store theirs. Only when exactly one photo was sent: with several, which shows the food can't be told. A correction (`replacesPrevious`) with no photo of its own keeps the photo of the entry it replaces.
+
 #### 4. ToolCallsRequest (Health Queries)
 **Handler:** `Apps/Bloom/Bloom/UserInterface/Chat/ChatLogic/ChatController.swift:600`
 

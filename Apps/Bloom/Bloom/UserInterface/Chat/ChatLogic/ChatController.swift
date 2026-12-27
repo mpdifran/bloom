@@ -500,7 +500,11 @@ private extension ChatController {
       case .detectedFood(let content):
         data = try? JSONEncoder.bloomModel.encode(content)
         if !richContentMessage.isTemporary {
-          dbID = try? await self.autoLog(detectedFood: content, conversationID: conversationID)
+          dbID = try? await self.autoLog(
+            detectedFood: content,
+            conversationID: conversationID,
+            requestID: richContentMessage.requestID
+          )
         }
       case .logWeight(let content):
         data = try? JSONEncoder.bloomModel.encode(content)
@@ -865,16 +869,26 @@ private extension ChatController {
     return sample.uuid.uuidString
   }
 
-  func autoLog(detectedFood: SocketMessage.DetectedFood, conversationID: String) async throws -> String {
+  func autoLog(
+    detectedFood: SocketMessage.DetectedFood,
+    conversationID: String,
+    requestID: String?
+  ) async throws -> String {
     let servings = detectedFood.foodItemServings.map { $0.asServing() }
     let replacesPrevious = detectedFood.replacesPrevious == true
 
     return try await Task { @MainActor in
       let modelContext = ContainerHolder.shared.createContext()
+      // The photo sent with the request. A correction rarely comes with one, so it keeps the photo
+      // of the entry it replaces, read here before that entry is removed.
+      var photo = ChatMealPhoto.photo(requestID: requestID, modelContext: modelContext)
+      if photo == nil, replacesPrevious {
+        photo = Self.lastLoggedFoodPhoto(conversationID: conversationID, modelContext: modelContext)
+      }
       let foodLogID = try await NutritionTrackingViewModel.shared.log(
         modelContext: modelContext,
         name: detectedFood.name,
-        imageData: nil, // TODO: Link image from chat?
+        imageData: photo,
         numberOfServings: 1,
         foodItemServings: servings,
         date: detectedFood.date ?? .now,
@@ -896,23 +910,8 @@ private extension ChatController {
   /// card keeps its `dbID`, which is why `hasPerformedAction` is checked too.
   @MainActor
   static func removeLastLoggedFood(conversationID: String, modelContext: ModelContext) async {
-    var descriptor = FetchDescriptor<ChatMessage>(
-      predicate: #Predicate<ChatMessage> { message in
-        message.conversation?.id == conversationID
-          && message.hasPerformedAction
-          && message.dbID != nil
-          && message.richContent != nil
-      },
-      sortBy: [SortDescriptor(\.date, order: .reverse)]
-    )
-    descriptor.fetchLimit = 20
-
-    let decoder = JSONDecoder.bloomModel
     guard
-      let messages = try? modelContext.fetch(descriptor),
-      let message = messages.first(where: { message in
-        message.richContent.flatMap { try? decoder.decode(SocketMessage.DetectedFood.self, from: $0) } != nil
-      }),
+      let message = lastLoggedFoodMessage(conversationID: conversationID, modelContext: modelContext),
       let dbID = message.dbID
     else { return }
 
@@ -930,6 +929,37 @@ private extension ChatController {
         category: .thrownException,
         message: error.localizedDescription
       )
+    }
+  }
+
+  /// The photo on the entry `removeLastLoggedFood` would remove.
+  @MainActor
+  static func lastLoggedFoodPhoto(conversationID: String, modelContext: ModelContext) -> Data? {
+    guard
+      let dbID = lastLoggedFoodMessage(conversationID: conversationID, modelContext: modelContext)?.dbID,
+      let log = try? modelContext.fetchFoodItemLog(id: dbID)
+    else { return nil }
+
+    return log.imageData
+  }
+
+  /// The most recent food card in this conversation that is still logged.
+  @MainActor
+  static func lastLoggedFoodMessage(conversationID: String, modelContext: ModelContext) -> ChatMessage? {
+    var descriptor = FetchDescriptor<ChatMessage>(
+      predicate: #Predicate<ChatMessage> { message in
+        message.conversation?.id == conversationID
+          && message.hasPerformedAction
+          && message.dbID != nil
+          && message.richContent != nil
+      },
+      sortBy: [SortDescriptor(\.date, order: .reverse)]
+    )
+    descriptor.fetchLimit = 20
+
+    let decoder = JSONDecoder.bloomModel
+    return (try? modelContext.fetch(descriptor))?.first { message in
+      message.richContent.flatMap { try? decoder.decode(SocketMessage.DetectedFood.self, from: $0) } != nil
     }
   }
 

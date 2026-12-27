@@ -165,7 +165,7 @@ private extension ChatDetectedFoodCell {
     let foodLogID = try await nutritionViewModel.log(
       modelContext: modelContext,
       name: name,
-      imageData: nil,
+      imageData: ChatMealPhoto.photo(chatMessageID: chatMessageID, modelContext: modelContext),
       numberOfServings: 1,
       foodItemServings: servings,
       date: date,
