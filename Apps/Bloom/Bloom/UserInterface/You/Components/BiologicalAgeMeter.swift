@@ -10,6 +10,16 @@ import AppUI
 import CoreHealth
 import SFSafeSymbols
 
+extension AnyTransition {
+  /// The old view is gone before the new one comes, so words and numbers in the same place never overlap.
+  static var replacing: AnyTransition {
+    .asymmetric(
+      insertion: .opacity.animation(.easeOut(duration: 0.3).delay(0.2)),
+      removal: .opacity.animation(.easeOut(duration: 0.2))
+    )
+  }
+}
+
 extension BiologicalAgeMeter {
   enum CenterContentKind {
     case bioAge
@@ -83,11 +93,7 @@ struct BiologicalAgeMeter: View {
           .frame(width: radius * 2, height: radius * 2)
 
         // Progress arc (from center to current position)
-        Circle()
-          .trim(
-            from: ageDifference < 0 ? normalizedPosition : centerAngle,
-            to: ageDifference < 0 ? centerAngle : normalizedPosition
-          )
+        ProgressArc(position: normalizedPosition, center: centerAngle)
           .stroke(progressColor, style: StrokeStyle(lineWidth: size * 0.16, lineCap: .round))
           .rotationEffect(.degrees(90))
           .frame(width: radius * 2, height: radius * 2)
@@ -110,6 +116,7 @@ struct BiologicalAgeMeter: View {
 
             ageDifferenceBadge(size: size)
           }
+          .transition(.replacing)
         case .profileImage:
           UserProfilePhotoView(dimension: size * 0.5)
             .overlay {
@@ -122,6 +129,7 @@ struct BiologicalAgeMeter: View {
           CircularSpinnerView()
             .scaleEffect(size * 0.22 / 20)
             .foregroundStyle(.tint)
+            .transition(.replacing)
             .transition(.opacity)
         }
       }
@@ -136,6 +144,23 @@ struct BiologicalAgeMeter: View {
 }
 
 private extension BiologicalAgeMeter {
+
+  /// Always runs from the middle to the indicator, also while animating from one side to the other.
+  struct ProgressArc: Shape {
+    var position: Double
+    let center: Double
+
+    var animatableData: Double {
+      get { position }
+      set { position = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+      Circle()
+        .path(in: rect)
+        .trimmedPath(from: min(position, center), to: max(position, center))
+    }
+  }
 
   func ageDifferenceBadge(size: CGFloat) -> some View {
     Text(ageDifferenceText)
