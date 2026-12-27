@@ -117,7 +117,7 @@ private extension OnboardingBioAgeResultView {
     let calculator = BiologicalAgeCalculator.shared
 
     // Long enough to see the meter bounce.
-    async let minimumWait: Void = Delay(2500)
+    async let minimumWait: Void = Delay(3000)
     // Refreshing does nothing until the stored result has been loaded.
     await calculator.loadLatestResult()
     // Forced, as an earlier result may predate the birth year or the Health data just shared.
@@ -143,7 +143,7 @@ private extension OnboardingBioAgeResultView {
     while phase.isCalculating, !Task.isCancelled {
       bounceOffset = side * .random(in: 3...7)
       side *= -1
-      await Delay(550)
+      await Delay(850)
     }
   }
 }
