@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import UIKit
 import DataContainer
 @testable import Bloom
 
