@@ -1123,7 +1123,7 @@ extension DeveloperSettingsView {
           }
         } else {
           Button("Show Log In") {
-            presentedSheet = SignInView(reason: .settings) { _ in }.asAny
+            presentedSheet = SignInView(reason: .settings, presentation: SignInPresentation { _ in }).asAny
           }
           .frame(height: 60)
         }
