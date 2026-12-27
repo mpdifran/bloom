@@ -80,6 +80,12 @@ struct YouView: View {
           presentedNavigationDestination = MobilityDetailsView().asAny
         }
       }
+      .onChange(of: tabController.pendingBiologicalAgeNavigation) { _, shouldNavigate in
+        if shouldNavigate {
+          tabController.pendingBiologicalAgeNavigation = false
+          presentedNavigationDestination = BiologicalAgeDetailsView().asAny
+        }
+      }
       .onChange(of: tabController.pendingMonitorNavigation) { _, newValue in
         if let monitorType = newValue {
           presentedNavigationDestination = MonitorView(initialDetail: monitorType).asAny

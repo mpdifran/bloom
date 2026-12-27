@@ -297,6 +297,12 @@ AASA files are served at `https://api.trybloom.app/.well-known/apple-app-site-as
 - `https://api.trybloom.app/vital/bowel-movements` - View Bowel Movements vital
 - `https://api.trybloom.app/vital/cardio-fitness` - View Cardio Fitness vital
 
+#### You Shortcuts
+- `https://api.trybloom.app/you/steps` - Steps and walking details
+  - Used by: Steps widget
+- `https://api.trybloom.app/you/biological-age` - Biological age details
+  - Used by: Biological Age widget
+
 ### URL Handling Pattern
 All deep links are handled in `RootView.handleURL()`:
 
@@ -502,6 +508,7 @@ Apps/Bloom/
 - **Widget Types**: Support for both standard widgets and Control Center widgets (ControlWidget)
 
 **Implementation Notes:**
+- A widget shows what it can read: Health data it fetches itself (Steps), or something the app left in the app group for it. The Biological Age widget is the second kind: the app saves each result with `BiologicalAgeWidgetCache` (BloomFoundation), which also has the widget drawn again. The widget can't work the age out itself.
 - Use `AppIntentTimelineProvider` for widget timeline management
 - Configure App Intents to be accessible from both targets in Xcode's target membership settings
 - Follow WidgetKit best practices for timeline updates and relevance
@@ -762,6 +769,18 @@ Default parameters ride along with every signal, so any query can break down by 
 Fire each event from exactly one place. If a value is worth attaching, add it as a parameter to the
 existing signal rather than sending a second signal from the caller.
 
+**Who is really using the app.** `TelemetryDeck.Session.started` is not it: Health's background
+delivery and notifications launch the app with nobody looking, and each launch starts a session (in
+December 2026, 106 of 176 "active" users had sent nothing else). `View Tab` is: `RootView` sends it,
+with the tab's English name as `Tab`, when the tabs first show in the foreground, on each return to
+the app, and on each switch of tab. Count people by it, and send it from nowhere else.
+
+**Asking for a rating** goes through `RatingPromptTracker`, which keeps the prompts apart (three
+months, and once per version for the moments below) and sends `Show App Rating Prompt` with its
+`source`. Two kinds of moment: ten good events counted up (`recordEvent()`), and one the user is
+plainly pleased at, which asks without the count: sharing a celebration, and a biological age below
+their actual age (three seconds into its details screen, or after sharing it).
+
 ## Crash Reporting
 
 Bloom reports its own crashes to the Bloom backend; there is no third-party crash SDK. Ported from AirChat's reporter, which reports into Northstar the same way.
@@ -781,7 +800,7 @@ Bloom reports its own crashes to the Bloom backend; there is no third-party cras
 **Symbols and triage**:
 - `ci_scripts/ci_post_xcodebuild.sh` zips every dSYM in a Bloom archive, uploads it to the S3 bucket under `dsyms/` via a presigned URL, and registers each binary's UUID. Needs `CRASH_ADMIN_SECRET` on the Xcode Cloud workflow.
 - `Apps/Bloom/Scripts/symbolicate-crashes.sh` matches frames to dSYMs by UUID and resolves them with `atos -l`. Use `--local <DerivedData dir>` for a debug build.
-- `.github/workflows/crash-triage.yml` symbolicates daily, has Claude classify groups that saw activity, writes the result onto each group, and posts to Telegram.
+- `.github/workflows/crash-triage.yml` runs daily in two jobs. `symbolicate` needs a Mac and is best effort: GitHub's hosted Macs are often not to be had (the job is given up on after 15 minutes), and this public repository can't use a self-hosted one. `triage` runs on Linux whether or not that worked: Claude classifies the groups that saw activity, the result is written onto each group, and the summary goes to Telegram, which also says when the Claude call failed.
 
 ## Performance Patterns
 

@@ -94,9 +94,9 @@ private extension ExistingUserHealthDataConsentView {
 
   @ViewBuilder
   var shelfContent: some View {
-    Text("I confirm I’m the age of majority where I live and consent to Bloom reading and writing my Health app data for the purposes described above.")
-      .font(.caption)
-      .bold()
+    // Recorded as consent, so it has to ask. Age isn't part of it: the birth year covers that.
+    Text("If you agree to Bloom reading and writing your Health data for these purposes, tap Continue. You can change what you share anytime in the Health app.")
+      .font(.footnote)
       .foregroundStyle(.secondary)
       .multilineTextAlignment(.center)
       .horizontallyCentered()
@@ -136,7 +136,7 @@ private extension ExistingUserHealthDataConsentView {
   func recordOptIn() async {
     await ConsentManager.shared.recordConsent(
       healthData: true,
-      healthDataConsentScreenVersion: "ExistingUserHealthDataConsentView.v1"
+      healthDataConsentScreenVersion: "ExistingUserHealthDataConsentView.v2"
     )
   }
 }

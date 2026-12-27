@@ -14,7 +14,6 @@ import BloomUI
 struct OnboardingNotificationPermissionView: View {
   let onContinue: () -> Void
 
-  @State private var isAuthorized = false
   @State private var index = 1
   @State private var notificationIndex = 0
   @State private var showContinueButton = false
@@ -66,7 +65,6 @@ struct OnboardingNotificationPermissionView: View {
     .groupedBackground()
     .animation(.bouncy, value: notificationIndex)
     .animation(.default, value: index)
-    .animation(.default, value: isAuthorized)
     .animation(.default, value: showContinueButton)
     .sensoryFeedback(.selection, trigger: index)
     .sensoryFeedback(.success, trigger: notificationIndex)
@@ -85,36 +83,17 @@ struct OnboardingNotificationPermissionView: View {
       }
     }
     .shelf(isVisible: showContinueButton) {
-      if isAuthorized {
-        Button {
-          didContinue.toggle()
-          onContinue()
-        } label: {
-          Text("Continue")
-            .horizontallyCentered()
-        }
-        .buttonStyle(.primary)
-      } else {
-        HStack {
-          Button {
-            didContinue.toggle()
-            onContinue()
-          } label: {
-            Text("Skip")
-              .horizontallyCentered()
-          }
-          .buttonStyle(.primaryAlternate)
-
-          Button {
-            NotificationManager.shared.requestAuthorization()
-            isAuthorized = true
-          } label: {
-            Label("Enable", systemSymbol: .bellBadgeFill)
-              .horizontallyCentered()
-          }
-          .buttonStyle(.primary)
-        }
+      // One button, straight to the system's prompt: that is where someone says no (see "Permission
+      // Prompts & Onboarding" in CLAUDE.md).
+      AsyncButton {
+        await NotificationManager.shared.requestAuthorizationAndWait()
+        didContinue.toggle()
+        onContinue()
+      } label: {
+        Text("Continue")
+          .horizontallyCentered()
       }
+      .buttonStyle(.primary)
     }
     .onAppear {
       TelemetryDeck.signal("OB Notifications")

@@ -24,5 +24,6 @@ struct BloomWidgetsBundle: WidgetBundle {
     LogActionsWidget()
     GoalWidget()
     StepsWidget()
+    BiologicalAgeWidget()
   }
 }

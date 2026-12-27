@@ -3,7 +3,7 @@
     "details": [
       {
         "appID": "538R2KUTXD.com.lotus-labs.bloom",
-        "paths": [ "/action/*", "/vital/*", "/today", "/paywall", "/nutrition", "/nutrition/*", "/year-in-bloom", "/goals/*" ]
+        "paths": [ "/action/*", "/vital/*", "/today", "/paywall", "/nutrition", "/nutrition/*", "/year-in-bloom", "/goals/*", "/you/*" ]
       }
     ]
   }

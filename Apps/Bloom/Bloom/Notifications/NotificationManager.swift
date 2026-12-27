@@ -28,6 +28,15 @@ extension NotificationManager {
     }
   }
 
+  /// Shows the system's prompt, and returns once it has been answered.
+  func requestAuthorizationAndWait() async {
+    do {
+      _ = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
+    } catch {
+      print(error)
+    }
+  }
+
   func requestProvisionalAuthorization() async {
     do {
       try await UNUserNotificationCenter.current().requestAuthorization(options: [.provisional, .badge, .sound])

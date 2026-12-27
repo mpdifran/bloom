@@ -45,19 +45,13 @@ extension RatingPromptTracker {
   /// Returns `true` if the rating prompt should be shown after a celebration share.
   /// Skips event counting but respects cooldown and version gating.
   func shouldRequestReviewAfterCelebration() -> Bool {
-    guard canTrackRatingCount() else { return false }
-    guard networkMonitor.isNetworkReachable else { return false }
+    shouldRequestReviewAtGoodMoment(source: "celebration")
+  }
 
-    let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-    guard currentVersion != lastReviewPromptVersion else { return false }
-
-    lastReviewPromptVersion = currentVersion
-    nextRatingDate = Calendar.current.date(byAdding: .month, value: .monthsOfPauseAfterShowingRatingPrompt, to: .now)
-    positiveEventCount = 0
-
-    TelemetryDeck.signal("Show App Rating Prompt", parameters: ["source": "celebration"])
-
-    return true
+  /// Returns `true` if the rating prompt should be shown after a biological age that is younger
+  /// than the user's actual age: good news, which they have just looked at or shared.
+  func shouldRequestReviewAfterYoungerBiologicalAge() -> Bool {
+    shouldRequestReviewAtGoodMoment(source: "biologicalAge")
   }
 
   /// Returns `true` if the rating prompt should be shown to the user.
@@ -79,6 +73,24 @@ extension RatingPromptTracker {
 }
 
 private extension RatingPromptTracker {
+
+  /// For a moment the user is pleased at, which needn't wait for ten good events first. Once per
+  /// app version, and never inside the pause after the last prompt.
+  func shouldRequestReviewAtGoodMoment(source: String) -> Bool {
+    guard canTrackRatingCount() else { return false }
+    guard networkMonitor.isNetworkReachable else { return false }
+
+    let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+    guard currentVersion != lastReviewPromptVersion else { return false }
+
+    lastReviewPromptVersion = currentVersion
+    nextRatingDate = Calendar.current.date(byAdding: .month, value: .monthsOfPauseAfterShowingRatingPrompt, to: .now)
+    positiveEventCount = 0
+
+    TelemetryDeck.signal("Show App Rating Prompt", parameters: ["source": source])
+
+    return true
+  }
 
   func canTrackRatingCount() -> Bool {
     guard let nextRatingDate = nextRatingDate else { return true }

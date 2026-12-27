@@ -273,6 +273,11 @@ private extension RootView {
       Delay(600) {
         tabController.pendingStepsNavigation = true
       }
+    case "/you/biological-age":
+      tabController.activeTab = .you
+      Delay(600) {
+        tabController.pendingBiologicalAgeNavigation = true
+      }
     case "/launch":
       // Just open the app, no specific action needed
       break
@@ -379,6 +384,18 @@ private extension RootView {
       #endif
     }
     .tabBarMinimizeBehavior(.onScrollDown)
+    // The one place "View Tab" is sent from: at launch, on each return to the app, and on each switch.
+    .onAppear {
+      // Launched in the background, nobody is looking yet: `onForeground` says when they are.
+      guard UIApplication.shared.applicationState != .background else { return }
+      tabController.activeTab.signalViewed()
+    }
+    .onForeground {
+      tabController.activeTab.signalViewed()
+    }
+    .onChange(of: tabController.activeTab) { _, tab in
+      tab.signalViewed()
+    }
     .task {
       // Load cached monitor states at launch so the You tab badge shows before You is opened.
       await MonitorViewModel.shared.loadCached()

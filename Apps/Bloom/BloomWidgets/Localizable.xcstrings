@@ -1,6 +1,76 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ years older than your actual age": {
+      "comment": "In the biological age widget. The placeholder is a number of years, like 4.8.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Jahre älter als dein tatsächliches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ años más que tu edad real"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ans de plus que votre âge réel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ans de plus que ton âge réel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ jaar ouder dan je werkelijke leeftijd"
+          }
+        }
+      }
+    },
+    "%@ years younger than your actual age": {
+      "comment": "In the biological age widget. The placeholder is a number of years, like 4.8.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Jahre jünger als dein tatsächliches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ años menos que tu edad real"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ans de moins que votre âge réel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ans de moins que ton âge réel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ jaar jonger dan je werkelijke leeftijd"
+          }
+        }
+      }
+    },
     "--": {
       "shouldTranslate": false
     },
@@ -438,6 +508,75 @@
         }
       }
     },
+    "Bio Age": {
+      "comment": "Short for biological age, under the meter in the small widget.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bio-Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edad bio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Âge bio"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Âge bio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bio-leeftijd"
+          }
+        }
+      }
+    },
+    "Biological Age": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biologisches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edad biológica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Âge biologique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Âge biologique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biologische leeftijd"
+          }
+        }
+      }
+    },
     "Body Composition": {
       "localizations": {
         "de": {
@@ -571,6 +710,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buds samenvatting"
+          }
+        }
+      }
+    },
+    "Calculated %@": {
+      "comment": "In the biological age widget. The placeholder is a relative date, like 'yesterday' or '2 hours ago'.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechnet %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculado %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculé %@"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculé %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berekend %@"
           }
         }
       }
@@ -2770,6 +2944,41 @@
         }
       }
     },
+    "Open Bloom to see your biological age.": {
+      "comment": "In the biological age widget, before the app has worked one out.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Bloom, um dein biologisches Alter zu sehen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Bloom para ver tu edad biológica."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Bloom pour voir votre âge biologique."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre Bloom pour voir ton âge biologique."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Bloom om je biologische leeftijd te zien."
+          }
+        }
+      }
+    },
     "Open Bowel Movement Logger": {
       "comment": "Label for action type",
       "localizations": {
@@ -3461,6 +3670,40 @@
         }
       }
     },
+    "See your biological age at a glance.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh dein biologisches Alter auf einen Blick."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta tu edad biológica de un vistazo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez votre âge biologique d'un coup d'œil."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulte ton âge biologique d'un coup d'œil."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zie je biologische leeftijd in één oogopslag."
+          }
+        }
+      }
+    },
     "Servings": {
       "localizations": {
         "de": {
@@ -3766,6 +4009,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stressniveaus"
+          }
+        }
+      }
+    },
+    "The same as your actual age": {
+      "comment": "In the biological age widget, when the biological age equals the actual one.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genau dein tatsächliches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual que tu edad real"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identique à votre âge réel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identique à ton âge réel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelijk aan je werkelijke leeftijd"
           }
         }
       }

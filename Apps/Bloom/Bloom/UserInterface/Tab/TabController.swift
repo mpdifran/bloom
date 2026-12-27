@@ -39,6 +39,23 @@ extension TabKind {
     }
   }
 
+  /// The tab's name for analytics: English whatever the device's language, and not to be renamed.
+  var analyticsName: String {
+    switch self {
+    case .today: "Today"
+    case .you: "You"
+    case .nutrition: "Nutrition"
+    case .workouts: "Workouts"
+    case .actions: "Actions"
+    }
+  }
+
+  /// Says that someone is looking at this tab. `TelemetryDeck.Session.started` can't say that: the
+  /// app is also launched in the background, by Health and by notifications, with nobody looking.
+  func signalViewed() {
+    TelemetryDeck.signal("View Tab", parameters: ["Tab": analyticsName])
+  }
+
   var tabImage: Image {
     switch self {
     case .today:
@@ -95,6 +112,7 @@ final class TabController {
   var pendingMonitorNavigation: MonitorType?
   var pendingWorkoutNavigation: String?
   var pendingStepsNavigation = false
+  var pendingBiologicalAgeNavigation = false
 
   private var notificationCenterDelegate: NotificationCenterDelegate!
 

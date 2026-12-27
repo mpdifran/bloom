@@ -42,6 +42,76 @@
         }
       }
     },
+    "%@ years older than my actual age": {
+      "comment": "On the picture someone shares of their biological age. The placeholder is a number of years, like 4.8.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Jahre älter als mein tatsächliches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ años más que mi edad real"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ans de plus que mon âge réel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ans de plus que mon âge réel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ jaar ouder dan mijn werkelijke leeftijd"
+          }
+        }
+      }
+    },
+    "%@ years younger than my actual age": {
+      "comment": "On the picture someone shares of their biological age. The placeholder is a number of years, like 4.8.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Jahre jünger als mein tatsächliches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ años menos que mi edad real"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ans de moins que mon âge réel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ans de moins que mon âge réel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ jaar jonger dan mijn werkelijke leeftijd"
+          }
+        }
+      }
+    },
     "-12 (younger)": {
       "localizations": {
         "de": {
@@ -72,6 +142,181 @@
           "stringUnit": {
             "state": "translated",
             "value": "-12 (jonger)"
+          }
+        }
+      }
+    },
+    "If you agree to Bloom reading and writing your Health data for these purposes, tap Continue. You can change what you share anytime in the Health app.": {
+      "comment": "Above the Continue button on the Health consent screen shown to people who joined before consent was asked for. Continuing is recorded as consent. 'Continue' must match the button's title.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du zustimmst, dass Bloom deine Health-Daten für diese Zwecke liest und schreibt, tippe auf „Weiter“. Du kannst in der Health-App jederzeit ändern, was du teilst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si aceptas que Bloom lea y escriba tus datos de Salud para estos fines, toca Continuar. Puedes cambiar lo que compartes en cualquier momento en la app Salud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous acceptez que Bloom lise et écrive vos données Santé à ces fins, touchez Continuer. Vous pouvez modifier à tout moment ce que vous partagez dans l’app Santé."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu acceptes que Bloom lise et écrive tes données Santé à ces fins, touche Continuer. Tu peux modifier à tout moment ce que tu partages dans l’app Santé."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je ermee akkoord gaat dat Bloom je gezondheidsgegevens voor deze doelen leest en schrijft, tik je op ‘Ga door’. Je kunt in de Gezondheid-app altijd wijzigen wat je deelt."
+          }
+        }
+      }
+    },
+    "My Biological Age": {
+      "comment": "Title of the picture someone shares of their biological age.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein biologisches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi edad biológica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon âge biologique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon âge biologique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn biologische leeftijd"
+          }
+        }
+      }
+    },
+    "My biological age is %@ years younger than my actual age!": {
+      "comment": "Message shared with a picture of the user's biological age. The placeholder is a number of years, like 4.8",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein biologisches Alter liegt %@ Jahre unter meinem tatsächlichen Alter!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Mi edad biológica es %@ años menor que mi edad real!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon âge biologique a %@ ans de moins que mon âge réel !"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon âge biologique a %@ ans de moins que mon âge réel !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn biologische leeftijd is %@ jaar lager dan mijn werkelijke leeftijd!"
+          }
+        }
+      }
+    },
+    "My biological age is %@.": {
+      "comment": "Message shared with a picture of the user's biological age. The placeholder is an age, like 35.2",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein biologisches Alter ist %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi edad biológica es %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon âge biologique est de %@ ans."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon âge biologique est de %@ ans."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn biologische leeftijd is %@."
+          }
+        }
+      }
+    },
+    "The same as my actual age": {
+      "comment": "On the picture someone shares of their biological age, when it equals their actual age.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genau mein tatsächliches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual que mi edad real"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identique à mon âge réel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identique à mon âge réel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelijk aan mijn werkelijke leeftijd"
           }
         }
       }
@@ -19676,40 +19921,6 @@
         }
       }
     },
-    "Enable": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktivieren"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activer"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activer"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schakel in"
-          }
-        }
-      }
-    },
     "Enable Sleep Focus and wear your Apple watch to bed in order to track your sleep.": {
       "localizations": {
         "de": {
@@ -26609,40 +26820,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ik geef je elke dag inzicht in je gezondheid!"
-          }
-        }
-      }
-    },
-    "I confirm I’m the age of majority where I live and consent to Bloom reading and writing my Health app data for the purposes described above.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich bestätige, dass ich volljährig bin, und willige ein, dass Bloom meine Health-Daten für die oben beschriebenen Zwecke liest und schreibt."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confirmo que soy mayor de edad donde resido y autorizo a Bloom a leer y escribir mis datos de la app Salud para los fines descritos arriba."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je confirme avoir l'âge de la majorité dans mon lieu de résidence et j'autorise Bloom à lire et à écrire les données de l'app Santé aux fins décrites ci-dessus."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je confirme avoir l'âge de la majorité dans mon lieu de résidence et j'autorise Bloom à lire et à écrire les données de l'app Santé aux fins décrites ci-dessus."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ik bevestig dat ik meerderjarig ben en geef Bloom toestemming om mijn gegevens uit de Gezondheid-app te lezen en te schrijven voor de hierboven beschreven doelen."
           }
         }
       }

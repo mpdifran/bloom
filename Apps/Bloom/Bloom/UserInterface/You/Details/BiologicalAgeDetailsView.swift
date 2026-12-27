@@ -6,8 +6,11 @@
 //
 
 import SwiftUI
+import AppUI
 import SFSafeSymbols
+import StoreKit
 import TelemetryDeck
+import BloomFoundation
 import CoreHealth
 import Charts
 import DataContainer
@@ -37,6 +40,9 @@ struct BiologicalAgeDetailsView: View {
   @State private var biologicalAgeViewModel = BiologicalAgeViewModel.shared
   @State private var biologicalAgeRecords: [BiologicalAgeRecordDTO] = []
   @State private var historyRange: HistoryRange = .oneMonth
+  @State private var presentedSheet: AnyView?
+
+  @Environment(\.requestReview) private var requestReview
 
   private let birthMonth = HealthDefaults.shared.getBirthMonth()
   private let birthYear = HealthDefaults.shared.getBirthYear()
@@ -81,12 +87,61 @@ struct BiologicalAgeDetailsView: View {
     .groupedBackground()
     .navigationTitle("Biological Age")
     .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      if let result = biologicalAgeViewModel.biologicalAgeResult {
+        ToolbarItem(placement: .topBarTrailing) {
+          Button {
+            share(result)
+          } label: {
+            Label("Share", systemSymbol: .squareAndArrowUp)
+          }
+        }
+      }
+    }
+    .sheet($presentedSheet)
     .onAppear {
       TelemetryDeck.viewScreen("Biological Age Details")
+    }
+    .task(id: isYounger) {
+      // Good news is a good moment to ask for a rating, once they have had a look at it.
+      guard isYounger else { return }
+      try? await Task.sleep(for: .seconds(3))
+      guard !Task.isCancelled else { return }
+      askForRating()
     }
     .task {
       let modelActor = BiologicalAgeRecordModelActor.standard()
       biologicalAgeRecords = (try? await modelActor.fetchAllRecords()) ?? []
+    }
+  }
+}
+
+// MARK: - Sharing and rating
+
+private extension BiologicalAgeDetailsView {
+
+  /// Whether the result on screen is a biological age below the user's actual age.
+  var isYounger: Bool {
+    guard let result = biologicalAgeViewModel.biologicalAgeResult else { return false }
+    return BiologicalAgeComparison(biologicalAge: result.biologicalAge, actualAge: result.actualAge).isYounger
+  }
+
+  func share(_ result: BiologicalAgeResult) {
+    let card = BiologicalAgeShareCard(biologicalAge: result.biologicalAge, actualAge: result.actualAge)
+    guard let url = card.renderedFile() else { return }
+
+    presentedSheet = ShareSheet(items: [url, card.shareMessage]) { completed in
+      guard completed else { return }
+      TelemetryDeck.signal("Share Biological Age")
+      if isYounger {
+        askForRating()
+      }
+    }.asAny
+  }
+
+  func askForRating() {
+    if RatingPromptTracker.shared.shouldRequestReviewAfterYoungerBiologicalAge() {
+      requestReview()
     }
   }
 }
