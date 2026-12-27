@@ -325,6 +325,10 @@ Steps:
 - Emits chunks or complete JSON objects
 - Pattern: ` ```json\n{...}\n``` `
 
+#### Food Dates (DetectedFood+Date)
+
+Bud gives a meal's day as `YYYY-MM-DD`, or no date for today. The backend turns the day into midday in the user's time zone, which it reads from `MessageRequest.userInfo` and keeps in `TimeZoneTracker` for the answer that follows tool calls. Never ask the model for a UTC timestamp: midnight UTC is the evening before in the Americas.
+
 ### Server → Client Flow
 
 #### Message Reception (WebSocketHandle)

@@ -12,7 +12,8 @@ struct DetectedFood: Codable, Hashable, Sendable {
   let name: String
   let meal: SocketMessage.DetectedFood.Meal
   let foodItems: [FoodItem]
-  let date: Date?
+  /// As Bud wrote it. Read it with ``loggedDate(in:now:)``.
+  let date: String?
   /// Set when Bud is correcting the food it last logged. Only described to clients that honour it.
   let replacesPrevious: Bool?
 }

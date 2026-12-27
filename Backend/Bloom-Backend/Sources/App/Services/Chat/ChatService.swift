@@ -43,6 +43,7 @@ final class ChatService: Sendable {
   private let jsonBuffer = StreamJSONBuffer()
   private let typingStateTracker = TypingStateTracker()
   private let requestIDTracker = RequestIDTracker()
+  private let timeZoneTracker = TimeZoneTracker()
   private let citationTracker = CitationTracker()
 }
 
@@ -140,6 +141,9 @@ private extension ChatService {
 
     // Store the requestID for this user's conversation
     await requestIDTracker.setCurrentRequestID(message.requestID, for: userID)
+    if let timeZone = TimeZone(chatUserInfo: message.userInfo) {
+      await timeZoneTracker.setTimeZone(timeZone, for: userID)
+    }
 
     var inputs = [OpenAIKit.Response.InputItem]()
 
@@ -558,7 +562,7 @@ private extension ChatService {
           try await chatHistory.cacheStreamingContent(messageChunk, userID: userID)
         }
       case .json(let index, let json):
-        let kind = try parseKind(from: json)
+        let kind = try parseKind(from: json, timeZone: await timeZoneTracker.timeZone(for: userID))
 
         let message = SocketMessage.RichMessageResponse(
           id: event.itemId + "-\(index)",
@@ -623,7 +627,7 @@ private extension ChatService {
           db: db
         )
       case .json(let index, let content):
-        let kind = try parseKind(from: content)
+        let kind = try parseKind(from: content, timeZone: await timeZoneTracker.timeZone(for: userID))
 
         logger.trace("Assistant Rich Content: \(content)")
 
@@ -643,14 +647,14 @@ private extension ChatService {
     try await chatHistory.clearStreamingContent(userID: userID)
   }
 
-  func parseKind(from json: String) throws -> SocketMessage.RichMessageResponse.Kind {
+  func parseKind(from json: String, timeZone: TimeZone?) throws -> SocketMessage.RichMessageResponse.Kind {
     let trimmedJSON = json.trimmingCharacters(in: .whitespacesAndNewlines)
     let data = trimmedJSON.data(using: .utf8) ?? Data()
 
     if let kind = handleNewGoals(data: data) {
       return kind
     }
-    if let kind = handleLogFood(data: data) {
+    if let kind = handleLogFood(data: data, timeZone: timeZone) {
       return kind
     }
     if let kind = handleLogWater(data: data) {
@@ -695,7 +699,7 @@ private extension ChatService {
     return .newGoals(arguments.newGoals)
   }
 
-  func handleLogFood(data: Data) -> SocketMessage.RichMessageResponse.Kind? {
+  func handleLogFood(data: Data, timeZone: TimeZone?) -> SocketMessage.RichMessageResponse.Kind? {
     guard let arguments = try? decoder.decode(DetectedFood.self, from: data) else {
       return nil
     }
@@ -712,7 +716,7 @@ private extension ChatService {
       name: arguments.name,
       meal: arguments.meal,
       foodItemServings: arguments.foodItems.map { $0.asServing() },
-      date: arguments.date,
+      date: arguments.loggedDate(in: timeZone),
       replacesPrevious: arguments.replacesPrevious
     )
 

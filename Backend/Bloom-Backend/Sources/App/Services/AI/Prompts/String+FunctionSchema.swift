@@ -19,7 +19,7 @@ extension String.FunctionSchema {
       "name": String, // Required. The name you would give the food. Capitalize using title case.
       "meal": Meal, // Required. The meal you think this food is for. You can use the current time, as well as the type of food to determine this.
       "foodItems": [FoodItem], // Required. A list of individual food items detected.
-      "date": String? // Optional. ISO-8601 date string (e.g., "2025-07-17T00:00:00Z") indicating when the meal should be logged. Defaults to today if not provided.
+      "date": String? // Optional. The day the food was eaten, in the user's own time zone, as YYYY-MM-DD (e.g., "2025-07-17"), with no time. Only include it when the food was not eaten today.
     }
     
     Meal: An enum with the following types: \(SocketMessage.DetectedFood.Meal.stringCaseList())
