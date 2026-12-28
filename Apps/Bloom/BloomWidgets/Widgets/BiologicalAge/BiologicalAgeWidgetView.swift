@@ -36,8 +36,9 @@ struct BiologicalAgeWidgetContent: View {
   }
 }
 
-// Fonts here are a text style with `fontDesign` and a weight after it, as in the other widgets.
-// `.system(_:design:weight:)` drew rounded and bold in a test and plain on a Home Screen (build 1945).
+// Fonts here are a text style with `fontDesign` and `fontWeight` after it.
+// `.system(_:design:weight:)` drew rounded and bold in a test and plain on a Home Screen (build 1945),
+// and `bold()` on a text style is only its emphasized weight, which is lighter than `.bold`.
 private extension BiologicalAgeWidgetContent {
 
   var meter: some View {
@@ -54,7 +55,7 @@ private extension BiologicalAgeWidgetContent {
         Text("Bio Age")
           .font(.caption2)
           .fontDesign(.rounded)
-          .bold()
+          .fontWeight(.bold)
           .foregroundStyle(.secondary)
           .lineLimit(1)
           .minimumScaleFactor(0.7)
@@ -86,7 +87,7 @@ private extension BiologicalAgeWidgetContent {
           summary
             .font(.headline)
             .fontDesign(.rounded)
-            .bold()
+            .fontWeight(.bold)
             // Two lines, shrunk to fit: three left a word alone on the last.
             .lineLimit(entry.data == nil ? 3 : 2)
             .minimumScaleFactor(0.75)
