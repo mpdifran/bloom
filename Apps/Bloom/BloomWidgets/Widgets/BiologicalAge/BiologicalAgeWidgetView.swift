@@ -36,6 +36,8 @@ struct BiologicalAgeWidgetContent: View {
   }
 }
 
+// Fonts here are a text style with `fontDesign` and a weight after it, as in the other widgets.
+// `.system(_:design:weight:)` drew rounded and bold in a test and plain on a Home Screen (build 1945).
 private extension BiologicalAgeWidgetContent {
 
   var meter: some View {
@@ -50,7 +52,9 @@ private extension BiologicalAgeWidgetContent {
     meter
       .overlay(alignment: .bottom) {
         Text("Bio Age")
-          .font(.system(.caption2, design: .rounded, weight: .bold))
+          .font(.caption2)
+          .fontDesign(.rounded)
+          .bold()
           .foregroundStyle(.secondary)
           .lineLimit(1)
           .minimumScaleFactor(0.7)
@@ -66,8 +70,9 @@ private extension BiologicalAgeWidgetContent {
 
       VStack(alignment: .leading, spacing: 4) {
         Text("Biological Age")
-          .font(.system(.caption, design: .rounded, weight: .bold))
-          .foregroundStyle(.secondary)
+          .font(.subheadline)
+          .fontDesign(.rounded)
+          .fontWeight(.heavy)
 
         if let factors = entry.data?.factors, !factors.isEmpty {
           // The meter already says how far from the actual age; these say why.
@@ -79,7 +84,9 @@ private extension BiologicalAgeWidgetContent {
           .padding(.vertical, 2)
         } else {
           summary
-            .font(.system(.headline, design: .rounded, weight: .bold))
+            .font(.headline)
+            .fontDesign(.rounded)
+            .bold()
             // Two lines, shrunk to fit: three left a word alone on the last.
             .lineLimit(entry.data == nil ? 3 : 2)
             .minimumScaleFactor(0.75)
@@ -87,7 +94,8 @@ private extension BiologicalAgeWidgetContent {
 
         if let data = entry.data {
           Text("Calculated \(data.lastCalculated, format: .relative(presentation: .named))")
-            .font(.system(.caption2, design: .rounded))
+            .font(.caption2)
+            .fontDesign(.rounded)
             .foregroundStyle(.secondary)
         }
       }
@@ -101,13 +109,17 @@ private extension BiologicalAgeWidgetContent {
   func factorRow(_ factor: BiologicalAgeWidgetData.Factor) -> some View {
     HStack(spacing: 6) {
       Text(BiologicalAgeMetric(rawValue: factor.metric)?.displayName ?? factor.metric)
-        .font(.system(.footnote, design: .rounded, weight: .semibold))
+        .font(.footnote)
+        .fontDesign(.rounded)
+        .fontWeight(.semibold)
         .lineLimit(1)
         .minimumScaleFactor(0.75)
         .frame(maxWidth: .infinity, alignment: .leading)
 
       Text(verbatim: (factor.years > 0 ? "+" : "") + factor.years.format(using: .oneDecimalPlace))
-        .font(.system(.subheadline, design: .rounded, weight: .heavy))
+        .font(.subheadline)
+        .fontDesign(.rounded)
+        .fontWeight(.heavy)
         .monospacedDigit()
         .foregroundStyle(factor.years > 0 ? Color.mutedPink : Color.mutedGreen)
         .lineLimit(1)
