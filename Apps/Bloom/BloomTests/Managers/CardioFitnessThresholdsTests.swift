@@ -45,4 +45,20 @@ struct CardioFitnessThresholdsTests {
     #expect(at80.1 == at95.1)
     #expect(at80.2 == at95.2)
   }
+
+  /// Biological age draws a straight line between its data points, so that line has to be the bound itself.
+  @Test("Biological age follows the above average bound", arguments: [true, false])
+  func biologicalAgeFollowsTheBound(isFemale: Bool) throws {
+    let points = HealthGoalProvider.vo2MaxAgeDataPoints(isFemale: isFemale)
+    let first = try #require(points.first)
+    let last = try #require(points.last)
+    #expect(points.count == 2)
+
+    for age in 18...80 {
+      let thresholds = try #require(HealthGoalProvider.cardioFitnessThresholds(age: age, isFemale: isFemale))
+      let progress = (Double(age) - first.age) / (last.age - first.age)
+      let value = first.value + progress * (last.value - first.value)
+      #expect(abs(value - thresholds.1) < 0.001)
+    }
+  }
 }

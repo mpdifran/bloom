@@ -839,22 +839,16 @@ public extension HealthGoalProvider {
 
   /// VO2 Max to equivalent age mapping (higher VO2 = younger)
   func vo2MaxAgeDataPoints() -> [AgeDataPoint] {
-    if isFemale {
-      return [
-        AgeDataPoint(value: 38.0, age: 25),
-        AgeDataPoint(value: 30.0, age: 35),
-        AgeDataPoint(value: 27.0, age: 45),
-        AgeDataPoint(value: 23.0, age: 55),
-        AgeDataPoint(value: 20.0, age: 65)
-      ]
-    } else {
-      return [
-        AgeDataPoint(value: 48.0, age: 25),
-        AgeDataPoint(value: 43.0, age: 35),
-        AgeDataPoint(value: 38.0, age: 45),
-        AgeDataPoint(value: 33.0, age: 55),
-        AgeDataPoint(value: 28.0, age: 65)
-      ]
+    Self.vo2MaxAgeDataPoints(isFemale: isFemale)
+  }
+
+  /// The age at which a VO2 max is just enough for the "above average" cardio fitness level. That bound is
+  /// a straight line, so its two ends are all that interpolating between them needs.
+  static func vo2MaxAgeDataPoints(isFemale: Bool) -> [AgeDataPoint] {
+    [18, 80].compactMap { age in
+      cardioFitnessThresholds(age: age, isFemale: isFemale).map { thresholds in
+        AgeDataPoint(value: thresholds.1, age: Double(age))
+      }
     }
   }
 
