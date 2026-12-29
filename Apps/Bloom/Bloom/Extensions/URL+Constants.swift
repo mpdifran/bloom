@@ -63,7 +63,7 @@ extension URL {
   static let faoHumanEnergyRequirements = URL(string: "https://www.fao.org/4/y5686e/y5686e00.htm")!
   static let dietaryGuidelinesForAmericans = URL(string: "https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf")!
   static let sleepStageRanges = URL(string: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4246141/")!
-  static let friendDatabase = URL(string: "https://pubmed.ncbi.nlm.nih.gov/26455884/")!
+  static let appleCardioFitness = URL(string: "https://www.apple.com/health/pdf/Using_Apple_Watch_and_iPhone_to_estimate_Cardio_Fitness_with_VO2_max.pdf")!
   static let bristolStoolScale = URL(string: "https://www.tandfonline.com/doi/abs/10.3109/00365529709011203")!
   static let stoolHabits = URL(string: "https://pubmed.ncbi.nlm.nih.gov/20205503/")!
   static let aceFitnessCalculators = URL(string: "https://www.acefitness.org/resources/everyone/tools-calculators/")!

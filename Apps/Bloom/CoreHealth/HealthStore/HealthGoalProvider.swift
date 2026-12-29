@@ -62,25 +62,26 @@ public extension HealthGoalProvider {
     }
   }
 
+  /// The lower bounds of the (high, above average, below average) cardio fitness levels for the user.
   func goalVO2MaxForUser() -> (Double, Double, Double)? {
+    Self.cardioFitnessThresholds(age: age, isFemale: isFemale)
+  }
+
+  /// The lower bounds of the (high, above average, below average) cardio fitness levels, in mL/kg/min,
+  /// matching the Health app since iOS 26.2. Apple derives them from the Apple Heart and Movement Study.
+  ///
+  /// Apple publishes no table. These lines were measured from the chart in Health (Cardio Fitness, info
+  /// button), where each bound falls in a straight line from 18 to 80, and agree with it to about 0.1.
+  /// The chart stops at 80, so older ages use the bounds for 80. Apple has no levels under 18.
+  /// - note: https://www.apple.com/health/pdf/Using_Apple_Watch_and_iPhone_to_estimate_Cardio_Fitness_with_VO2_max.pdf
+  static func cardioFitnessThresholds(age: Int, isFemale: Bool) -> (Double, Double, Double)? {
+    guard age >= 18 else { return nil }
+    let age = Double(min(age, 80))
+
     if isFemale {
-      switch age {
-      case 20...29: return (47.0, 38.0, 29.0)
-      case 30...39: return (38.0, 30.0, 24.0)
-      case 40...49: return (34.0, 27.0, 21.0)
-      case 50...59: return (29.0, 23.0, 19.0)
-      case 60...: return (25.0, 20.0, 15.0)
-      default: return nil
-      }
+      return (38.07 - 0.1335 * age, 31.80 - 0.1108 * age, 26.90 - 0.1058 * age)
     } else {
-      switch age {
-      case 20...29: return (57.0, 48.0, 38.0)
-      case 30...39: return (52.0, 43.0, 34.0)
-      case 40...49: return (47.0, 38.0, 31.0)
-      case 50...59: return (41.0, 33.0, 26.0)
-      case 60...: return (36.0, 28.0, 18.0)
-      default: return nil
-      }
+      return (50.69 - 0.2383 * age, 44.80 - 0.2456 * age, 39.73 - 0.2611 * age)
     }
   }
 

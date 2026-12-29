@@ -118,8 +118,8 @@ private extension VO2MaxDetailsView {
         Text(fitnessLevel.summary)
       }
       HealthCitationLinkView(
-        url: .friendDatabase,
-        title: "Fitness levels derived from the Fitness Registry and Importance of Exercise National Database (FRIEND)."
+        url: .appleCardioFitness,
+        title: "Fitness levels derived from the Apple Heart and Movement Study."
       )
       .padding(.horizontal)
     }
@@ -236,7 +236,7 @@ private extension VO2MaxDetailsView {
     guard let goal = HealthGoalProvider.shared.goalVO2MaxForUser() else { return nil }
 
     // goal returns (excellent, good, fair) thresholds
-    // e.g., for 30-39 male: (52.0, 43.0, 34.0)
+    // e.g., for a 37 year old male: (41.9, 35.7, 30.1)
     // low: 0 to fair
     // belowAverage: fair to good
     // aboveAverage: good to excellent

@@ -22046,36 +22046,36 @@
         }
       }
     },
-    "Fitness levels derived from the Fitness Registry and Importance of Exercise National Database (FRIEND).": {
+    "Fitness levels derived from the Apple Heart and Movement Study.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fitnessniveaus abgeleitet aus der Fitness Registry and Importance of Exercise National Database (FRIEND)."
+            "value": "Fitnessniveaus abgeleitet aus der Apple Heart and Movement Study."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niveles de forma física derivados de la Fitness Registry and Importance of Exercise National Database (FRIEND)."
+            "value": "Niveles de forma física derivados del Apple Heart and Movement Study."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niveaux de forme physique issus de la Fitness Registry and Importance of Exercise National Database (FRIEND)."
+            "value": "Niveaux de forme physique issus de l’étude Apple Heart and Movement Study."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niveaux de forme physique issus de la Fitness Registry and Importance of Exercise National Database (FRIEND)."
+            "value": "Niveaux de forme physique issus de l’étude Apple Heart and Movement Study."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fitnessniveaus afgeleid uit de Fitness Registry and Importance of Exercise National Database (FRIEND)."
+            "value": "Fitnessniveaus afgeleid uit de Apple Heart and Movement Study."
           }
         }
       }
