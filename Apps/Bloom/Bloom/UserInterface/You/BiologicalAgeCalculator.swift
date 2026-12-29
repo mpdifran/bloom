@@ -576,8 +576,7 @@ private extension BiologicalAgeCalculator {
     ) else { return nil }
 
     let vo2Max = sample.quantity.doubleValue(for: .vo2Max())
-    let dataPoints = healthGoalProvider.vo2MaxAgeDataPoints()
-    let equivalentAge = interpolateEquivalentAge(value: vo2Max, dataPoints: dataPoints, isHigherBetter: true)
+    guard let equivalentAge = healthGoalProvider.vo2MaxEquivalentAge(for: vo2Max, actualAge: actualAge) else { return nil }
     let ageDelta = equivalentAge - actualAge
     let weight = BiologicalAgeMetric.vo2Max.weight
 

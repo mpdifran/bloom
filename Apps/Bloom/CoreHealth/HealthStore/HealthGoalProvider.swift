@@ -64,7 +64,7 @@ public extension HealthGoalProvider {
 
   /// The lower bounds of the (high, above average, below average) cardio fitness levels for the user.
   func goalVO2MaxForUser() -> (Double, Double, Double)? {
-    Self.cardioFitnessThresholds(age: age, isFemale: isFemale)
+    Self.cardioFitnessThresholds(age: Double(age), isFemale: isFemale)
   }
 
   /// The lower bounds of the (high, above average, below average) cardio fitness levels, in mL/kg/min,
@@ -74,9 +74,9 @@ public extension HealthGoalProvider {
   /// button), where each bound falls in a straight line from 18 to 80, and agree with it to about 0.1.
   /// The chart stops at 80, so older ages use the bounds for 80. Apple has no levels under 18.
   /// - note: https://www.apple.com/health/pdf/Using_Apple_Watch_and_iPhone_to_estimate_Cardio_Fitness_with_VO2_max.pdf
-  static func cardioFitnessThresholds(age: Int, isFemale: Bool) -> (Double, Double, Double)? {
+  static func cardioFitnessThresholds(age: Double, isFemale: Bool) -> (Double, Double, Double)? {
     guard age >= 18 else { return nil }
-    let age = Double(min(age, 80))
+    let age = min(age, 80)
 
     if isFemale {
       return (38.07 - 0.1335 * age, 31.80 - 0.1108 * age, 26.90 - 0.1058 * age)
@@ -837,20 +837,30 @@ public extension HealthGoalProvider {
 
   // MARK: VO2 Max
 
-  /// VO2 Max to equivalent age mapping (higher VO2 = younger)
-  func vo2MaxAgeDataPoints() -> [AgeDataPoint] {
-    Self.vo2MaxAgeDataPoints(isFemale: isFemale)
+  /// The age a VO2 max suggests for the user, or `nil` under 18, where Apple has no cardio fitness levels.
+  func vo2MaxEquivalentAge(for vo2Max: Double, actualAge: Double) -> Double? {
+    Self.vo2MaxEquivalentAge(for: vo2Max, actualAge: actualAge, isFemale: isFemale)
   }
 
-  /// The age at which a VO2 max is just enough for the "above average" cardio fitness level. That bound is
-  /// a straight line, so its two ends are all that interpolating between them needs.
-  static func vo2MaxAgeDataPoints(isFemale: Bool) -> [AgeDataPoint] {
-    [18, 80].compactMap { age in
-      cardioFitnessThresholds(age: age, isFemale: isFemale).map { thresholds in
-        AgeDataPoint(value: thresholds.1, age: Double(age))
-      }
+  /// The age a VO2 max suggests, from where it falls among the cardio fitness levels for the person's own age:
+  /// their own age at the "above average" bound, `maxVO2MaxAgeDelta` years younger from the "high" bound up, as many
+  /// years older from the "below average" bound down, and in proportion between.
+  ///
+  /// It doesn't look for the age whose bound equals the VO2 max. The bounds fall so slowly with age (0.11 a year for
+  /// women) that one point of VO2 max would be about nine years, more than the watch's estimate can tell apart.
+  static func vo2MaxEquivalentAge(for vo2Max: Double, actualAge: Double, isFemale: Bool) -> Double? {
+    guard let (high, aboveAverage, belowAverage) = cardioFitnessThresholds(age: actualAge, isFemale: isFemale) else {
+      return nil
     }
+
+    let distance = vo2Max - aboveAverage
+    let range = distance > 0 ? high - aboveAverage : aboveAverage - belowAverage
+    let position = max(-1, min(1, distance / range))
+    return max(18, actualAge - position * maxVO2MaxAgeDelta)
   }
+
+  /// The most years a VO2 max can suggest someone is younger or older than they are.
+  static let maxVO2MaxAgeDelta: Double = 10
 
   // MARK: Resting Heart Rate
 
