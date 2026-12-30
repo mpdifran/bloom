@@ -202,6 +202,10 @@ private extension BioAgeFactorHistoryView {
     content == .effect ? 0 : viewModel.scale?.breakEvenValue
   }
 
+  var canTakeYearsOff: Bool {
+    (viewModel.possibleYears?.lowerBound ?? -1) < 0
+  }
+
   var isHigherYounger: Bool {
     content == .reading && viewModel.scale?.isHigherBetter == true
   }
@@ -223,7 +227,9 @@ private extension BioAgeFactorHistoryView {
       highest = max(highest, 0.1)
     }
     let padding = highest > lowest ? (highest - lowest) * 0.15 : max(abs(highest) * 0.1, 0.1)
-    return (lowest - padding)...(highest + padding)
+    // A factor that can only add years has no younger side to show.
+    let lowerBound = canTakeYearsOff || content == .reading ? lowest - padding : 0
+    return lowerBound...(highest + padding)
   }
 
   var xAxisFormat: Date.FormatStyle {
