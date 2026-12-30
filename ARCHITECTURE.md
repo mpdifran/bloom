@@ -202,6 +202,12 @@ extension TargetMetric {
 }
 ```
 
+### Biological Age Factors
+Tapping a factor on `BiologicalAgeDetailsView` opens `BioAgeFactorDetailsView` (`You/Details/BioAgeFactor/`): its effect, its history, where the user is on its scale, and how it adds up.
+- **One scale for scoring and drawing.** `BiologicalAgeFactorScale` (CoreHealth) turns a reading into years. `BiologicalAgeCalculator` scores with it and the details screen draws it, so change the data points in `HealthGoalProvider` and both follow.
+- **Past contributions aren't stored**, only the age of each day and the latest contributions. `BioAgeFactorHistory` works the past out again from Health, with today's scoring. Its windows (7-day average, latest in 30 days and so on) mirror the calculator's: change them together.
+- **A new factor** also needs its reading format and source (`BiologicalAgeMetric+Reading`), its texts and details screen (`BiologicalAgeMetric+Explanation`), and its window in `BioAgeFactorHistory`.
+
 ### Async Stream Pattern
 ```swift
 for await assistantTypingStatus in await ChatController.shared.$assistantTypingStatus {

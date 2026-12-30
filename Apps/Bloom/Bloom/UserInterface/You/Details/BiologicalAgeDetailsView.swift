@@ -41,6 +41,7 @@ struct BiologicalAgeDetailsView: View {
   @State private var biologicalAgeRecords: [BiologicalAgeRecordDTO] = []
   @State private var historyRange: HistoryRange = .oneMonth
   @State private var presentedSheet: AnyView?
+  @State private var presentedNavigationDestination: AnyView?
 
   @Environment(\.requestReview) private var requestReview
 
@@ -99,6 +100,7 @@ struct BiologicalAgeDetailsView: View {
       }
     }
     .sheet($presentedSheet)
+    .navigationDestination($presentedNavigationDestination)
     .onAppear {
       TelemetryDeck.viewScreen("Biological Age Details")
     }
@@ -175,7 +177,9 @@ private extension BiologicalAgeDetailsView {
             .padding(.horizontal)
 
           ForEach(positiveFactors) { contribution in
-            MetricContributionCell(contribution: contribution, isPositive: true)
+            factorButton(contribution.metric, result: result) {
+              MetricContributionCell(contribution: contribution, isPositive: true, showsDisclosureIndicator: true)
+            }
           }
         }
 
@@ -189,7 +193,9 @@ private extension BiologicalAgeDetailsView {
             .padding(.horizontal)
 
           ForEach(negativeFactors) { contribution in
-            MetricContributionCell(contribution: contribution, isPositive: false)
+            factorButton(contribution.metric, result: result) {
+              MetricContributionCell(contribution: contribution, isPositive: false, showsDisclosureIndicator: true)
+            }
           }
         }
 
@@ -203,7 +209,9 @@ private extension BiologicalAgeDetailsView {
             .padding(.horizontal)
 
           ForEach(minimalEffectFactors) { contribution in
-            MetricContributionCell(contribution: contribution, isPositive: nil)
+            factorButton(contribution.metric, result: result) {
+              MetricContributionCell(contribution: contribution, isPositive: nil, showsDisclosureIndicator: true)
+            }
           }
         }
 
@@ -216,13 +224,28 @@ private extension BiologicalAgeDetailsView {
             .padding(.horizontal)
 
           ForEach(missingMetrics, id: \.self) { metric in
-            MissingMetricCell(metric: metric)
+            factorButton(metric, result: result) {
+              MissingMetricCell(metric: metric)
+            }
           }
         }
       }
 
       MedicalDisclaimerFooterView()
     }
+  }
+
+  func factorButton(
+    _ metric: BiologicalAgeMetric,
+    result: BiologicalAgeResult,
+    @ViewBuilder label: () -> some View
+  ) -> some View {
+    Button {
+      presentedNavigationDestination = BioAgeFactorDetailsView(metric: metric, result: result).asAny
+    } label: {
+      label()
+    }
+    .buttonStyle(.plain)
   }
 
   func historyChart(actualAge: Double) -> some View {

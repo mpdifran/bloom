@@ -473,92 +473,21 @@ extension BiologicalAgeCalculator {
 
 private extension BiologicalAgeCalculator {
 
-  /// Linear interpolation for equivalent age mappings
-  /// Returns equivalent age clamped to 20-65
+  /// The age a reading suggests, from 20 to 65
   func interpolateEquivalentAge(
     value: Double,
-    dataPoints: [HealthGoalProvider.AgeDataPoint],
-    isHigherBetter: Bool
+    dataPoints: [HealthGoalProvider.AgeDataPoint]
   ) -> Double {
-    guard dataPoints.count >= 2 else { return 40 }
-
-    // Sort data points by value
-    let sorted = isHigherBetter
-      ? dataPoints.sorted { $0.value > $1.value }  // Higher value = younger (lower age)
-      : dataPoints.sorted { $0.value < $1.value }  // Lower value = younger (lower age)
-
-    // Find surrounding data points
-    if isHigherBetter {
-      // For metrics where higher is better (e.g., VO2 max, HRR)
-      if value >= sorted.first!.value {
-        return max(20, sorted.first!.age)
-      }
-      if value <= sorted.last!.value {
-        return min(65, sorted.last!.age)
-      }
-    } else {
-      // For metrics where lower is better (e.g., RHR)
-      if value <= sorted.first!.value {
-        return max(20, sorted.first!.age)
-      }
-      if value >= sorted.last!.value {
-        return min(65, sorted.last!.age)
-      }
-    }
-
-    // Find the two data points to interpolate between
-    for i in 0..<(sorted.count - 1) {
-      let lower = sorted[i]
-      let upper = sorted[i + 1]
-
-      if isHigherBetter {
-        if value <= lower.value && value >= upper.value {
-          let ratio = (lower.value - value) / (lower.value - upper.value)
-          let interpolatedAge = lower.age + (ratio * (upper.age - lower.age))
-          return max(20, min(65, interpolatedAge))
-        }
-      } else {
-        if value >= lower.value && value <= upper.value {
-          let ratio = (value - lower.value) / (upper.value - lower.value)
-          let interpolatedAge = lower.age + (ratio * (upper.age - lower.age))
-          return max(20, min(65, interpolatedAge))
-        }
-      }
-    }
-
-    return 40  // Default middle age
+    // Against an actual age of zero, the years on top of it are the age itself.
+    BiologicalAgeFactorScale(agePoints: dataPoints, actualAge: 0)?.ageDelta(for: value) ?? 40
   }
 
-  /// Linear interpolation for age delta mappings
+  /// The years a reading adds or takes off
   func interpolateAgeDelta(
     value: Double,
     dataPoints: [HealthGoalProvider.AgeDeltaDataPoint]
   ) -> Double {
-    guard dataPoints.count >= 2 else { return 0 }
-
-    // Sort data points by value (descending - higher value = lower delta typically)
-    let sorted = dataPoints.sorted { $0.value > $1.value }
-
-    // Clamp to bounds
-    if value >= sorted.first!.value {
-      return sorted.first!.ageDelta
-    }
-    if value <= sorted.last!.value {
-      return sorted.last!.ageDelta
-    }
-
-    // Find the two data points to interpolate between
-    for i in 0..<(sorted.count - 1) {
-      let upper = sorted[i]
-      let lower = sorted[i + 1]
-
-      if value <= upper.value && value >= lower.value {
-        let ratio = (upper.value - value) / (upper.value - lower.value)
-        return upper.ageDelta + (ratio * (lower.ageDelta - upper.ageDelta))
-      }
-    }
-
-    return 0
+    BiologicalAgeFactorScale(ageDeltaPoints: dataPoints)?.ageDelta(for: value) ?? 0
   }
 }
 
@@ -599,7 +528,7 @@ private extension BiologicalAgeCalculator {
     )?.doubleValue(for: .bpm()) else { return nil }
 
     let dataPoints = healthGoalProvider.restingHeartRateAgeDataPoints()
-    let equivalentAge = interpolateEquivalentAge(value: avgRHR, dataPoints: dataPoints, isHigherBetter: false)
+    let equivalentAge = interpolateEquivalentAge(value: avgRHR, dataPoints: dataPoints)
     let ageDelta = equivalentAge - actualAge
     let weight = BiologicalAgeMetric.restingHeartRate.weight
 
@@ -623,7 +552,7 @@ private extension BiologicalAgeCalculator {
 
     let hrr = sample.quantity.doubleValue(for: .bpm())
     let dataPoints = healthGoalProvider.heartRateRecoveryAgeDataPoints()
-    let equivalentAge = interpolateEquivalentAge(value: hrr, dataPoints: dataPoints, isHigherBetter: true)
+    let equivalentAge = interpolateEquivalentAge(value: hrr, dataPoints: dataPoints)
     let ageDelta = equivalentAge - actualAge
     let weight = BiologicalAgeMetric.heartRateRecovery.weight
 
@@ -701,7 +630,7 @@ private extension BiologicalAgeCalculator {
     guard hrr > 0 else { return nil }
 
     let dataPoints = healthGoalProvider.heartRateReserveAgeDataPoints()
-    let equivalentAge = interpolateEquivalentAge(value: hrr, dataPoints: dataPoints, isHigherBetter: true)
+    let equivalentAge = interpolateEquivalentAge(value: hrr, dataPoints: dataPoints)
     let ageDelta = equivalentAge - actualAge
     let weight = BiologicalAgeMetric.heartRateReserve.weight
 
@@ -800,7 +729,7 @@ private extension BiologicalAgeCalculator {
     let avgWalkingSpeed = samples.trimmedMean(fraction: 0.05, keyPath: \.self)
 
     let dataPoints = healthGoalProvider.walkingSpeedAgeDataPoints()
-    let equivalentAge = interpolateEquivalentAge(value: avgWalkingSpeed, dataPoints: dataPoints, isHigherBetter: true)
+    let equivalentAge = interpolateEquivalentAge(value: avgWalkingSpeed, dataPoints: dataPoints)
     let ageDelta = equivalentAge - actualAge
     let weight = BiologicalAgeMetric.walkingSpeed.weight
 
@@ -824,7 +753,7 @@ private extension BiologicalAgeCalculator {
     )?.doubleValue(for: unit) else { return nil }
 
     let dataPoints = healthGoalProvider.stairClimbSpeedAgeDataPoints()
-    let equivalentAge = interpolateEquivalentAge(value: avgStairSpeed, dataPoints: dataPoints, isHigherBetter: true)
+    let equivalentAge = interpolateEquivalentAge(value: avgStairSpeed, dataPoints: dataPoints)
     let ageDelta = equivalentAge - actualAge
     let weight = BiologicalAgeMetric.stairClimbSpeed.weight
 
@@ -943,7 +872,7 @@ private extension BiologicalAgeCalculator {
 
     let avgSleepHR = heartRates.reduce(0, +) / Double(heartRates.count)
     let dataPoints = healthGoalProvider.sleepHeartRateAgeDataPoints()
-    let equivalentAge = interpolateEquivalentAge(value: avgSleepHR, dataPoints: dataPoints, isHigherBetter: false)
+    let equivalentAge = interpolateEquivalentAge(value: avgSleepHR, dataPoints: dataPoints)
     let ageDelta = equivalentAge - actualAge
     let weight = BiologicalAgeMetric.sleepHeartRate.weight
 
@@ -971,7 +900,7 @@ private extension BiologicalAgeCalculator {
 
     let avgRespRate = respiratoryRates.reduce(0, +) / Double(respiratoryRates.count)
     let dataPoints = healthGoalProvider.sleepRespiratoryRateAgeDataPoints()
-    let equivalentAge = interpolateEquivalentAge(value: avgRespRate, dataPoints: dataPoints, isHigherBetter: false)
+    let equivalentAge = interpolateEquivalentAge(value: avgRespRate, dataPoints: dataPoints)
     let ageDelta = equivalentAge - actualAge
     let weight = BiologicalAgeMetric.sleepRespiratoryRate.weight
 
@@ -1054,12 +983,12 @@ private extension BiologicalAgeCalculator {
 
     switch status {
     case .current:
-      ageDelta = 8.0
+      ageDelta = HealthGoalProvider.currentSmokerAgeDelta
       rawValue = 1.0
     case .former:
       if let quitDate = healthDefaults.getSmokingQuitDate() {
         let yearsSinceQuit = Date().timeIntervalSince(quitDate) / (365.25 * 24 * 3600)
-        ageDelta = 6.0 * exp(-yearsSinceQuit / 6.0)
+        ageDelta = HealthGoalProvider.formerSmokerAgeDelta(yearsSinceQuit: yearsSinceQuit)
         rawValue = yearsSinceQuit
       } else {
         // Assume mid-recovery if quit date not set
@@ -1097,22 +1026,12 @@ private extension BiologicalAgeCalculator {
     )
     guard samples.isNotEmpty else { return nil }
 
-    let sex = healthDefaults.getSexKind()
-    let bingeThreshold = (sex == .male) ? 5.0 : 4.0
-    let heavyThreshold = (sex == .male) ? 10.0 : 8.0
-
     let dailyDrinks = samples.map { $0.quantity.doubleValue(for: .count()) }
     let weeklyTotal = dailyDrinks.reduce(0, +)
-    let bingeDays = dailyDrinks.filter { $0 >= bingeThreshold }.count
-    let heavyDays = dailyDrinks.filter { $0 >= heavyThreshold }.count
-
-    // Risk score (0-1)
-    let bingeComponent = min(1.0, Double(bingeDays) / 2.0)
-    let heavyComponent = min(1.0, Double(heavyDays) / 1.0) * 0.5
-    let totalComponent = weeklyTotal > 7 ? min(1.0, (weeklyTotal - 7) / 14) * 0.5 : 0.0
-
-    let risk = min(1.0, max(0.0, 0.6 * bingeComponent + 0.2 * heavyComponent + 0.2 * totalComponent))
-    let ageDelta = 6.0 * risk  // 0 to +6 years
+    let ageDelta = HealthGoalProvider.alcoholAgeDelta(
+      dailyDrinks: dailyDrinks,
+      isMale: healthDefaults.getSexKind() == .male
+    )
 
     let weight = BiologicalAgeMetric.alcohol.weight
 

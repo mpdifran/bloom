@@ -35,6 +35,8 @@ struct MissingMetricCell: View {
         .fontWeight(.heavy)
         .fontDesign(.rounded)
         .foregroundStyle(.tint)
+
+      DisclosureIndicator()
     }
     .fixedSize(horizontal: false, vertical: true)
     .cardContainer()

@@ -13,6 +13,8 @@ struct MetricContributionCell: View {
 
   let contribution: MetricContribution
   let isPositive: Bool?
+  /// For a cell that opens the factor's details.
+  var showsDisclosureIndicator = false
 
   private var symbol: SFSymbol {
     if let isPositive {
@@ -66,6 +68,10 @@ struct MetricContributionCell: View {
       .fontWeight(.heavy)
       .fontDesign(.rounded)
       .foregroundStyle(tintColor)
+
+      if showsDisclosureIndicator {
+        DisclosureIndicator()
+      }
     }
     .fixedSize(horizontal: false, vertical: true)
     .cardContainer()
@@ -95,7 +101,8 @@ struct MetricContributionCell: View {
           weight: 0.04,
           weightedDelta: 0.3
         ),
-        isPositive: false
+        isPositive: false,
+        showsDisclosureIndicator: true
       )
     }
   }

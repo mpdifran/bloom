@@ -60993,6 +60993,2690 @@
           }
         }
       }
+    },
+    "±%@ hr": {
+      "comment": "How much sleep duration varies from night to night, in hours, abbreviated",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ Std."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ h"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ h"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ h"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ u"
+          }
+        }
+      }
+    },
+    "±%@ min": {
+      "comment": "How much bedtime varies from night to night, in minutes, abbreviated",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ Min."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ min"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ min"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ min"
+          }
+        }
+      }
+    },
+    "Drinks: %@": {
+      "comment": "Alcoholic drinks had in the last 7 days. The placeholder is a number, which may have a decimal.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getränke: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bebidas: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verres : %@"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verres : %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drankjes: %@"
+          }
+        }
+      }
+    },
+    "7-day average": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-Tage-Durchschnitt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media de 7 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne sur 7 jours"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne sur 7 jours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemiddelde over 7 dagen"
+          }
+        }
+      }
+    },
+    "Latest reading": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Messung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última medición"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière mesure"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière mesure"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste meting"
+          }
+        }
+      }
+    },
+    "Latest systolic reading": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte systolische Messung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última medición sistólica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière mesure systolique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière mesure systolique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste systolische meting"
+          }
+        }
+      }
+    },
+    "Reading from the last 30 days": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messung aus den letzten 30 Tagen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medición de los últimos 30 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure des 30 derniers jours"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure des 30 derniers jours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meting uit de afgelopen 30 dagen"
+          }
+        }
+      }
+    },
+    "Last 7 days compared to the last 30": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte 7 Tage im Vergleich zu den letzten 30"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 7 días comparados con los últimos 30"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 derniers jours par rapport aux 30 derniers"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 derniers jours par rapport aux 30 derniers"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afgelopen 7 dagen vergeleken met de afgelopen 30"
+          }
+        }
+      }
+    },
+    "Highest heart rate minus resting, last 7 days": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchste Herzfrequenz minus Ruhepuls, letzte 7 Tage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frecuencia cardíaca máxima menos la de reposo, últimos 7 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence cardiaque la plus élevée moins celle au repos, 7 derniers jours"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence cardiaque la plus élevée moins celle au repos, 7 derniers jours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoogste hartslag min rusthartslag, afgelopen 7 dagen"
+          }
+        }
+      }
+    },
+    "Total for the last 7 days": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summe der letzten 7 Tage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total de los últimos 7 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total des 7 derniers jours"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total des 7 derniers jours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totaal van de afgelopen 7 dagen"
+          }
+        }
+      }
+    },
+    "Night-to-night variation, last 7 days": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwankung von Nacht zu Nacht, letzte 7 Tage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variación de una noche a otra, últimos 7 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variation d'une nuit à l'autre, 7 derniers jours"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variation d'une nuit à l'autre, 7 derniers jours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschil van nacht tot nacht, afgelopen 7 dagen"
+          }
+        }
+      }
+    },
+    "From your health details": {
+      "comment": "What a biological age factor's reading is taken from",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus deinen Gesundheitsangaben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De tus datos de salud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D'après les informations de santé enregistrées"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D'après les informations de santé enregistrées"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit je gezondheidsgegevens"
+          }
+        }
+      }
+    },
+    "Taking years off your biological age": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senkt dein biologisches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le quita años a tu edad biológica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rajeunit l'âge biologique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rajeunit l'âge biologique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haalt jaren van je biologische leeftijd af"
+          }
+        }
+      }
+    },
+    "Adding years to your biological age": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erhöht dein biologisches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le suma años a tu edad biológica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vieillit l'âge biologique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vieillit l'âge biologique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voegt jaren toe aan je biologische leeftijd"
+          }
+        }
+      }
+    },
+    "Barely moving your biological age right now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verändert dein biologisches Alter gerade kaum"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora mismo apenas cambia tu edad biológica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne change presque pas l'âge biologique en ce moment"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne change presque pas l'âge biologique en ce moment"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verandert je biologische leeftijd nu nauwelijks"
+          }
+        }
+      }
+    },
+    "There's no recent data for this factor, so it isn't part of your biological age.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diesen Faktor gibt es keine aktuellen Daten, deshalb fließt er nicht in dein biologisches Alter ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay datos recientes de este factor, así que no cuenta para tu edad biológica."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n'y a pas de données récentes pour ce facteur. Il n'entre donc pas dans le calcul de l'âge biologique."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n'y a pas de données récentes pour ce facteur. Il n'entre donc pas dans le calcul de l'âge biologique."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn geen recente gegevens voor deze factor, dus telt hij niet mee voor je biologische leeftijd."
+          }
+        }
+      }
+    },
+    "No. %lld of %lld factors by effect": {
+      "comment": "Where a biological age factor ranks among all of them by how much it moves the age. The placeholders are its rank and the number of factors.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nr. %1$lld von %2$lld Faktoren nach Wirkung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N.º %1$lld de %2$lld factores por efecto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N° %1$lld sur %2$lld facteurs selon l'effet"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N° %1$lld sur %2$lld facteurs selon l'effet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nr. %1$lld van %2$lld factoren op effect"
+          }
+        }
+      }
+    },
+    "Where You Are": {
+      "comment": "Title of a scale from older to younger with the user's position on it",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo du stehst"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dónde estás"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position actuelle"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position actuelle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar je staat"
+          }
+        }
+      }
+    },
+    "Older": {
+      "comment": "End of a scale of biological age",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Älter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mayor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus âgé"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus âgé"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouder"
+          }
+        }
+      }
+    },
+    "Younger": {
+      "comment": "End of a scale of biological age",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jünger"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más joven"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus jeune"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus jeune"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jonger"
+          }
+        }
+      }
+    },
+    "No effect on your age: %@": {
+      "comment": "The reading at which a factor neither adds nor takes off years. The placeholder is a reading with its unit.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Einfluss auf dein Alter: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin efecto en tu edad: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun effet sur l'âge : %@"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun effet sur l'âge : %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen effect op je leeftijd: %@"
+          }
+        }
+      }
+    },
+    "There's room to take up to %@ more years off with this factor.": {
+      "comment": "The placeholder is a number of years with a decimal, such as 0.8.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit diesem Faktor kannst du noch bis zu %@ Jahre jünger werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con este factor aún puedes quitarte hasta %@ años."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce facteur peut encore faire gagner jusqu'à %@ an(s)."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce facteur peut encore faire gagner jusqu'à %@ an(s)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met deze factor kun je nog tot %@ jaar jonger worden."
+          }
+        }
+      }
+    },
+    "You're getting all the benefit this factor can give.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du holst aus diesem Faktor alles heraus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya aprovechas todo lo que este factor puede darte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce facteur apporte déjà tout son bénéfice."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce facteur apporte déjà tout son bénéfice."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je haalt alles uit deze factor."
+          }
+        }
+      }
+    },
+    "How It Adds Up": {
+      "comment": "Title of a card with the calculation behind a factor's effect",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So setzt es sich zusammen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo se calcula"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le calcul en détail"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le calcul en détail"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zo is het opgebouwd"
+          }
+        }
+      }
+    },
+    "Your reading suggests": {
+      "comment": "Caption under a number of years",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Messung ergibt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu medición indica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selon la mesure"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selon la mesure"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je meting geeft aan"
+          }
+        }
+      }
+    },
+    "This factor counts for": {
+      "comment": "Caption under a percentage",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Faktor zählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este factor cuenta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids du facteur"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids du facteur"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze factor telt voor"
+          }
+        }
+      }
+    },
+    "On your biological age": {
+      "comment": "Caption under a number of years added or taken off",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dein biologisches Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En tu edad biológica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur l'âge biologique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur l'âge biologique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op je biologische leeftijd"
+          }
+        }
+      }
+    },
+    "Your biological age moves toward the total of all your factors a little each day, so a change here takes several days to show in full.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein biologisches Alter nähert sich jeden Tag ein Stück der Summe aller Faktoren an. Deshalb dauert es mehrere Tage, bis eine Änderung hier ganz sichtbar wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu edad biológica se acerca un poco cada día al total de todos tus factores, así que un cambio aquí tarda varios días en notarse del todo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'âge biologique se rapproche un peu chaque jour du total de tous les facteurs. Un changement met donc plusieurs jours à se voir entièrement."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'âge biologique se rapproche un peu chaque jour du total de tous les facteurs. Un changement met donc plusieurs jours à se voir entièrement."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je biologische leeftijd schuift elke dag een beetje op naar het totaal van al je factoren. Daarom duurt het een aantal dagen voordat een verandering helemaal zichtbaar is."
+          }
+        }
+      }
+    },
+    "With recent data, this factor would count for %@ of your biological age.": {
+      "comment": "The placeholder is a percentage with its sign.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit aktuellen Daten würde dieser Faktor %@ deines biologischen Alters ausmachen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con datos recientes, este factor contaría un %@ en tu edad biológica."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec des données récentes, ce facteur compterait pour %@ de l'âge biologique."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec des données récentes, ce facteur compterait pour %@ de l'âge biologique."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met recente gegevens zou deze factor voor %@ meetellen in je biologische leeftijd."
+          }
+        }
+      }
+    },
+    "Chart Content": {
+      "comment": "Accessibility label of a picker for what a chart shows",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagramminhalt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenido del gráfico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenu du graphique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenu du graphique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inhoud van grafiek"
+          }
+        }
+      }
+    },
+    "Effect on Age": {
+      "comment": "Option for a chart: the years a factor added or took off",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wirkung aufs Alter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efecto en la edad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effet sur l'âge"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effet sur l'âge"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effect op leeftijd"
+          }
+        }
+      }
+    },
+    "Your Reading": {
+      "comment": "Option for a chart: the measurement itself",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Messung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu medición"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je meting"
+          }
+        }
+      }
+    },
+    "There isn't enough data in this period to show a history.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diesen Zeitraum gibt es nicht genug Daten für einen Verlauf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay datos suficientes en este periodo para mostrar un historial."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n'y a pas assez de données sur cette période pour afficher un historique."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n'y a pas assez de données sur cette période pour afficher un historique."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn niet genoeg gegevens in deze periode om een geschiedenis te tonen."
+          }
+        }
+      }
+    },
+    "Worked out from your Health data with today's scoring, so past days can differ from what you saw then.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus deinen Health-Daten mit der heutigen Bewertung berechnet. Vergangene Tage können daher von dem abweichen, was du damals gesehen hast."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculado a partir de tus datos de Salud con la puntuación actual, así que los días pasados pueden diferir de lo que viste entonces."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculé à partir des données de Santé avec la méthode actuelle. Les jours passés peuvent donc différer de ce qui était affiché à l'époque."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculé à partir des données de Santé avec la méthode actuelle. Les jours passés peuvent donc différer de ce qui était affiché à l'époque."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berekend uit je Gezondheid-gegevens met de huidige score. Eerdere dagen kunnen dus afwijken van wat je toen zag."
+          }
+        }
+      }
+    },
+    "NOW": {
+      "comment": "Chart header label for the latest value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JETZT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AHORA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACTUEL"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACTUEL"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NU"
+          }
+        }
+      }
+    },
+    "Next to Your Other Factors": {
+      "comment": "Title of a chart that compares a biological age factor to the rest",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neben deinen anderen Faktoren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Junto a tus otros factores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par rapport aux autres facteurs"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par rapport aux autres facteurs"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naast je andere factoren"
+          }
+        }
+      }
+    },
+    "Why It Matters": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warum es zählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por qué importa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourquoi c'est important"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourquoi c'est important"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarom het telt"
+          }
+        }
+      }
+    },
+    "What Helps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was hilft"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué ayuda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui aide"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui aide"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat helpt"
+          }
+        }
+      }
+    },
+    "See More Data": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Daten ansehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver más datos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir plus de données"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir plus de données"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer gegevens bekijken"
+          }
+        }
+      }
+    },
+    "VO₂ max is how much oxygen your body can use when you work hard. It usually falls with age, and a higher level is strongly linked to a longer, healthier life, so it counts for more than any other factor. Bloom compares yours to the cardio fitness levels for your age.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VO₂ max ist die Menge Sauerstoff, die dein Körper bei harter Belastung nutzen kann. Der Wert sinkt meist mit dem Alter, und ein höherer Wert hängt stark mit einem längeren, gesünderen Leben zusammen. Deshalb zählt er mehr als jeder andere Faktor. Bloom vergleicht deinen Wert mit den Cardiofitness-Stufen für dein Alter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El VO₂ máx. es la cantidad de oxígeno que tu cuerpo puede usar cuando te esfuerzas mucho. Suele bajar con la edad, y un nivel más alto está muy relacionado con una vida más larga y sana, por eso cuenta más que cualquier otro factor. Bloom compara el tuyo con los niveles de capacidad cardiorrespiratoria para tu edad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La VO₂ max est la quantité d'oxygène que le corps peut utiliser lors d'un effort intense. Elle baisse généralement avec l'âge, et un niveau élevé est fortement lié à une vie plus longue et en meilleure santé. C'est pourquoi elle compte plus que tout autre facteur. Bloom la compare aux niveaux de forme cardiovasculaire pour le même âge."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La VO₂ max est la quantité d'oxygène que le corps peut utiliser lors d'un effort intense. Elle baisse généralement avec l'âge, et un niveau élevé est fortement lié à une vie plus longue et en meilleure santé. C'est pourquoi elle compte plus que tout autre facteur. Bloom la compare aux niveaux de forme cardiovasculaire pour le même âge."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VO₂ max is hoeveel zuurstof je lichaam kan gebruiken als je je flink inspant. De waarde daalt meestal met de leeftijd, en een hogere waarde hangt sterk samen met een langer en gezonder leven. Daarom telt deze factor zwaarder dan alle andere. Bloom vergelijkt jouw waarde met de cardioconditieniveaus voor je leeftijd."
+          }
+        }
+      }
+    },
+    "A lower resting heart rate usually means your heart moves more blood with each beat. Bloom compares yours to what's typical at different ages.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein niedrigerer Ruhepuls bedeutet meist, dass dein Herz mit jedem Schlag mehr Blut pumpt. Bloom vergleicht deinen mit typischen Werten in verschiedenen Altersstufen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una frecuencia cardíaca en reposo más baja suele significar que tu corazón mueve más sangre con cada latido. Bloom compara la tuya con lo habitual a distintas edades."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fréquence cardiaque au repos plus basse signifie généralement que le cœur envoie plus de sang à chaque battement. Bloom la compare aux valeurs habituelles à différents âges."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fréquence cardiaque au repos plus basse signifie généralement que le cœur envoie plus de sang à chaque battement. Bloom la compare aux valeurs habituelles à différents âges."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een lagere rusthartslag betekent meestal dat je hart met elke slag meer bloed rondpompt. Bloom vergelijkt die van jou met wat gebruikelijk is op verschillende leeftijden."
+          }
+        }
+      }
+    },
+    "This is how far your heart rate drops in the first minute after a workout. A faster drop is a sign of a fit heart and a nervous system that settles quickly.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So stark sinkt deine Herzfrequenz in der ersten Minute nach einem Training. Ein schnellerer Abfall spricht für ein fittes Herz und ein Nervensystem, das schnell zur Ruhe kommt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es cuánto baja tu frecuencia cardíaca en el primer minuto después de entrenar. Una bajada más rápida es señal de un corazón en forma y de un sistema nervioso que se calma pronto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est la baisse de la fréquence cardiaque pendant la première minute après un entraînement. Une baisse plus rapide est le signe d'un cœur en forme et d'un système nerveux qui s'apaise vite."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est la baisse de la fréquence cardiaque pendant la première minute après un entraînement. Une baisse plus rapide est le signe d'un cœur en forme et d'un système nerveux qui s'apaise vite."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is hoeveel je hartslag daalt in de eerste minuut na een training. Een snellere daling wijst op een fit hart en een zenuwstelsel dat snel tot rust komt."
+          }
+        }
+      }
+    },
+    "Heart rate variability differs a lot from person to person, so Bloom compares you to yourself: your last 7 days against your last 30. A rising trend suggests you're recovering well.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Herzfrequenzvariabilität ist von Mensch zu Mensch sehr verschieden. Deshalb vergleicht Bloom dich mit dir selbst: deine letzten 7 Tage mit deinen letzten 30. Ein steigender Trend spricht dafür, dass du dich gut erholst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La variabilidad de la frecuencia cardíaca cambia mucho de una persona a otra, así que Bloom te compara contigo: tus últimos 7 días con tus últimos 30. Una tendencia al alza sugiere que te recuperas bien."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La variabilité de la fréquence cardiaque diffère beaucoup d'une personne à l'autre. Bloom compare donc les 7 derniers jours aux 30 derniers. Une tendance à la hausse suggère une bonne récupération."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La variabilité de la fréquence cardiaque diffère beaucoup d'une personne à l'autre. Bloom compare donc les 7 derniers jours aux 30 derniers. Une tendance à la hausse suggère une bonne récupération."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hartslagvariabiliteit verschilt sterk per persoon. Daarom vergelijkt Bloom je met jezelf: je afgelopen 7 dagen met je afgelopen 30. Een stijgende trend wijst erop dat je goed herstelt."
+          }
+        }
+      }
+    },
+    "This is the gap between your highest heart rate and your resting heart rate. It tends to shrink with age, and a wide gap means your heart has more to give when you need it. A week without a hard effort makes it look smaller than it is.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist der Abstand zwischen deiner höchsten Herzfrequenz und deinem Ruhepuls. Er wird mit dem Alter meist kleiner, und ein großer Abstand bedeutet, dass dein Herz bei Bedarf mehr leisten kann. Nach einer Woche ohne harte Belastung wirkt er kleiner, als er ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es la diferencia entre tu frecuencia cardíaca más alta y la de reposo. Suele reducirse con la edad, y una diferencia amplia significa que tu corazón puede dar más cuando lo necesitas. Una semana sin un esfuerzo intenso hace que parezca menor de lo que es."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est l'écart entre la fréquence cardiaque la plus élevée et celle au repos. Il tend à diminuer avec l'âge, et un grand écart signifie que le cœur a plus de réserve en cas de besoin. Une semaine sans effort intense le fait paraître plus petit qu'il ne l'est."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est l'écart entre la fréquence cardiaque la plus élevée et celle au repos. Il tend à diminuer avec l'âge, et un grand écart signifie que le cœur a plus de réserve en cas de besoin. Une semaine sans effort intense le fait paraître plus petit qu'il ne l'est."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is het verschil tussen je hoogste hartslag en je rusthartslag. Het wordt met de leeftijd meestal kleiner, en een groot verschil betekent dat je hart meer kan geven als dat nodig is. Na een week zonder zware inspanning lijkt het kleiner dan het is."
+          }
+        }
+      }
+    },
+    "Zone minutes add up the time your workouts keep your heart rate up, with harder effort counting for more. Around 75 a week is neutral here, and the benefit grows up to 300.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonenminuten zählen die Zeit, in der deine Trainings deine Herzfrequenz oben halten. Härtere Belastung zählt mehr. Etwa 75 pro Woche sind hier neutral, und der Nutzen wächst bis 300."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los minutos en zona suman el tiempo que tus entrenamientos mantienen alta tu frecuencia cardíaca, y el esfuerzo intenso cuenta más. Unos 75 a la semana son neutros aquí, y el beneficio crece hasta 300."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les minutes en zone additionnent le temps pendant lequel l'entraînement maintient une fréquence cardiaque élevée. Un effort plus intense compte davantage. Environ 75 par semaine est neutre ici, et le bénéfice augmente jusqu'à 300."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les minutes en zone additionnent le temps pendant lequel l'entraînement maintient une fréquence cardiaque élevée. Un effort plus intense compte davantage. Environ 75 par semaine est neutre ici, et le bénéfice augmente jusqu'à 300."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoneminuten tellen de tijd op waarin je trainingen je hartslag hoog houden, en zwaardere inspanning telt meer mee. Ongeveer 75 per week is hier neutraal, en het voordeel groeit tot 300."
+          }
+        }
+      }
+    },
+    "This compares all the energy you burn in a day to what you'd burn at rest. It captures everything you do, not only workouts.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier wird die gesamte Energie, die du am Tag verbrauchst, mit deinem Verbrauch in Ruhe verglichen. So zählt alles, was du tust, nicht nur Training."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compara toda la energía que quemas en un día con la que quemarías en reposo. Recoge todo lo que haces, no solo los entrenamientos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toute l'énergie dépensée dans la journée est comparée à celle dépensée au repos. Tout compte, pas seulement les entraînements."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toute l'énergie dépensée dans la journée est comparée à celle dépensée au repos. Tout compte, pas seulement les entraînements."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit vergelijkt alle energie die je op een dag verbruikt met wat je in rust zou verbruiken. Alles wat je doet telt mee, niet alleen trainingen."
+          }
+        }
+      }
+    },
+    "Walking takes your heart, lungs, muscles, and balance working together. That's why everyday walking speed is one of the simplest signs of how well a body is aging.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Gehen arbeiten Herz, Lunge, Muskeln und Gleichgewicht zusammen. Deshalb ist das alltägliche Gehtempo eines der einfachsten Zeichen dafür, wie gut ein Körper altert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al caminar trabajan juntos el corazón, los pulmones, los músculos y el equilibrio. Por eso la velocidad al caminar a diario es una de las señales más sencillas de lo bien que envejece un cuerpo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La marche fait travailler ensemble le cœur, les poumons, les muscles et l'équilibre. C'est pourquoi la vitesse de marche au quotidien est l'un des signes les plus simples de la façon dont le corps vieillit."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La marche fait travailler ensemble le cœur, les poumons, les muscles et l'équilibre. C'est pourquoi la vitesse de marche au quotidien est l'un des signes les plus simples de la façon dont le corps vieillit."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij het wandelen werken je hart, longen, spieren en evenwicht samen. Daarom is je dagelijkse wandelsnelheid een van de eenvoudigste tekenen van hoe goed een lichaam ouder wordt."
+          }
+        }
+      }
+    },
+    "Climbing stairs takes leg power, which fades faster with age than strength does. Bloom compares how quickly you climb to what's typical at different ages.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treppensteigen braucht Schnellkraft in den Beinen, und die lässt mit dem Alter schneller nach als reine Kraft. Bloom vergleicht dein Tempo mit typischen Werten in verschiedenen Altersstufen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir escaleras exige potencia en las piernas, que se pierde con la edad más rápido que la fuerza. Bloom compara la rapidez con la que subes con lo habitual a distintas edades."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monter les escaliers demande de la puissance dans les jambes, qui diminue plus vite avec l'âge que la force. Bloom compare la vitesse de montée aux valeurs habituelles à différents âges."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monter les escaliers demande de la puissance dans les jambes, qui diminue plus vite avec l'âge que la force. Bloom compare la vitesse de montée aux valeurs habituelles à différents âges."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traplopen vraagt explosieve kracht in je benen, en die neemt met de leeftijd sneller af dan gewone kracht. Bloom vergelijkt hoe snel je klimt met wat gebruikelijk is op verschillende leeftijden."
+          }
+        }
+      }
+    },
+    "Your sleep score sums up how long and how well you slept. Regularly sleeping well supports your heart, metabolism, and memory.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Schlafwert fasst zusammen, wie lange und wie gut du geschlafen hast. Regelmäßig guter Schlaf unterstützt Herz, Stoffwechsel und Gedächtnis."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu puntuación de sueño resume cuánto y cómo de bien dormiste. Dormir bien con regularidad ayuda a tu corazón, tu metabolismo y tu memoria."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le score de sommeil résume la durée et la qualité du sommeil. Bien dormir régulièrement est bon pour le cœur, le métabolisme et la mémoire."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le score de sommeil résume la durée et la qualité du sommeil. Bien dormir régulièrement est bon pour le cœur, le métabolisme et la mémoire."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je slaapscore vat samen hoe lang en hoe goed je hebt geslapen. Regelmatig goed slapen is goed voor je hart, stofwisseling en geheugen."
+          }
+        }
+      }
+    },
+    "This is how much your sleep changes from one night to the next. Steady sleep is linked to better heart and metabolic health, even when the average stays the same.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So stark schwankt deine Schlafdauer von Nacht zu Nacht. Gleichmäßiger Schlaf hängt mit einem gesünderen Herzen und Stoffwechsel zusammen, selbst wenn der Durchschnitt gleich bleibt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es cuánto cambia tu sueño de una noche a otra. Dormir de forma estable se relaciona con una mejor salud del corazón y del metabolismo, aunque la media sea la misma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est la variation du sommeil d'une nuit à l'autre. Un sommeil régulier est lié à une meilleure santé du cœur et du métabolisme, même si la moyenne reste la même."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est la variation du sommeil d'une nuit à l'autre. Un sommeil régulier est lié à une meilleure santé du cœur et du métabolisme, même si la moyenne reste la même."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is hoeveel je slaap van nacht tot nacht verschilt. Regelmatige slaap hangt samen met een gezonder hart en een gezondere stofwisseling, zelfs als het gemiddelde gelijk blijft."
+          }
+        }
+      }
+    },
+    "This is how much your bedtime moves around. A regular bedtime keeps your body clock in step, which helps you fall asleep and sleep deeply.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So stark schwankt deine Schlafenszeit. Eine feste Schlafenszeit hält deine innere Uhr im Takt, und das hilft dir beim Einschlafen und beim Tiefschlaf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es cuánto varía tu hora de acostarte. Una hora regular mantiene tu reloj interno a punto, lo que te ayuda a dormirte y a dormir profundamente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est la variation de l'heure du coucher. Une heure régulière garde l'horloge interne bien réglée, ce qui aide à s'endormir et à dormir profondément."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est la variation de l'heure du coucher. Une heure régulière garde l'horloge interne bien réglée, ce qui aide à s'endormir et à dormir profondément."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is hoeveel je bedtijd verschuift. Een vaste bedtijd houdt je biologische klok gelijk, en dat helpt je om in slaap te vallen en diep te slapen."
+          }
+        }
+      }
+    },
+    "Your heart rate is at its calmest while you sleep. A lower one usually means good fitness and recovery, while alcohol, late meals, stress, or illness can push it up.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Schlaf ist deine Herzfrequenz am ruhigsten. Ein niedriger Wert steht meist für gute Fitness und Erholung, während Alkohol, spätes Essen, Stress oder Krankheit ihn erhöhen können."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu frecuencia cardíaca es más tranquila mientras duermes. Una más baja suele indicar buena forma y recuperación, mientras que el alcohol, las cenas tardías, el estrés o una enfermedad pueden subirla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fréquence cardiaque est à son plus calme pendant le sommeil. Une valeur basse indique généralement une bonne forme et une bonne récupération, tandis que l'alcool, les repas tardifs, le stress ou la maladie peuvent la faire monter."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fréquence cardiaque est à son plus calme pendant le sommeil. Une valeur basse indique généralement une bonne forme et une bonne récupération, tandis que l'alcool, les repas tardifs, le stress ou la maladie peuvent la faire monter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hartslag is het rustigst terwijl je slaapt. Een lagere waarde wijst meestal op een goede conditie en goed herstel, terwijl alcohol, laat eten, stress of ziekte hem kunnen verhogen."
+          }
+        }
+      }
+    },
+    "This is how many breaths you take each minute while asleep. It's normally very steady, so a lasting rise can be a sign of illness or strain.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So viele Atemzüge machst du im Schlaf pro Minute. Der Wert ist normalerweise sehr stabil, daher kann ein anhaltender Anstieg auf Krankheit oder Belastung hindeuten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son las respiraciones que haces por minuto mientras duermes. Normalmente es muy estable, así que una subida que dura puede ser señal de enfermedad o sobrecarga."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est le nombre de respirations par minute pendant le sommeil. Il est normalement très stable. Une hausse durable peut donc être un signe de maladie ou de surmenage."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est le nombre de respirations par minute pendant le sommeil. Il est normalement très stable. Une hausse durable peut donc être un signe de maladie ou de surmenage."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is hoe vaak je per minuut ademhaalt terwijl je slaapt. Normaal is dat heel stabiel, dus een blijvende stijging kan wijzen op ziekte of overbelasting."
+          }
+        }
+      }
+    },
+    "Carrying more body fat than your body needs is linked to heart disease and diabetes. Bloom looks at body fat rather than weight, because muscle is good for you.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr Körperfett, als dein Körper braucht, hängt mit Herzkrankheiten und Diabetes zusammen. Bloom betrachtet das Körperfett statt des Gewichts, weil Muskeln gut für dich sind."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tener más grasa corporal de la que tu cuerpo necesita se relaciona con enfermedades del corazón y diabetes. Bloom se fija en la grasa corporal y no en el peso, porque el músculo es bueno para ti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un excès de graisse corporelle est lié aux maladies cardiaques et au diabète. Bloom tient compte de la graisse corporelle plutôt que du poids, car le muscle est bon pour la santé."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un excès de graisse corporelle est lié aux maladies cardiaques et au diabète. Bloom tient compte de la graisse corporelle plutôt que du poids, car le muscle est bon pour la santé."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer lichaamsvet dan je lichaam nodig heeft hangt samen met hartziekten en diabetes. Bloom kijkt naar lichaamsvet in plaats van gewicht, want spieren zijn goed voor je."
+          }
+        }
+      }
+    },
+    "High blood pressure wears on your heart, brain, and kidneys, often without symptoms. Bloom scores the category your systolic and diastolic readings fall in. A normal reading adds nothing, so this factor can only add years.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoher Blutdruck belastet Herz, Gehirn und Nieren, oft ohne Symptome. Bloom bewertet die Kategorie, in die deine systolischen und diastolischen Werte fallen. Ein normaler Wert ändert nichts, dieser Faktor kann also nur Jahre hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La presión arterial alta desgasta el corazón, el cerebro y los riñones, a menudo sin síntomas. Bloom puntúa la categoría en la que caen tus valores sistólico y diastólico. Un valor normal no suma nada, así que este factor solo puede sumar años."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une tension artérielle élevée abîme le cœur, le cerveau et les reins, souvent sans symptômes. Bloom évalue la catégorie qui correspond aux valeurs systolique et diastolique. Une valeur normale n'ajoute rien. Ce facteur peut donc seulement ajouter des années."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une tension artérielle élevée abîme le cœur, le cerveau et les reins, souvent sans symptômes. Bloom évalue la catégorie qui correspond aux valeurs systolique et diastolique. Une valeur normale n'ajoute rien. Ce facteur peut donc seulement ajouter des années."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoge bloeddruk belast je hart, hersenen en nieren, vaak zonder klachten. Bloom beoordeelt de categorie waarin je systolische en diastolische waarden vallen. Een normale waarde voegt niets toe, dus deze factor kan alleen jaren toevoegen."
+          }
+        }
+      }
+    },
+    "Smoking ages almost every part of the body. After quitting, the effect on your biological age fades year by year. Never having smoked adds nothing, so this factor can only add years.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rauchen lässt fast jeden Teil des Körpers altern. Nach dem Aufhören lässt die Wirkung auf dein biologisches Alter Jahr für Jahr nach. Wer nie geraucht hat, bekommt nichts hinzu, dieser Faktor kann also nur Jahre hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fumar envejece casi todas las partes del cuerpo. Tras dejarlo, el efecto en tu edad biológica se reduce año tras año. No haber fumado nunca no suma nada, así que este factor solo puede sumar años."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tabac fait vieillir presque toutes les parties du corps. Après l'arrêt, l'effet sur l'âge biologique s'estompe d'année en année. N'avoir jamais fumé n'ajoute rien. Ce facteur peut donc seulement ajouter des années."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tabac fait vieillir presque toutes les parties du corps. Après l'arrêt, l'effet sur l'âge biologique s'estompe d'année en année. N'avoir jamais fumé n'ajoute rien. Ce facteur peut donc seulement ajouter des années."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roken laat bijna elk deel van het lichaam sneller verouderen. Na het stoppen neemt het effect op je biologische leeftijd jaar na jaar af. Nooit gerookt hebben voegt niets toe, dus deze factor kan alleen jaren toevoegen."
+          }
+        }
+      }
+    },
+    "Bloom looks at your drinks over the last 7 days, and days with a lot of drinks count the most. A light week adds nothing, so this factor can only add years.": {
+      "comment": "What a biological age factor is and why it matters",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom betrachtet deine alkoholischen Getränke der letzten 7 Tage. Tage mit vielen Getränken zählen am meisten. Eine Woche mit wenig Alkohol ändert nichts, dieser Faktor kann also nur Jahre hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom mira tus bebidas alcohólicas de los últimos 7 días, y los días con muchas cuentan más. Una semana ligera no suma nada, así que este factor solo puede sumar años."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom tient compte des verres d'alcool des 7 derniers jours, et les jours avec beaucoup de verres comptent le plus. Une semaine légère n'ajoute rien. Ce facteur peut donc seulement ajouter des années."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom tient compte des verres d'alcool des 7 derniers jours, et les jours avec beaucoup de verres comptent le plus. Une semaine légère n'ajoute rien. Ce facteur peut donc seulement ajouter des années."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloom kijkt naar je alcoholische drankjes van de afgelopen 7 dagen, en dagen met veel drankjes tellen het zwaarst. Een lichte week voegt niets toe, dus deze factor kan alleen jaren toevoegen."
+          }
+        }
+      }
+    },
+    "Mix longer easy sessions with one or two hard interval workouts a week. Expect changes over months, not days. An outdoor walk, run, or hike with your Apple Watch gives it a new reading.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kombiniere längere, lockere Einheiten mit ein oder zwei harten Intervalltrainings pro Woche. Rechne mit Veränderungen über Monate, nicht Tage. Ein Spaziergang, Lauf oder eine Wanderung im Freien mit deiner Apple Watch liefert eine neue Messung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combina sesiones largas y suaves con uno o dos entrenamientos intensos por intervalos a la semana. Los cambios llegan en meses, no en días. Una caminata, carrera o excursión al aire libre con tu Apple Watch da una nueva medición."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterner des séances longues et faciles avec un ou deux entraînements par intervalles intenses par semaine. Les changements se voient en mois, pas en jours. Une marche, une course ou une randonnée en extérieur avec l'Apple Watch donne une nouvelle mesure."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterner des séances longues et faciles avec un ou deux entraînements par intervalles intenses par semaine. Les changements se voient en mois, pas en jours. Une marche, une course ou une randonnée en extérieur avec l'Apple Watch donne une nouvelle mesure."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wissel langere rustige sessies af met één of twee zware intervaltrainingen per week. Verwacht verandering over maanden, niet dagen. Buiten wandelen, hardlopen of hiken met je Apple Watch levert een nieuwe meting op."
+          }
+        }
+      }
+    },
+    "Regular cardio, good sleep, and less alcohol all help bring it down over a few weeks.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regelmäßiges Cardiotraining, guter Schlaf und weniger Alkohol helfen, ihn über einige Wochen zu senken."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El cardio regular, dormir bien y beber menos alcohol ayudan a bajarla en unas semanas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du cardio régulier, un bon sommeil et moins d'alcool aident à la faire baisser en quelques semaines."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du cardio régulier, un bon sommeil et moins d'alcool aident à la faire baisser en quelques semaines."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regelmatig cardio, goed slapen en minder alcohol helpen om hem in een paar weken te verlagen."
+          }
+        }
+      }
+    },
+    "Build your cardio fitness, and add a few harder intervals each week. Keep your watch on after a workout ends so it can take the reading.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baue deine Cardiofitness auf und füge jede Woche ein paar härtere Intervalle hinzu. Behalte deine Uhr nach dem Training an, damit sie messen kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejora tu capacidad cardiorrespiratoria y añade algunos intervalos más intensos cada semana. No te quites el reloj al terminar de entrenar para que pueda medirla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développer la forme cardiovasculaire et ajouter quelques intervalles plus intenses chaque semaine. Garder la montre au poignet après l'entraînement pour qu'elle puisse faire la mesure."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développer la forme cardiovasculaire et ajouter quelques intervalles plus intenses chaque semaine. Garder la montre au poignet après l'entraînement pour qu'elle puisse faire la mesure."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bouw je cardioconditie op en voeg elke week een paar zwaardere intervallen toe. Houd je horloge na een training om, zodat het kan meten."
+          }
+        }
+      }
+    },
+    "Give yourself easy days after hard ones, keep a regular bedtime, and go easy on alcohol. Dips after hard training or a bad night are normal.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönn dir nach harten Tagen leichte, halte eine feste Schlafenszeit ein und trink wenig Alkohol. Ein Rückgang nach hartem Training oder einer schlechten Nacht ist normal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date días suaves después de los intensos, mantén una hora regular para acostarte y modera el alcohol. Es normal que baje tras un entrenamiento duro o una mala noche."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévoir des jours faciles après les jours intenses, garder une heure de coucher régulière et limiter l'alcool. Une baisse après un entraînement intense ou une mauvaise nuit est normale."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévoir des jours faciles après les jours intenses, garder une heure de coucher régulière et limiter l'alcool. Une baisse après un entraînement intense ou une mauvaise nuit est normale."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neem rustige dagen na zware, houd een vaste bedtijd aan en drink weinig alcohol. Een dip na zwaar trainen of een slechte nacht is normaal."
+          }
+        }
+      }
+    },
+    "Cardio lowers your resting heart rate, and an occasional hard effort lets your watch see how high your heart rate can go.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardiotraining senkt deinen Ruhepuls, und bei gelegentlicher harter Belastung sieht deine Uhr, wie hoch deine Herzfrequenz gehen kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El cardio baja tu frecuencia cardíaca en reposo, y un esfuerzo intenso de vez en cuando permite que tu reloj vea hasta dónde puede subir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le cardio fait baisser la fréquence cardiaque au repos, et un effort intense de temps en temps permet à la montre de voir jusqu'où elle peut monter."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le cardio fait baisser la fréquence cardiaque au repos, et un effort intense de temps en temps permet à la montre de voir jusqu'où elle peut monter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardio verlaagt je rusthartslag, en met af en toe een zware inspanning ziet je horloge hoe hoog je hartslag kan gaan."
+          }
+        }
+      }
+    },
+    "Spread a few workouts through the week. Brisk walks count too, as long as your heart rate comes up.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verteile ein paar Trainings über die Woche. Auch zügige Spaziergänge zählen, solange deine Herzfrequenz steigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reparte algunos entrenamientos durante la semana. Caminar a paso ligero también cuenta, siempre que suba tu frecuencia cardíaca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répartir quelques entraînements dans la semaine. La marche rapide compte aussi, tant que la fréquence cardiaque monte."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répartir quelques entraînements dans la semaine. La marche rapide compte aussi, tant que la fréquence cardiaque monte."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verdeel een paar trainingen over de week. Stevig wandelen telt ook, zolang je hartslag omhooggaat."
+          }
+        }
+      }
+    },
+    "Small things add up: walk short trips, take the stairs, and break up long stretches of sitting.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleinigkeiten summieren sich: Geh kurze Wege zu Fuß, nimm die Treppe und unterbrich langes Sitzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los pequeños gestos suman: haz a pie los trayectos cortos, sube por las escaleras e interrumpe los ratos largos en el asiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les petits gestes s'additionnent : faire les trajets courts à pied, prendre les escaliers et couper les longues périodes assises."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les petits gestes s'additionnent : faire les trajets courts à pied, prendre les escaliers et couper les longues périodes assises."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleine dingen tellen op: loop korte stukken, neem de trap en onderbreek lang zitten."
+          }
+        }
+      }
+    },
+    "Walk often, and pick up the pace for a few minutes at a time. Strength training for your legs helps too.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geh oft zu Fuß und steigere zwischendurch für ein paar Minuten das Tempo. Krafttraining für die Beine hilft auch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camina a menudo y acelera el paso durante unos minutos cada vez. El entrenamiento de fuerza para las piernas también ayuda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcher souvent et accélérer le pas quelques minutes à la fois. Le renforcement musculaire des jambes aide aussi."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcher souvent et accélérer le pas quelques minutes à la fois. Le renforcement musculaire des jambes aide aussi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wandel vaak en verhoog af en toe een paar minuten het tempo. Krachttraining voor je benen helpt ook."
+          }
+        }
+      }
+    },
+    "Take the stairs when you can, and add squats, lunges, or step-ups to build leg power.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm die Treppe, wann immer es geht, und mach Kniebeugen, Ausfallschritte oder Step-ups für mehr Kraft in den Beinen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sube por las escaleras cuando puedas y añade sentadillas, zancadas o subidas al cajón para ganar potencia en las piernas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prendre les escaliers dès que possible, et ajouter des squats, des fentes ou des montées sur marche pour gagner en puissance dans les jambes."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prendre les escaliers dès que possible, et ajouter des squats, des fentes ou des montées sur marche pour gagner en puissance dans les jambes."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neem de trap wanneer je kunt en doe squats, lunges of step-ups om sterkere benen te krijgen."
+          }
+        }
+      }
+    },
+    "Aim for 7 to 9 hours in a cool, dark room, and wind down away from screens.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strebe 7 bis 9 Stunden in einem kühlen, dunklen Raum an und komm ohne Bildschirme zur Ruhe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intenta dormir de 7 a 9 horas en una habitación fresca y oscura, y relájate antes lejos de las pantallas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser 7 à 9 heures dans une chambre fraîche et sombre, et se détendre loin des écrans avant le coucher."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser 7 à 9 heures dans une chambre fraîche et sombre, et se détendre loin des écrans avant le coucher."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streef naar 7 tot 9 uur in een koele, donkere kamer en kom tot rust zonder schermen."
+          }
+        }
+      }
+    },
+    "Protect the same sleep window every night, weekends included, rather than catching up later.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte jede Nacht dasselbe Schlaffenster frei, auch am Wochenende, statt später Schlaf nachzuholen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserva la misma franja de sueño cada noche, también los fines de semana, en lugar de recuperar horas después."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder la même plage de sommeil chaque nuit, week-end compris, plutôt que de rattraper le retard plus tard."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder la même plage de sommeil chaque nuit, week-end compris, plutôt que de rattraper le retard plus tard."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd elke nacht dezelfde slaaptijden aan, ook in het weekend, in plaats van later in te halen."
+          }
+        }
+      }
+    },
+    "Pick a bedtime you can keep and stay within about 30 minutes of it, weekends included.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle eine Schlafenszeit, die du einhalten kannst, und weiche höchstens etwa 30 Minuten davon ab, auch am Wochenende."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una hora de acostarte que puedas mantener y no te alejes más de unos 30 minutos, también los fines de semana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une heure de coucher facile à tenir et ne pas s'en écarter de plus de 30 minutes environ, week-end compris."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une heure de coucher facile à tenir et ne pas s'en écarter de plus de 30 minutes environ, week-end compris."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een bedtijd die je kunt volhouden en wijk er niet meer dan ongeveer 30 minuten van af, ook in het weekend."
+          }
+        }
+      }
+    },
+    "Finish meals, alcohol, and hard workouts a few hours before bed, and keep your bedroom cool.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beende Mahlzeiten, Alkohol und harte Trainings ein paar Stunden vor dem Schlafengehen und halte dein Schlafzimmer kühl."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina las comidas, el alcohol y los entrenamientos intensos unas horas antes de acostarte, y mantén fresco el dormitorio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer les repas, l'alcool et les entraînements intenses quelques heures avant le coucher, et garder la chambre fraîche."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer les repas, l'alcool et les entraînements intenses quelques heures avant le coucher, et garder la chambre fraîche."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop een paar uur voor het slapengaan met eten, alcohol en zwaar trainen, en houd je slaapkamer koel."
+          }
+        }
+      }
+    },
+    "Cardio fitness and a healthy weight both help. If it stays higher than usual for you, talk to your doctor.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardiofitness und ein gesundes Gewicht helfen. Wenn der Wert länger höher ist als bei dir üblich, sprich mit deinem Arzt oder deiner Ärztin."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayudan una buena capacidad cardiorrespiratoria y un peso saludable. Si sigue más alta de lo normal en ti, habla con tu médico."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une bonne forme cardiovasculaire et un poids sain aident. Si la valeur reste plus élevée que d'habitude, en parler à un médecin."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une bonne forme cardiovasculaire et un poids sain aident. Si la valeur reste plus élevée que d'habitude, en parler à un médecin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een goede cardioconditie en een gezond gewicht helpen allebei. Blijft de waarde hoger dan normaal voor jou, praat dan met je arts."
+          }
+        }
+      }
+    },
+    "Combine strength training with enough protein, and make changes you can keep up. Slow progress lasts longer.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kombiniere Krafttraining mit genug Eiweiß und nimm dir Änderungen vor, die du durchhältst. Langsamer Fortschritt hält länger."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combina el entrenamiento de fuerza con suficiente proteína y haz cambios que puedas mantener. El progreso lento dura más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associer renforcement musculaire et apport suffisant en protéines, avec des changements faciles à maintenir. Les progrès lents durent plus longtemps."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associer renforcement musculaire et apport suffisant en protéines, avec des changements faciles à maintenir. Les progrès lents durent plus longtemps."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combineer krachttraining met genoeg eiwit en kies veranderingen die je kunt volhouden. Langzame vooruitgang blijft langer."
+          }
+        }
+      }
+    },
+    "Less salt, more movement, good sleep, and less alcohol can all help. If your readings stay high, talk to your doctor.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weniger Salz, mehr Bewegung, guter Schlaf und weniger Alkohol können helfen. Wenn deine Werte hoch bleiben, sprich mit deinem Arzt oder deiner Ärztin."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos sal, más movimiento, dormir bien y menos alcohol pueden ayudar. Si tus valores siguen altos, habla con tu médico."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins de sel, plus d'activité, un bon sommeil et moins d'alcool peuvent aider. Si les valeurs restent élevées, en parler à un médecin."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins de sel, plus d'activité, un bon sommeil et moins d'alcool peuvent aider. Si les valeurs restent élevées, en parler à un médecin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minder zout, meer beweging, goed slapen en minder alcohol kunnen allemaal helpen. Blijven je waarden hoog, praat dan met je arts."
+          }
+        }
+      }
+    },
+    "Quitting helps at any age, and the benefits start within days. Your doctor can help you find the way that suits you.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufhören hilft in jedem Alter, und die Vorteile beginnen schon nach Tagen. Dein Arzt oder deine Ärztin kann dir helfen, den passenden Weg zu finden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejarlo ayuda a cualquier edad, y los beneficios empiezan en días. Tu médico puede ayudarte a encontrar la forma que te vaya mejor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter aide à tout âge, et les bienfaits commencent en quelques jours. Un médecin peut aider à trouver la méthode qui convient."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter aide à tout âge, et les bienfaits commencent en quelques jours. Un médecin peut aider à trouver la méthode qui convient."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppen helpt op elke leeftijd, en de voordelen beginnen binnen enkele dagen. Je arts kan je helpen de manier te vinden die bij je past."
+          }
+        }
+      }
+    },
+    "Plan a few days without alcohol each week, and avoid having several drinks in one day.": {
+      "comment": "What helps improve a biological age factor",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plane jede Woche ein paar Tage ohne Alkohol ein und vermeide mehrere Getränke an einem Tag."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planifica algunos días sin alcohol cada semana y evita tomar varias bebidas en un mismo día."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévoir quelques jours sans alcool chaque semaine et éviter de boire plusieurs verres le même jour."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévoir quelques jours sans alcool chaque semaine et éviter de boire plusieurs verres le même jour."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan elke week een paar dagen zonder alcohol en drink liever niet meerdere drankjes op één dag."
+          }
+        }
+      }
+    },
+    "History": {
+      "comment": "Title of a chart of a biological age factor over time",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis"
+          }
+        }
+      }
+    },
+    "%@ breaths/min": {
+      "comment": "Respiratory rate in breaths per minute",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Atemzüge/Min"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ respiraciones/min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ respirations/min"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ respirations/min"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ademhalingen/min"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
