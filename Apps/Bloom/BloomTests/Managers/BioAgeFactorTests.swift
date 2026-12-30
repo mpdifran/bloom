@@ -67,6 +67,7 @@ struct BiologicalAgeFactorScaleTests {
     for end in [range.lowerBound, 0, range.upperBound] {
       let value = try #require(scale.value(forAgeDelta: end))
       #expect(abs(scale.ageDelta(for: value) - end) < 0.0001)
+      #expect(scale.value(forAgeDelta: end * metric.weight / metric.weight) != nil)
     }
   }
 

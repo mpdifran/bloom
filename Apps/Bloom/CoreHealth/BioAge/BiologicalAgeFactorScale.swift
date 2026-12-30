@@ -62,7 +62,11 @@ public extension BiologicalAgeFactorScale {
   }
 
   /// The reading that suggests exactly this many years, or `nil` if none does.
-  func value(forAgeDelta ageDelta: Double) -> Double? {
+  func value(forAgeDelta years: Double) -> Double? {
+    // Years that were multiplied by a weight and divided by it again can land a hair outside an end.
+    let nearest = min(ageDeltaRange.upperBound, max(ageDeltaRange.lowerBound, years))
+    let ageDelta = abs(nearest - years) < 0.000001 ? nearest : years
+
     for (lower, upper) in zip(points, points.dropFirst()) {
       let range = min(lower.ageDelta, upper.ageDelta)...max(lower.ageDelta, upper.ageDelta)
       guard range.contains(ageDelta) else { continue }

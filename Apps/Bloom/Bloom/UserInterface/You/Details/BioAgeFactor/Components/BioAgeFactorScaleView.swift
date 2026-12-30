@@ -100,7 +100,7 @@ private extension BioAgeFactorScaleView {
           Capsule()
             .fill(.secondary)
             .frame(width: 3, height: markerSize)
-            .offset(x: neutral * width - 1.5)
+            .offset(x: neutral * (width - markerSize) + (markerSize - 3) / 2)
         }
 
         if let years = viewModel.contribution?.weightedDelta, let effect = viewModel.effect {
