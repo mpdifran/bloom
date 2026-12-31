@@ -545,10 +545,11 @@ private extension BiologicalAgeCalculator {
   // 3. Heart Rate Recovery (6%)
   func calculateHeartRateRecoveryContribution(actualAge: Double, referenceDate: Date) async -> MetricContribution? {
     let sampleType = HKQuantityType(.heartRateRecoveryOneMinute)
+    // Samples come oldest first, so the last is the latest reading.
     guard let sample = try? await healthStoreFetcher.fetchSamples(
       for: sampleType,
       dateRange: .trailingDays(from: referenceDate, numberOfDays: 30)
-    ).first as? HKQuantitySample else { return nil }
+    ).last as? HKQuantitySample else { return nil }
 
     let hrr = sample.quantity.doubleValue(for: .bpm())
     let dataPoints = healthGoalProvider.heartRateRecoveryAgeDataPoints()

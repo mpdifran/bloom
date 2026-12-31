@@ -65,12 +65,10 @@ extension BiologicalAgeMetric {
     switch self {
     case .restingHeartRate, .walkingSpeed, .stairClimbSpeed, .sleepScore, .activityLevel, .sleepHeartRate, .sleepRespiratoryRate:
       "7-day average"
-    case .vo2Max, .bodyFatPercentage:
+    case .vo2Max, .heartRateRecovery, .bodyFatPercentage:
       "Latest reading"
     case .bloodPressure:
       "Latest systolic reading"
-    case .heartRateRecovery:
-      "Reading from the last 30 days"
     case .hrvTrend:
       "Last 7 days compared to the last 30"
     case .heartRateReserve:

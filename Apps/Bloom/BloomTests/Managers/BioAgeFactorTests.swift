@@ -106,7 +106,6 @@ struct BioAgeFactorHistoryTests {
     #expect(samples.trailing(days: 7, from: now).mean == 45)
     #expect(samples.trailing(days: 7, from: weekAgo).mean == 55)
     #expect(samples.trailing(days: 30, from: now).latest == 40)
-    #expect(samples.trailing(days: 30, from: now).earliest == 90)
     #expect(samples.trailing(days: 7, from: now.addingTimeInterval(-60 * 24 * 3600)).mean == nil)
   }
 

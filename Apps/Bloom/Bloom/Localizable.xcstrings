@@ -61204,41 +61204,6 @@
         }
       }
     },
-    "Reading from the last 30 days": {
-      "comment": "What a biological age factor's reading is taken from",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Messung aus den letzten 30 Tagen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medición de los últimos 30 días"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mesure des 30 derniers jours"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mesure des 30 derniers jours"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meting uit de afgelopen 30 dagen"
-          }
-        }
-      }
-    },
     "Last 7 days compared to the last 30": {
       "comment": "What a biological age factor's reading is taken from",
       "localizations": {

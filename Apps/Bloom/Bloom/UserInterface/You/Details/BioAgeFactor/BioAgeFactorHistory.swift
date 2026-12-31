@@ -47,10 +47,6 @@ extension Array where Element == BioAgeFactorSample {
   var latest: Double? {
     self.max { $0.date < $1.date }?.value
   }
-
-  var earliest: Double? {
-    self.min { $0.date < $1.date }?.value
-  }
 }
 
 /// Works out what a factor did to the biological age in the past.
@@ -196,8 +192,7 @@ private extension BioAgeFactorHistory {
 
     case .heartRateRecovery:
       let samples = await fetchSamples(.heartRateRecoveryOneMinute, unit: .bpm(), range: month)
-      // The first of the month, not the last: it is what BiologicalAgeCalculator reads.
-      return { samples.trailing(days: 30, from: $0).earliest }
+      return { samples.trailing(days: 30, from: $0).latest }
 
     case .hrvTrend:
       let samples = await fetchSamples(.heartRateVariabilitySDNN, unit: .secondUnit(with: .milli), range: month)
