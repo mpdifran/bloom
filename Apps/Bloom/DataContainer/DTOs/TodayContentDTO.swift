@@ -17,6 +17,7 @@ public struct TodayContentDTO: Sendable, Hashable, Codable {
   public let tonightsSleepRecommendations: String
   public let insights: [TodayInsightDTO]
   public let periodInsight: PeriodInsightDTO?
+  public let biologicalAgeSummary: String?
 
   public init(
     day: Date,
@@ -27,7 +28,8 @@ public struct TodayContentDTO: Sendable, Hashable, Codable {
     sleepDetails: String?,
     tonightsSleepRecommendations: String,
     insights: [TodayInsightDTO],
-    periodInsight: PeriodInsightDTO? = nil
+    periodInsight: PeriodInsightDTO? = nil,
+    biologicalAgeSummary: String? = nil
   ) {
     self.day = day
     self.timestamp = timestamp
@@ -38,6 +40,7 @@ public struct TodayContentDTO: Sendable, Hashable, Codable {
     self.tonightsSleepRecommendations = tonightsSleepRecommendations
     self.insights = insights
     self.periodInsight = periodInsight
+    self.biologicalAgeSummary = biologicalAgeSummary
   }
 }
 

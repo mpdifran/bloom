@@ -110,10 +110,10 @@ extension BioAgeDayChange {
     DateComponents(year: days / 365, day: days % 365)
   }
 
-  /// The factors worth a line of their own.
+  /// The factors worth a bar of their own.
   var mainFactors: [Factor] { Array(factors.prefix(4)) }
 
-  /// What `mainFactors` leave, so that the lines add up to `days`.
+  /// What `mainFactors` leave, so that the bars add up to `days`.
   var remainingDays: Int { days - mainFactors.map(\.days).reduce(0, +) }
 
   /// A day's change is a few hundredths of a year, which says more in days.

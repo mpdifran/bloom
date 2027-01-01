@@ -40,13 +40,15 @@ struct BioAgeDiffView: View {
         ForEach(change.steps) { step in
           BioAgeStepIcon(step: step)
             .frame(maxWidth: .infinity)
-            .accessibilityHidden(true)
+            .accessibilityElement()
+            .accessibilityLabel(step.factor.map { Text($0.metric.displayName) } ?? Text("Everything Else"))
+            .accessibilityValue(BioAgeDayChange.signedDaysText(step.days))
         }
 
         age(change.todayComponents, title: Text("Today"), alignment: .trailing)
       }
     }
-    .accessibilityElement(children: .combine)
+    .accessibilityElement(children: .contain)
   }
 }
 
@@ -136,13 +138,14 @@ private extension BioAgeDiffView {
         .fontDesign(.rounded)
         .monospacedDigit()
     }
+    .accessibilityElement(children: .combine)
     .lineLimit(1)
     .minimumScaleFactor(0.7)
     .frame(width: ageWidth, alignment: Alignment(horizontal: alignment, vertical: .top))
   }
 }
 
-/// What a step stands for. The same icon is under its bar and beside its comment.
+/// What a step stands for. The icon is under its bar.
 struct BioAgeStepIcon: View {
   let step: BioAgeDayChange.Step
 
@@ -208,7 +211,7 @@ struct BioAgeDiffPlot {
 
 extension BioAgeDayChange {
 
-  /// One line on the card and one bar on its chart.
+  /// One bar on the chart.
   struct Step: Identifiable {
     /// `nil` for everything that isn't one of the main factors.
     let factor: Factor?

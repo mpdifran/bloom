@@ -131,7 +131,8 @@ extension String.Prompt {
     - Negative improvement values (e.g., "-11 days" or "-0.3 years") mean the user got healthier/younger - celebrate these!
     - Positive improvement values mean that metric worsened - offer encouragement and tips
     - When a metric has a reason, only credit or blame yesterday if the reason says so
-    - The app shows the user these same numbers, so quote them as given
+    - The app shows the user these same changes, so never contradict them
+    - biologicalAgeSummary sits right under a chart of these changes. Say in plain words what the user did that helped and what held them back, most significant first. Don't repeat the ages or the numbers of days, and don't list every metric. Omit it when there is no diff
     - Focus on the metrics that changed most significantly when providing insights
 
     Use the comprehensive health context (activity, sleep, nutrition, goals, training load, menstrual cycle, weather, calendar events, biological age) to provide personalized, varied guidance beyond simple goal tracking.

@@ -20,6 +20,8 @@ public struct TodayReportResponse: Codable, Hashable, Sendable {
   public let windDownEndMinute: Int?
   public let phaseTip: String?
   public let periodForecast: String?
+  /// What moved the biological age since yesterday. `nil` when nothing did.
+  public let biologicalAgeSummary: String?
 
   public init(
     summary: String,
@@ -33,7 +35,8 @@ public struct TodayReportResponse: Codable, Hashable, Sendable {
     windDownEndHour: Int? = nil,
     windDownEndMinute: Int? = nil,
     phaseTip: String? = nil,
-    periodForecast: String? = nil
+    periodForecast: String? = nil,
+    biologicalAgeSummary: String? = nil
   ) {
     self.summary = summary
     self.budState = budState
@@ -47,6 +50,7 @@ public struct TodayReportResponse: Codable, Hashable, Sendable {
     self.windDownEndMinute = windDownEndMinute
     self.phaseTip = phaseTip
     self.periodForecast = periodForecast
+    self.biologicalAgeSummary = biologicalAgeSummary
   }
 }
 

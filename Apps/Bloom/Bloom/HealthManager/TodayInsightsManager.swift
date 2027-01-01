@@ -192,7 +192,8 @@ final class TodayInsightsManager {
         periodInsight: (response.phaseTip != nil || response.periodForecast != nil) ? PeriodInsightDTO(
           phaseTip: response.phaseTip,
           periodForecast: response.periodForecast
-        ) : nil
+        ) : nil,
+        biologicalAgeSummary: response.biologicalAgeSummary
       )
 
       lastResponse = content

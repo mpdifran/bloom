@@ -389,7 +389,11 @@ private extension TodayView {
         SectionTitleView("Biological Age")
           .padding(.horizontal)
           .padding(.horizontal)
-        BioAgeTodayCell(change: change)
+        BioAgeTodayCell(
+          change: change,
+          summary: todayViewModel.todayContent?.biologicalAgeSummary,
+          isLoading: todayViewModel.isLoadingContent
+        )
           .onTapGesture {
             presentedNavPush = BiologicalAgeDetailsView().asAny
           }

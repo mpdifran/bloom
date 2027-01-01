@@ -5,28 +5,28 @@
 
 import SwiftUI
 import AppUI
-import BloomFoundation
-import CoreHealth
 
-/// How the biological age changed since yesterday, and what the person did that changed it.
+/// How the biological age changed since yesterday, and Bud on what the person did that changed it.
 struct BioAgeTodayCell: View {
   let change: BioAgeDayChange
+  /// From Bud's daily report. Without one, the card says what moved the age the most.
+  let summary: String?
+  var isLoading = false
+
+  /// Nothing while Bud's is on its way, rather than one text and then another.
+  private var text: String? {
+    summary ?? (isLoading ? nil : change.mainComment)
+  }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       BioAgeDiffView(change: change)
 
-      Divider()
-
-      if change.mainFactors.isEmpty {
-        Text("Nothing from yesterday moved it by a day or more.")
-          .font(.subheadline)
-          .foregroundStyle(.secondary)
+      if let text {
+        Text(text)
+          .font(.body)
+          .fontDesign(.rounded)
           .fixedSize(horizontal: false, vertical: true)
-      }
-
-      ForEach(change.steps) { step in
-        row(step)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -34,56 +34,16 @@ struct BioAgeTodayCell: View {
   }
 }
 
-private extension BioAgeTodayCell {
-
-  func row(_ step: BioAgeDayChange.Step) -> some View {
-    HStack(spacing: 10) {
-      BioAgeStepIcon(step: step)
-        .accessibilityHidden(true)
-
-      VStack(alignment: .leading, spacing: 2) {
-        Group {
-          if let factor = step.factor {
-            Text(factor.metric.displayName)
-          } else {
-            Text("Everything Else")
-          }
-        }
-        .bold()
-        .fontDesign(.rounded)
-
-        Group {
-          if let factor = step.factor {
-            Text(factor.comment)
-          } else {
-            Text("Your age moves gradually, so earlier days still count")
-          }
-        }
-        .font(.caption)
-        .foregroundStyle(.secondary)
-        .fixedSize(horizontal: false, vertical: true)
-      }
-
-      Spacer(minLength: 0)
-
-      Text(BioAgeDayChange.signedDaysText(step.days))
-        .font(.headline)
-        .fontWeight(.heavy)
-        .fontDesign(.rounded)
-        .foregroundStyle(step.tint)
-        .fixedSize()
-    }
-    .accessibilityElement(children: .combine)
-  }
-}
-
 #Preview {
   PreviewEnvironment {
     BloomScrollView {
-      BioAgeTodayCell(change: .previewYounger)
-      BioAgeTodayCell(change: .previewOlder)
-      BioAgeTodayCell(change: .previewBalanced)
-      BioAgeTodayCell(change: .previewUnchanged)
+      BioAgeTodayCell(
+        change: .previewYounger,
+        summary: "Your workout and a great night's sleep did most of the work. Going to bed later than usual held you back a little."
+      )
+      BioAgeTodayCell(change: .previewOlder, summary: nil)
+      BioAgeTodayCell(change: .previewBalanced, summary: nil, isLoading: true)
+      BioAgeTodayCell(change: .previewUnchanged, summary: nil)
     }
   }
 }

@@ -25,6 +25,17 @@ extension BioAgeDayChange {
     }
   }
 
+  /// What to say while there is nothing from Bud: the thing from yesterday that moved the age the most.
+  var mainComment: String? {
+    guard factors.isNotEmpty else {
+      return String(localized: "Nothing from yesterday moved it by a day or more.", comment: "Shown on the biological age card when no factor changed the age noticeably")
+    }
+    return factors.first {
+      if case .yesterday = $0.cause { return true }
+      return false
+    }?.comment
+  }
+
   /// "35y 216d".
   static func ageText(_ components: DateComponents) -> String {
     let formatter = DateComponentsFormatter()

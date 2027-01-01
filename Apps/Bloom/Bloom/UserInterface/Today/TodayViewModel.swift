@@ -168,7 +168,7 @@ extension TodayView.ViewModel {
       return .text(periodForecast)
 
     case .biologicalAge:
-      // Worked out on the device by BioAgeDayChangeViewModel
+      // Worked out on the device by BioAgeDayChangeViewModel. Bud's summary of it is in todayContent.
       return .local
 
     case .goals:

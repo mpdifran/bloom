@@ -79,6 +79,10 @@ extension ResponseSchema {
         "periodForecast": Schema.Parameter(
           type: .optionalString,
           description: "Natural language forecast about the user's upcoming period. Only include when the predicted period is within approximately 7 days."
+        ),
+        "biologicalAgeSummary": Schema.Parameter(
+          type: .optionalString,
+          description: "One or two short sentences, 30 words at most, on what the user did yesterday or last night that moved their biological age. Only include if the health data has a biological age diff."
         )
       ]
     )

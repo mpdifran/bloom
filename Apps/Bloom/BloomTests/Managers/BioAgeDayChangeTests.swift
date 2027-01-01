@@ -5,6 +5,7 @@
 
 import BloomFoundation
 import BloomUI
+import DataContainer
 import Foundation
 import Testing
 @testable import Bloom
@@ -72,7 +73,7 @@ struct BioAgeDayChangeTests {
     #expect(abs(sum - (change.todayAge - change.yesterdayAge)) < 0.000001)
   }
 
-  @Test("The lines on the card add up to the headline, with no more than four factors")
+  @Test("The bars on the chart add up to the headline, with no more than four factors")
   func linesAddUp() {
     let change = change(
       from: 36,
@@ -121,6 +122,32 @@ struct BioAgeDayChangeTests {
     for bar in plot.bars {
       #expect((21.9...106.1).contains(bar.endY))
     }
+  }
+
+  // MARK: Summary
+
+  @Test("Without Bud, the card tells of the largest thing yesterday did, not of an older day")
+  func mainComment() {
+    let change = change(
+      before: [contribution(.zoneMinutes, 150), contribution(.sleepScore, 78)],
+      after: [contribution(.zoneMinutes, 60), contribution(.sleepScore, 82)],
+      readings: [.zoneMinutes: .init(value: 20), .sleepScore: .init(value: 90)]
+    )
+    #expect(change.factors.first?.metric == .zoneMinutes)
+    #expect(change.mainComment == change.factors.last?.comment)
+    #expect(BioAgeDayChange.previewUnchanged.mainComment != nil)
+  }
+
+  @Test("A report saved before there was a summary still loads")
+  func savedReport() throws {
+    let report = TodayContentDTO(
+      day: .now, timestamp: .now, summary: "", budState: "", todaysAdvice: "", sleepDetails: nil,
+      tonightsSleepRecommendations: "", insights: [], biologicalAgeSummary: "Good sleep."
+    )
+    var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(report)) as? [String: Any])
+    #expect(json.removeValue(forKey: "biologicalAgeSummary") as? String == "Good sleep.")
+    let old = try JSONDecoder().decode(TodayContentDTO.self, from: JSONSerialization.data(withJSONObject: json))
+    #expect(old.biologicalAgeSummary == nil)
   }
 
   // MARK: Bud's report
