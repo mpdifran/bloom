@@ -14,7 +14,7 @@ import SFSafeSymbols
 struct BioAgeDiffView: View {
   let change: BioAgeDayChange
 
-  @ScaledMetric(relativeTo: .headline) private var ageWidth: CGFloat = 56
+  @ScaledMetric(relativeTo: .headline) private var ageWidth: CGFloat = 70
   private let dotSize: CGFloat = 12
 
   var body: some View {
@@ -30,7 +30,7 @@ struct BioAgeDiffView: View {
         .accessibilityHidden(true)
 
       HStack(alignment: .top, spacing: 0) {
-        age(change.yesterdayAge, title: Text("Yesterday"), alignment: .leading)
+        age(change.yesterdayComponents, title: Text("Yesterday"), alignment: .leading)
           .foregroundStyle(.secondary)
 
         if change.steps.isEmpty {
@@ -43,7 +43,7 @@ struct BioAgeDiffView: View {
             .accessibilityHidden(true)
         }
 
-        age(change.todayAge, title: Text("Today"), alignment: .trailing)
+        age(change.todayComponents, title: Text("Today"), alignment: .trailing)
       }
     }
     .accessibilityElement(children: .combine)
@@ -105,13 +105,13 @@ private extension BioAgeDiffView {
     }
   }
 
-  func age(_ value: Double, title: Text, alignment: HorizontalAlignment) -> some View {
+  func age(_ components: DateComponents, title: Text, alignment: HorizontalAlignment) -> some View {
     VStack(alignment: alignment, spacing: 0) {
       title
         .font(.caption)
         .foregroundStyle(.secondary)
-      Text(value, format: .number.precision(.fractionLength(2)))
-        .font(.headline)
+      Text(BioAgeDayChange.ageText(components))
+        .font(.subheadline)
         .fontWeight(.heavy)
         .fontDesign(.rounded)
         .monospacedDigit()

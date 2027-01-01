@@ -100,6 +100,16 @@ extension BioAgeDayChange {
   /// The change in days. Negative is younger.
   var days: Int { Self.days(todayAge - yesterdayAge) }
 
+  /// Yesterday's age in years and days.
+  var yesterdayComponents: DateComponents { Self.components(days: Self.days(yesterdayAge)) }
+
+  /// Today's age in years and days, exactly `days` from yesterday's. Rounding each by itself could be a day out.
+  var todayComponents: DateComponents { Self.components(days: Self.days(yesterdayAge) + days) }
+
+  private static func components(days: Int) -> DateComponents {
+    DateComponents(year: days / 365, day: days % 365)
+  }
+
   /// The factors worth a line of their own.
   var mainFactors: [Factor] { Array(factors.prefix(4)) }
 

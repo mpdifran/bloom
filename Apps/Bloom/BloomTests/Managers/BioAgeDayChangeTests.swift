@@ -77,14 +77,24 @@ struct BioAgeDayChangeTests {
     let change = change(
       from: 36,
       to: 35.9,
-      before: [contribution(.zoneMinutes, 75), contribution(.sleepScore, 70), contribution(.activityLevel, 1.3), contribution(.hrvTrend, 0), contribution(.restingHeartRate, 62)],
-      after: [contribution(.zoneMinutes, 140), contribution(.sleepScore, 82), contribution(.activityLevel, 1.5), contribution(.hrvTrend, 8), contribution(.restingHeartRate, 59)]
+      before: [contribution(.zoneMinutes, 75), contribution(.sleepScore, 70), contribution(.activityLevel, 1.3), contribution(.hrvTrend, 0), contribution(.restingHeartRate, 62, ageDelta: 2)],
+      after: [contribution(.zoneMinutes, 140), contribution(.sleepScore, 82), contribution(.activityLevel, 1.5), contribution(.hrvTrend, 8), contribution(.restingHeartRate, 59, ageDelta: 1)]
     )
     #expect(change.factors.count == 5)
     #expect(change.mainFactors.count == 4)
     #expect(change.days == -37)
     #expect(change.mainFactors.map(\.days).reduce(0, +) + change.remainingDays == change.days)
     #expect(change.factors.map { abs($0.years) } == change.factors.map { abs($0.years) }.sorted(by: >))
+  }
+
+  @Test("The two ages are as many days apart as the headline says", arguments: [35.591, 35.64, 36.004, 35.999])
+  func agesInDays(todayAge: Double) throws {
+    let change = change(from: 35.9986, to: todayAge, before: [], after: [])
+    func total(_ components: DateComponents) throws -> Int {
+      try #require(components.year) * 365 + #require(components.day)
+    }
+    #expect(try total(change.todayComponents) - total(change.yesterdayComponents) == change.days)
+    #expect(change.yesterdayComponents == DateComponents(year: 35, day: 364))
   }
 
   @Test("A factor that moved the age by less than a day is left out")

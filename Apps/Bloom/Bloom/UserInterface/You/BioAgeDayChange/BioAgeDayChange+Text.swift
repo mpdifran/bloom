@@ -25,6 +25,15 @@ extension BioAgeDayChange {
     }
   }
 
+  /// "35y 216d".
+  static func ageText(_ components: DateComponents) -> String {
+    let formatter = DateComponentsFormatter()
+    formatter.allowedUnits = [.year, .day]
+    formatter.unitsStyle = .abbreviated
+    formatter.zeroFormattingBehavior = .pad
+    return formatter.string(from: components) ?? ""
+  }
+
   /// "−12 days".
   static func signedDaysText(_ days: Int) -> String {
     let number = days.formatted(.number.sign(strategy: .always(includingZero: false)))
