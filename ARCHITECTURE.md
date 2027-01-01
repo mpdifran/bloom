@@ -816,7 +816,7 @@ Bloom reports its own crashes to the Bloom backend; there is no third-party cras
 **Symbols and triage**:
 - `ci_scripts/ci_post_xcodebuild.sh` zips every dSYM in a Bloom archive, uploads it to the S3 bucket under `dsyms/` via a presigned URL, and registers each binary's UUID. Needs `CRASH_ADMIN_SECRET` on the Xcode Cloud workflow.
 - `Apps/Bloom/Scripts/symbolicate-crashes.sh` matches frames to dSYMs by UUID and resolves them with `atos -l`. Use `--local <DerivedData dir>` for a debug build.
-- `.github/workflows/crash-triage.yml` runs daily in two jobs. `symbolicate` needs a Mac and is best effort: GitHub's hosted Macs are often not to be had (the job is given up on after 15 minutes), and this public repository can't use a self-hosted one. `triage` runs on Linux whether or not that worked (a run whose `symbolicate` found no Mac is marked failed all the same; read the `triage` job): Claude classifies the groups that saw activity, the result is written onto each group, and the summary goes to Telegram, which also says when the Claude call failed.
+- A private nightly job, outside this repository, runs that script from `develop`, then has Claude classify the crash groups that are new or active and writes the result onto each. It isn't a workflow here because symbolicating needs our own Mac, which a public repository's workflows can't be given. It reads the script's path, `--limit` and `CRASH_ADMIN_SECRET`: keep those working.
 
 ## Performance Patterns
 
