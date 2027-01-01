@@ -6,7 +6,6 @@
 import SwiftUI
 import AppUI
 import BloomUI
-import SFSafeSymbols
 
 /// How the biological age changed since yesterday, and under it Bud on what the person did that changed it.
 struct BioAgeTodayCell: View {
@@ -25,13 +24,12 @@ struct BioAgeTodayCell: View {
 
       if let summary {
         Divider()
-        insight(Text(summary))
+        commentary(Text(summary))
       } else if isLoading {
         Divider()
-        insight(Text("Thinking...").foregroundStyle(.secondary))
+        commentary(Text("Thinking...").foregroundStyle(.secondary))
           .shimmer()
       } else if let comment = change.mainComment {
-        // Not from Bud, so not under Bud's name.
         Divider()
         commentary(Text(comment))
       }
@@ -45,39 +43,19 @@ struct BioAgeTodayCell: View {
 
 private extension BioAgeTodayCell {
 
-  /// Headed as Bud's insights on the monitors are.
-  func insight(_ text: Text) -> some View {
-    VStack(alignment: .leading, spacing: 6) {
-      HStack {
-        Text("Bud's Insight")
-          .font(.headline)
-          .bold()
-          .fontDesign(.rounded)
-
-        Spacer(minLength: 0)
-
-        Image(systemSymbol: .sparkles)
-          .font(.headline)
-          .foregroundStyle(
-            LinearGradient(
-              colors: [.monitorLow, .monitorHigh],
-              startPoint: .topLeading,
-              endPoint: .bottomTrailing
-            )
-          )
-          .accessibilityHidden(true)
-      }
-
-      commentary(text)
-    }
-  }
-
   func commentary(_ text: Text) -> some View {
-    text
-      .font(.body)
-      .fontDesign(.rounded)
-      .multilineTextAlignment(.leading)
-      .fixedSize(horizontal: false, vertical: true)
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Biological Age")
+        .font(.headline)
+        .bold()
+        .fontDesign(.rounded)
+
+      text
+        .font(.body)
+        .fontDesign(.rounded)
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
   }
 }
 
