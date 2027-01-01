@@ -119,7 +119,7 @@ struct BioAgeDayChangeTests {
     #expect(abs(plot.bars[2].endY - plot.y(-12)) < 0.001)
     #expect(plot.bars[0].endY > plot.bars[0].startY)
     for bar in plot.bars {
-      #expect((19.9...108.1).contains(bar.endY))
+      #expect((21.9...106.1).contains(bar.endY))
     }
   }
 

@@ -15,7 +15,7 @@ struct BioAgeDiffView: View {
   let change: BioAgeDayChange
 
   @ScaledMetric(relativeTo: .headline) private var ageWidth: CGFloat = 70
-  private let dotSize: CGFloat = 12
+  private let lineWidth: CGFloat = 4
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
@@ -55,31 +55,31 @@ private extension BioAgeDiffView {
   var chart: some View {
     GeometryReader { geometry in
       let plot = BioAgeDiffPlot(steps: change.steps.map(\.days), size: geometry.size, endWidth: ageWidth)
-      let start = CGPoint(x: dotSize / 2, y: plot.y(0))
-      let end = CGPoint(x: geometry.size.width - dotSize / 2, y: plot.y(change.days))
+      let width = geometry.size.width
 
       ZStack {
         // Yesterday's age all the way across, to see where today's came out.
         Path { path in
-          path.move(to: start)
-          path.addLine(to: CGPoint(x: geometry.size.width, y: start.y))
+          path.move(to: CGPoint(x: 0, y: plot.y(0)))
+          path.addLine(to: CGPoint(x: width, y: plot.y(0)))
         }
         .stroke(.tertiary, style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
 
-        Path { path in
-          path.move(to: start)
-          for bar in plot.bars {
-            path.addLine(to: CGPoint(x: bar.midX, y: bar.startY))
-            path.move(to: CGPoint(x: bar.midX, y: bar.endY))
-          }
-          path.addLine(to: end)
+        ForEach(0...plot.bars.count, id: \.self) { index in
+          line(
+            from: index > 0 ? plot.bars[index - 1] : nil,
+            to: index < plot.bars.count ? plot.bars[index] : nil,
+            colors: lineColors(at: index),
+            y: index > 0 ? plot.bars[index - 1].endY : plot.y(0),
+            width: width
+          )
         }
-        .stroke(.secondary, lineWidth: 1.5)
 
         ForEach(Array(zip(change.steps, plot.bars)), id: \.0.id) { step, bar in
+          // Half a line longer at both ends, to be flush with the lines that meet it.
           RoundedRectangle(cornerRadius: 4, style: .continuous)
             .fill(step.tint)
-            .frame(width: bar.width, height: bar.height)
+            .frame(width: bar.width, height: bar.height + lineWidth)
             .position(x: bar.midX, y: (bar.startY + bar.endY) / 2)
 
           Text(step.days, format: .number.sign(strategy: .always(includingZero: false)))
@@ -88,21 +88,41 @@ private extension BioAgeDiffView {
             .fontDesign(.rounded)
             .monospacedDigit()
             .fixedSize()
-            .position(x: bar.midX, y: bar.endY + (step.days < 0 ? 10 : -10))
+            .position(x: bar.midX, y: bar.endY + (step.days < 0 ? 12 : -12))
         }
-
-        Circle()
-          .fill(.background)
-          .overlay { Circle().strokeBorder(.secondary, lineWidth: 2.5) }
-          .frame(width: dotSize, height: dotSize)
-          .position(start)
-
-        Circle()
-          .fill(Color.bioAgeChange(days: change.days))
-          .frame(width: dotSize, height: dotSize)
-          .position(end)
       }
     }
+  }
+
+  /// The colors of the bars on either side of a line. The first and the last line have one bar.
+  func lineColors(at index: Int) -> [Color] {
+    let tints = change.steps.map(\.tint)
+    guard let first = tints.first, let last = tints.last else { return [Color.bioAgeChange(days: change.days)] }
+    return [index > 0 ? tints[index - 1] : first, index < tints.count ? tints[index] : last]
+  }
+
+  /// Runs on behind the bars it joins, to fill in their round corners, and changes color only between them.
+  func line(
+    from left: BioAgeDiffPlot.Bar?,
+    to right: BioAgeDiffPlot.Bar?,
+    colors: [Color],
+    y: CGFloat,
+    width: CGFloat
+  ) -> some View {
+    let start = left?.midX ?? 0
+    let end = right?.midX ?? width
+    let length = max(1, end - start)
+
+    return Capsule()
+      .fill(
+        LinearGradient(
+          colors: colors,
+          startPoint: UnitPoint(x: (left?.width ?? 0) / 2 / length, y: 0.5),
+          endPoint: UnitPoint(x: 1 - (right?.width ?? 0) / 2 / length, y: 0.5)
+        )
+      )
+      .frame(width: length, height: lineWidth)
+      .position(x: start + length / 2, y: y)
   }
 
   func age(_ components: DateComponents, title: Text, alignment: HorizontalAlignment) -> some View {
@@ -160,7 +180,7 @@ struct BioAgeDiffPlot {
     let high = Double(levels.max() ?? 0)
     // A couple of days shouldn't fill the chart as two months do.
     let span = max(high - low, 10)
-    let labelRoom: CGFloat = 20
+    let labelRoom: CGFloat = 22
 
     let middle = (low + high) / 2
     let pointsPerDay = max(0, size.height - labelRoom * 2) / span
