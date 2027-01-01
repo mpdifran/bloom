@@ -90,11 +90,14 @@ struct BioAgeDayChangeTests {
   @Test("The two ages are as many days apart as the headline says", arguments: [35.591, 35.64, 36.004, 35.999])
   func agesInDays(todayAge: Double) throws {
     let change = change(from: 35.9986, to: todayAge, before: [], after: [])
-    func total(_ components: DateComponents) throws -> Int {
-      try #require(components.year) * 365 + #require(components.day)
-    }
-    #expect(try total(change.todayComponents) - total(change.yesterdayComponents) == change.days)
-    #expect(change.yesterdayComponents == DateComponents(year: 35, day: 364))
+    let today = change.todayComponents
+    let yesterday = change.yesterdayComponents
+    let years = try #require(today.year) - #require(yesterday.year)
+    let days = try #require(today.day) - #require(yesterday.day)
+    let apart: Int = years * 365 + days
+    #expect(apart == change.days)
+    #expect(yesterday.year == 35)
+    #expect(yesterday.day == 364)
   }
 
   @Test("A factor that moved the age by less than a day is left out")
