@@ -102,7 +102,7 @@ and update it with:
 
 ```bash
 asc versions list --app "6739955926" --version "<VERSION>" --pretty   # shows current copyright
-asc versions update --version-id "<VERSION_ID>" --copyright "© 2025-2026 Mark DiFranco"
+asc versions update --version-id "<VERSION_ID>" --copyright "© 2025-2027 Mark DiFranco"
 ```
 
 ## Example: Version 3.1.2
