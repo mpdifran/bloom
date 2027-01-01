@@ -45,6 +45,8 @@ struct TodayView: View {
   @ObservedObject private var aiFeatureSettings = AIFeatureSettings.shared
   @State private var todayViewModel = ViewModel.shared
   @State private var vitalsViewModel = YouStatsViewModel.shared
+  @State private var bioAgeViewModel = BiologicalAgeViewModel.shared
+  @State private var bioAgeDayChangeViewModel = BioAgeDayChangeViewModel.shared
 
   @Environment(ThemeController.self) private var themeController: ThemeController
   @Environment(TabController.self) private var tabController: TabController
@@ -146,6 +148,10 @@ struct TodayView: View {
     .animation(.default, value: todayViewModel.hasLoadError)
     .animation(.default, value: getBloomPlusHasDismissed)
     .animation(.default, value: currentTimeMode)
+    .animation(.default, value: bioAgeDayChangeViewModel.change)
+    .task(id: bioAgeCalculated) {
+      await refreshBioAgeDayChange()
+    }
     .onAppear {
       habitsViewModel.checkUpdateSuggestedHabits()
       todayViewModel.checkEntitlement()
@@ -153,6 +159,7 @@ struct TodayView: View {
     .onForeground {
       habitsViewModel.checkUpdateSuggestedHabits()
       todayViewModel.checkEntitlement()
+      Task { await refreshBioAgeDayChange() }
     }
     .task {
       activeSales = await SalesManager.shared.getApplicableSalesWithImages()
@@ -180,6 +187,18 @@ struct TodayView: View {
 }
 
 private extension TodayView {
+
+  /// When the age was last worked out, or `nil` while the section that shows it is off.
+  var bioAgeCalculated: Date? {
+    let configuration = todaySettings.configuration(for: currentTimeMode)
+    guard configuration.enabledSections.contains(.biologicalAge) else { return nil }
+    return bioAgeViewModel.biologicalAgeResult?.lastCalculated
+  }
+
+  func refreshBioAgeDayChange() async {
+    guard bioAgeCalculated != nil else { return }
+    await bioAgeDayChangeViewModel.refresh()
+  }
 
   var currentSceneryImage: Image {
     switch currentTimeMode {
@@ -363,6 +382,18 @@ private extension TodayView {
           .padding(.horizontal)
           .padding(.horizontal)
         InsightTodayCell(insights: insights)
+      }
+
+    case .biologicalAge:
+      if let change = bioAgeDayChangeViewModel.change {
+        SectionTitleView("Biological Age")
+          .padding(.horizontal)
+          .padding(.horizontal)
+        BioAgeTodayCell(change: change)
+          .onTapGesture {
+            presentedNavPush = BiologicalAgeDetailsView().asAny
+          }
+          .padding(.horizontal)
       }
 
     case .sleepDetails:

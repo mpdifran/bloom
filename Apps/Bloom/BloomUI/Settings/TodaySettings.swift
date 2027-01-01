@@ -18,6 +18,7 @@ public struct TodaySettings: Codable, TimeModeSettings {
         self.sectionOrder = [
           .todaysAdvice,
           .insights,
+          .biologicalAge,
           .sleepDetails,
           .phaseTip,
           .periodForecast,
@@ -33,6 +34,7 @@ public struct TodaySettings: Codable, TimeModeSettings {
       case .afternoon:
         self.sectionOrder = [
           .todaysAdvice,
+          .biologicalAge,
           .phaseTip,
           .periodForecast,
           .reminders,
@@ -56,7 +58,7 @@ public struct TodaySettings: Codable, TimeModeSettings {
         ]
         self.enabledSections = Set(self.sectionOrder)
         // Add remaining sections that are not enabled by default
-        self.sectionOrder.append(contentsOf: [.todaysAdvice, .insights, .sleepDetails, .todaysEvents, .todaysWeather])
+        self.sectionOrder.append(contentsOf: [.todaysAdvice, .insights, .biologicalAge, .sleepDetails, .todaysEvents, .todaysWeather])
 
       case .night:
         self.sectionOrder = [
@@ -68,7 +70,7 @@ public struct TodaySettings: Codable, TimeModeSettings {
         ]
         self.enabledSections = Set(self.sectionOrder)
         // Add remaining sections that are not enabled by default
-        self.sectionOrder.append(contentsOf: [.todaysAdvice, .insights, .sleepDetails, .reminders, .goals, .todaysEvents, .todaysWeather])
+        self.sectionOrder.append(contentsOf: [.todaysAdvice, .insights, .biologicalAge, .sleepDetails, .reminders, .goals, .todaysEvents, .todaysWeather])
       }
     }
 

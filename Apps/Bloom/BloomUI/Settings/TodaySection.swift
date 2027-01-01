@@ -11,6 +11,7 @@ import SFSafeSymbols
 public enum TodaySection: String, CaseIterable, Identifiable, Codable {
   case todaysAdvice = "todaysAdvice"
   case insights = "insights"
+  case biologicalAge = "biologicalAge"
   case sleepDetails = "sleepDetails"
   case tonightsSleep = "tonightsSleep"
   case phaseTip = "phaseTip"
@@ -30,6 +31,8 @@ public enum TodaySection: String, CaseIterable, Identifiable, Codable {
       return String(localized: "Today's Advice", bundle: Bundle.bloomUI, comment: "Display name for today section")
     case .insights:
       return String(localized: "Insights", bundle: Bundle.bloomUI, comment: "Display name for today section")
+    case .biologicalAge:
+      return String(localized: "Biological Age", bundle: Bundle.bloomUI, comment: "Display name for today section")
     case .sleepDetails:
       return String(localized: "Sleep Details", bundle: Bundle.bloomUI, comment: "Display name for today section")
     case .tonightsSleep:
@@ -59,6 +62,8 @@ public enum TodaySection: String, CaseIterable, Identifiable, Codable {
       return .lightbulbFill
     case .insights:
       return .chartLineUptrendXyaxis
+    case .biologicalAge:
+      return .heartFill
     case .sleepDetails:
       return .bedDoubleFill
     case .tonightsSleep:
@@ -88,32 +93,34 @@ public enum TodaySection: String, CaseIterable, Identifiable, Codable {
       return 0
     case .insights:
       return 1
-    case .sleepDetails:
+    case .biologicalAge:
       return 2
-    case .tonightsSleep:
+    case .sleepDetails:
       return 3
-    case .phaseTip:
+    case .tonightsSleep:
       return 4
-    case .periodForecast:
+    case .phaseTip:
       return 5
-    case .goals:
+    case .periodForecast:
       return 6
-    case .reminders:
+    case .goals:
       return 7
-    case .todaysEvents:
+    case .reminders:
       return 8
-    case .tomorrowsEvents:
+    case .todaysEvents:
       return 9
-    case .todaysWeather:
+    case .tomorrowsEvents:
       return 10
-    case .tomorrowsWeather:
+    case .todaysWeather:
       return 11
+    case .tomorrowsWeather:
+      return 12
     }
   }
 
   public var requiresBloomPlus: Bool {
     switch self {
-    case .goals, .reminders, .todaysEvents, .tomorrowsEvents, .todaysWeather, .tomorrowsWeather:
+    case .biologicalAge, .goals, .reminders, .todaysEvents, .tomorrowsEvents, .todaysWeather, .tomorrowsWeather:
       false
     default:
       true

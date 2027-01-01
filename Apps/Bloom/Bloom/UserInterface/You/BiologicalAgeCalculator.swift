@@ -239,7 +239,8 @@ final actor BiologicalAgeCalculator {
     // Blend with previous day's value (70% previous day + 30% new)
     let blendedAge: Double
     if let previousDayRecord = try? await modelActor.fetchPreviousDayRecord() {
-      blendedAge = (previousDayRecord.biologicalAge * 0.7) + (result.rawBiologicalAge * 0.3)
+      let freshShare = BioAgeDayChange.freshShare
+      blendedAge = previousDayRecord.biologicalAge * (1 - freshShare) + result.rawBiologicalAge * freshShare
     } else {
       blendedAge = result.rawBiologicalAge
     }
@@ -320,7 +321,15 @@ extension BiologicalAgeCalculator {
     public let metricContributions: [MetricContribution]
   }
 
-  public func calculateBiologicalAge(actualAge: Double, referenceDate: Date = .now) async -> CalculationResult {
+  /// - parameter dailyReferenceDate: The date for the factors that go by whole calendar days (resting heart rate,
+  /// heart rate reserve, activity level and alcohol), which take in all of its day whatever the time. The same as
+  /// `referenceDate` unless given.
+  public func calculateBiologicalAge(
+    actualAge: Double,
+    referenceDate: Date = .now,
+    dailyReferenceDate: Date? = nil
+  ) async -> CalculationResult {
+    let dailyReferenceDate = dailyReferenceDate ?? referenceDate
     var totalWeightedDelta: Double = 0
     var contributions = [MetricContribution]()
 
@@ -331,7 +340,7 @@ extension BiologicalAgeCalculator {
     }
 
     // 2. Resting Heart Rate (6%)
-    if let rhrContribution = await calculateRestingHeartRateContribution(actualAge: actualAge, referenceDate: referenceDate) {
+    if let rhrContribution = await calculateRestingHeartRateContribution(actualAge: actualAge, referenceDate: dailyReferenceDate) {
       totalWeightedDelta += rhrContribution.weightedDelta
       contributions.append(rhrContribution)
     }
@@ -349,7 +358,7 @@ extension BiologicalAgeCalculator {
     }
 
     // 5. Heart Rate Reserve (4%)
-    if let hrrContribution = await calculateHeartRateReserveContribution(actualAge: actualAge, referenceDate: referenceDate) {
+    if let hrrContribution = await calculateHeartRateReserveContribution(actualAge: actualAge, referenceDate: dailyReferenceDate) {
       totalWeightedDelta += hrrContribution.weightedDelta
       contributions.append(hrrContribution)
     }
@@ -361,7 +370,7 @@ extension BiologicalAgeCalculator {
     }
 
     // 7. Activity Level (6%)
-    if let activityContribution = await calculateActivityLevelContribution(referenceDate: referenceDate) {
+    if let activityContribution = await calculateActivityLevelContribution(referenceDate: dailyReferenceDate) {
       totalWeightedDelta += activityContribution.weightedDelta
       contributions.append(activityContribution)
     }
@@ -427,7 +436,7 @@ extension BiologicalAgeCalculator {
     }
 
     // 18. Alcohol (3%)
-    if let alcoholContribution = await calculateAlcoholContribution(referenceDate: referenceDate) {
+    if let alcoholContribution = await calculateAlcoholContribution(referenceDate: dailyReferenceDate) {
       totalWeightedDelta += alcoholContribution.weightedDelta
       contributions.append(alcoholContribution)
     }

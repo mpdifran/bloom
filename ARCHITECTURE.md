@@ -208,6 +208,14 @@ Tapping a factor on `BiologicalAgeDetailsView` opens `BioAgeFactorDetailsView` (
 - **Past contributions aren't stored**, only the age of each day and the latest contributions. `BioAgeFactorHistory` works the past out again from Health, with today's scoring. Its windows (7-day average, latest in 30 days and so on) mirror the calculator's: change them together.
 - **A new factor** also needs its reading format and source (`BiologicalAgeMetric+Reading`), its texts and details screen (`BiologicalAgeMetric+Explanation`), and its window in `BioAgeFactorHistory`.
 
+### Biological Age Since Yesterday
+The Biological Age section on Today (`BioAgeTodayCell`, drawn by `BioAgeDiffView`) says how the age moved since yesterday and what the user did that moved it. It is worked out on the device: no backend, no AI and no account. Code: `You/BioAgeDayChange/`.
+- **What yesterday did is exact.** An age is 70% the day before's and 30% a fresh calculation (`BioAgeDayChange.freshShare`), and a fresh calculation adds its factors up one by one. So `BioAgeDayChangeProvider` runs the calculation as it stood before yesterday and again with yesterday in it, and 30% of each factor's difference is its effect. What is left ("Everything Else") is earlier days still blending in, and today so far.
+- **Yesterday runs from waking up to waking up** (`BioAgeYesterday`). A cut at midnight would make last night look like a very short one. Resting heart rate, heart rate reserve, activity level and alcohol go by calendar days, as `fetchCollatedQuantity` always takes in the whole of the last day: that is `dailyReferenceDate`.
+- **It speaks in days**, since a day's change is a few hundredths of a year.
+- **A comment only credits yesterday if yesterday explains the direction.** Otherwise an older day has left the factor's window, and the comment says that.
+- **A new factor** also needs its reading in `BioAgeDayChangeProvider`, a case in `BioAgeDayChange.pushesYounger` if it isn't an average, and its comment in `BioAgeDayChange+Text`.
+
 ### Async Stream Pattern
 ```swift
 for await assistantTypingStatus in await ChatController.shared.$assistantTypingStatus {

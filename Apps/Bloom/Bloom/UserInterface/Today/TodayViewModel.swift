@@ -167,6 +167,10 @@ extension TodayView.ViewModel {
       guard let periodForecast = todayContent?.periodInsight?.periodForecast else { return nil }
       return .text(periodForecast)
 
+    case .biologicalAge:
+      // Worked out on the device by BioAgeDayChangeViewModel
+      return .local
+
     case .goals:
       // This will be handled by existing habits section in TodayView
       return .local

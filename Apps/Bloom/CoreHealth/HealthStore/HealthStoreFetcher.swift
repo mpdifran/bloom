@@ -83,14 +83,9 @@ public extension HealthStoreFetcher {
   }
 
   func fetchMostRecentSample(for quantityType: HKQuantityTypeIdentifier, dateRange: DateRange) async -> HKQuantitySample? {
-    guard let sample = await fetchLatestSample(for: quantityType) else {
-      return nil
-    }
-    
-    // Check if the sample date falls within the specified range
-    guard dateRange.contains(date: sample.startDate) else { return nil }
-    
-    return sample
+    // The latest in the range, which for a range in the past isn't always the latest there is. Sorted oldest first.
+    let samples = try? await healthStore.fetchSamples(for: HKQuantityType(quantityType), dateRange: dateRange)
+    return samples?.last as? HKQuantitySample
   }
 
   func fetchTotalQuantity(for quantityType: HKQuantityTypeIdentifier, dateRange: DateRange) async -> HKQuantity? {
