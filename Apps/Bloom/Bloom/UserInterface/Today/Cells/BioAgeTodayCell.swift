@@ -38,7 +38,7 @@ struct BioAgeTodayCell: View {
 
       if change.remainingDays != 0 {
         row(
-          symbol: .clockFill,
+          symbol: .ellipsisCircleFill,
           title: Text("Everything Else"),
           comment: Text("Your age moves gradually, so earlier days still count"),
           days: change.remainingDays,
