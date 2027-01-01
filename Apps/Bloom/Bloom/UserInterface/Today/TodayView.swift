@@ -386,9 +386,6 @@ private extension TodayView {
 
     case .biologicalAge:
       if let change = bioAgeDayChangeViewModel.change {
-        SectionTitleView("Biological Age")
-          .padding(.horizontal)
-          .padding(.horizontal)
         Button {
           presentedNavPush = BioAgeDayChangeDetailsView(change: change).asAny
         } label: {
