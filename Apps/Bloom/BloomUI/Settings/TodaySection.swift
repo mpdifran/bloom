@@ -10,8 +10,8 @@ import SFSafeSymbols
 
 public enum TodaySection: String, CaseIterable, Identifiable, Codable {
   case todaysAdvice = "todaysAdvice"
-  case insights = "insights"
   case biologicalAge = "biologicalAge"
+  case insights = "insights"
   case sleepDetails = "sleepDetails"
   case tonightsSleep = "tonightsSleep"
   case phaseTip = "phaseTip"
@@ -91,9 +91,9 @@ public enum TodaySection: String, CaseIterable, Identifiable, Codable {
     switch self {
     case .todaysAdvice:
       return 0
-    case .insights:
-      return 1
     case .biologicalAge:
+      return 1
+    case .insights:
       return 2
     case .sleepDetails:
       return 3

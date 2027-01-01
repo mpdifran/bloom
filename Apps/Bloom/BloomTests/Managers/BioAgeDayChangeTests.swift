@@ -295,16 +295,24 @@ struct BioAgeDayChangeTests {
 
   // MARK: Section
 
-  @Test("Someone who arranged Today before the section existed gets it, in its place")
+  @Test("The section comes right after Today's Advice", arguments: [TimeMode.morning, .afternoon])
+  func defaultPlace(mode: TimeMode) {
+    let configuration = TodaySettings().configuration(for: mode)
+    #expect(configuration.enabledSections.contains(.biologicalAge))
+    #expect(Array(configuration.sectionOrder.prefix(2)) == [.todaysAdvice, .biologicalAge])
+  }
+
+  @Test("Someone who arranged Today before the section existed gets it after Today's Advice, wherever they put that")
   func addsSectionToSavedSettings() {
+    let arranged: [TodaySection] = [.insights, .goals, .todaysAdvice, .sleepDetails]
+    let others = TodaySection.allCases.filter { $0 != .biologicalAge && !arranged.contains($0) }
     var settings = TodaySettings()
     settings.morningConfiguration = .init(
       enabledSections: [.goals, .sleepDetails],
-      sectionOrder: TodaySection.allCases.filter { $0 != .biologicalAge }
+      sectionOrder: arranged + others
     )
     let morning = settings.configuration(for: .morning)
     #expect(morning.enabledSections == [.goals, .sleepDetails, .biologicalAge])
-    #expect(morning.sectionOrder.firstIndex(of: .biologicalAge) == 2)
-    #expect(Set(morning.sectionOrder) == Set(TodaySection.allCases))
+    #expect(morning.sectionOrder == [.insights, .goals, .todaysAdvice, .biologicalAge, .sleepDetails] + others)
   }
 }

@@ -17,8 +17,8 @@ public struct TodaySettings: Codable, TimeModeSettings {
       case .morning:
         self.sectionOrder = [
           .todaysAdvice,
-          .insights,
           .biologicalAge,
+          .insights,
           .sleepDetails,
           .phaseTip,
           .periodForecast,
@@ -58,7 +58,7 @@ public struct TodaySettings: Codable, TimeModeSettings {
         ]
         self.enabledSections = Set(self.sectionOrder)
         // Add remaining sections that are not enabled by default
-        self.sectionOrder.append(contentsOf: [.todaysAdvice, .insights, .biologicalAge, .sleepDetails, .todaysEvents, .todaysWeather])
+        self.sectionOrder.append(contentsOf: [.todaysAdvice, .biologicalAge, .insights, .sleepDetails, .todaysEvents, .todaysWeather])
 
       case .night:
         self.sectionOrder = [
@@ -70,7 +70,7 @@ public struct TodaySettings: Codable, TimeModeSettings {
         ]
         self.enabledSections = Set(self.sectionOrder)
         // Add remaining sections that are not enabled by default
-        self.sectionOrder.append(contentsOf: [.todaysAdvice, .insights, .biologicalAge, .sleepDetails, .reminders, .goals, .todaysEvents, .todaysWeather])
+        self.sectionOrder.append(contentsOf: [.todaysAdvice, .biologicalAge, .insights, .sleepDetails, .reminders, .goals, .todaysEvents, .todaysWeather])
       }
     }
 
@@ -147,7 +147,7 @@ public struct TodaySettings: Codable, TimeModeSettings {
         newConfig.enabledSections.insert(section)
 
         // Move it to the appropriate position in the order
-        if let index = getInsertionIndex(for: section, in: timeMode, currentOrder: newConfig.sectionOrder) {
+        if let index = getInsertionIndex(for: section, in: timeMode, currentOrder: newConfig.sectionOrder, arranged: configSections) {
           // Remove from end and insert at correct position
           if let currentIndex = newConfig.sectionOrder.firstIndex(of: section) {
             newConfig.sectionOrder.remove(at: currentIndex)
@@ -166,12 +166,20 @@ public struct TodaySettings: Codable, TimeModeSettings {
     return defaultConfig.enabledSections.contains(section)
   }
 
-  private func getInsertionIndex(for section: TodaySection, in timeMode: TimeMode, currentOrder: [TodaySection]) -> Int? {
+  private func getInsertionIndex(for section: TodaySection, in timeMode: TimeMode, currentOrder: [TodaySection], arranged: Set<TodaySection>) -> Int? {
     // Get the default position for this section in this time mode
     let defaultConfig = TimeModeConfiguration(for: timeMode)
     guard let defaultIndex = defaultConfig.sectionOrder.firstIndex(of: section) else { return nil }
 
-    // Find the best insertion point in the current order
+    // Right after the section it follows by default, wherever the user has put that one
+    if defaultIndex > 0 {
+      let previousSection = defaultConfig.sectionOrder[defaultIndex - 1]
+      if arranged.contains(previousSection), let existingIndex = currentOrder.firstIndex(of: previousSection) {
+        return existingIndex + 1
+      }
+    }
+
+    // Otherwise find the best insertion point in the current order
     // Look for the section that should come after this one in the default order
     for i in (defaultIndex + 1)..<defaultConfig.sectionOrder.count {
       let nextSection = defaultConfig.sectionOrder[i]
