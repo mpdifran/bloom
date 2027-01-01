@@ -141,6 +141,8 @@ private extension BioAgeDiffView {
     .accessibilityElement(children: .combine)
     .lineLimit(1)
     .minimumScaleFactor(0.7)
+    // To shrink only for want of width.
+    .fixedSize(horizontal: false, vertical: true)
     .frame(width: ageWidth, alignment: Alignment(horizontal: alignment, vertical: .top))
   }
 }
