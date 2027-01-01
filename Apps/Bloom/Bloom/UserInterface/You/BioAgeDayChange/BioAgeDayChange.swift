@@ -11,15 +11,18 @@ import CoreHealth
 /// Each new age is 70% the day before's and 30% a fresh calculation, which adds up every factor on its own. So what
 /// yesterday did through one factor is exactly 30% of the difference it made to the fresh calculation. The rest of the
 /// change is earlier days still working their way in, and today so far.
-struct BioAgeDayChange: Equatable, Sendable {
+struct BioAgeDayChange: Sendable {
 
-  struct Factor: Identifiable, Equatable, Sendable {
+  struct Factor: Identifiable, Sendable {
     var id: BiologicalAgeMetric { metric }
 
     let metric: BiologicalAgeMetric
     /// The years it added to (positive) or took off (negative) today's age.
     let years: Double
     let cause: Cause
+    /// The factor as it stood before yesterday and with yesterday in it. `nil` where there was no data.
+    var before: MetricContribution?
+    var after: MetricContribution?
 
     var days: Int { BioAgeDayChange.days(years) }
   }
@@ -86,7 +89,9 @@ extension BioAgeDayChange {
             after: new,
             reading: readings[metric],
             scale: scale(metric)
-          )
+          ),
+          before: old,
+          after: new
         )
       }
       .sorted { abs($0.years) > abs($1.years) }
@@ -96,7 +101,7 @@ extension BioAgeDayChange {
   var days: Int { Self.days(todayAge - yesterdayAge) }
 
   /// The factors worth a line of their own.
-  var mainFactors: [Factor] { Array(factors.prefix(3)) }
+  var mainFactors: [Factor] { Array(factors.prefix(4)) }
 
   /// What `mainFactors` leave, so that the lines add up to `days`.
   var remainingDays: Int { days - mainFactors.map(\.days).reduce(0, +) }

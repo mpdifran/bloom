@@ -7,26 +7,42 @@ import SwiftUI
 import AppUI
 import BloomFoundation
 import CoreHealth
+import SFSafeSymbols
 
-/// The biological age going from yesterday's to today's: downhill and green for younger, uphill and pink for older.
+/// The biological age going from yesterday's to today's, one step for each thing that moved it: down and green for
+/// days taken off, up and pink for days added.
 struct BioAgeDiffView: View {
   let change: BioAgeDayChange
 
-  private let dotSize: CGFloat = 14
-  private let lineWidth: CGFloat = 5
-
-  private var tint: Color { Color.bioAgeChange(days: change.days) }
+  @ScaledMetric(relativeTo: .headline) private var ageWidth: CGFloat = 56
+  private let dotSize: CGFloat = 12
 
   var body: some View {
-    VStack(spacing: 6) {
-      slope
-        .frame(height: 76)
-        .overlay { badge }
+    VStack(alignment: .leading, spacing: 8) {
+      Text(change.headline)
+        .font(.title2)
+        .fontWeight(.heavy)
+        .fontDesign(.rounded)
+        .foregroundStyle(Color.bioAgeChange(days: change.days))
 
-      HStack(alignment: .firstTextBaseline) {
+      chart
+        .frame(height: change.steps.isEmpty ? 24 : 128)
+        .accessibilityHidden(true)
+
+      HStack(alignment: .top, spacing: 0) {
         age(change.yesterdayAge, title: Text("Yesterday"), alignment: .leading)
           .foregroundStyle(.secondary)
-        Spacer()
+
+        if change.steps.isEmpty {
+          Spacer(minLength: 0)
+        }
+
+        ForEach(change.steps) { step in
+          BioAgeStepIcon(step: step)
+            .frame(maxWidth: .infinity)
+            .accessibilityHidden(true)
+        }
+
         age(change.todayAge, title: Text("Today"), alignment: .trailing)
       }
     }
@@ -36,61 +52,57 @@ struct BioAgeDiffView: View {
 
 private extension BioAgeDiffView {
 
-  /// How far the line goes from one side to the other, from -1 (younger) to 1. A small change still has to look like
-  /// one, and past a month it is as steep as it gets.
-  var steepness: Double {
-    guard change.days != 0 else { return 0 }
-    let size = 0.35 + 0.65 * min(1, Double(abs(change.days)) / 30)
-    return change.days < 0 ? -size : size
-  }
-
-  var slope: some View {
+  var chart: some View {
     GeometryReader { geometry in
-      let size = geometry.size
-      let inset = dotSize / 2
-      let reach = (size.height / 2 - inset) * steepness
-      let start = CGPoint(x: inset, y: size.height / 2 + reach)
-      let end = CGPoint(x: size.width - inset, y: size.height / 2 - reach)
+      let plot = BioAgeDiffPlot(steps: change.steps.map(\.days), size: geometry.size, endWidth: ageWidth)
+      let start = CGPoint(x: dotSize / 2, y: plot.y(0))
+      let end = CGPoint(x: geometry.size.width - dotSize / 2, y: plot.y(change.days))
 
       ZStack {
-        BioAgeSlope(start: start, end: end, isClosed: true)
-          .fill(LinearGradient(colors: [tint.opacity(0.25), tint.opacity(0)], startPoint: .top, endPoint: .bottom))
+        // Yesterday's age all the way across, to see where today's came out.
+        Path { path in
+          path.move(to: start)
+          path.addLine(to: CGPoint(x: geometry.size.width, y: start.y))
+        }
+        .stroke(.tertiary, style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
 
-        BioAgeSlope(start: start, end: end, isClosed: false)
-          .stroke(
-            LinearGradient(colors: [tint.opacity(0.3), tint], startPoint: .leading, endPoint: .trailing),
-            style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-          )
+        Path { path in
+          path.move(to: start)
+          for bar in plot.bars {
+            path.addLine(to: CGPoint(x: bar.midX, y: bar.startY))
+            path.move(to: CGPoint(x: bar.midX, y: bar.endY))
+          }
+          path.addLine(to: end)
+        }
+        .stroke(.secondary, lineWidth: 1.5)
+
+        ForEach(Array(zip(change.steps, plot.bars)), id: \.0.id) { step, bar in
+          RoundedRectangle(cornerRadius: 4, style: .continuous)
+            .fill(step.tint)
+            .frame(width: bar.width, height: bar.height)
+            .position(x: bar.midX, y: (bar.startY + bar.endY) / 2)
+
+          Text(step.days, format: .number.sign(strategy: .always(includingZero: false)))
+            .font(.caption)
+            .fontWeight(.bold)
+            .fontDesign(.rounded)
+            .monospacedDigit()
+            .fixedSize()
+            .position(x: bar.midX, y: bar.endY + (step.days < 0 ? 10 : -10))
+        }
 
         Circle()
           .fill(.background)
-          .overlay { Circle().strokeBorder(tint.opacity(0.5), lineWidth: 3) }
+          .overlay { Circle().strokeBorder(.secondary, lineWidth: 2.5) }
           .frame(width: dotSize, height: dotSize)
           .position(start)
 
         Circle()
-          .fill(tint)
+          .fill(Color.bioAgeChange(days: change.days))
           .frame(width: dotSize, height: dotSize)
           .position(end)
       }
     }
-    .accessibilityHidden(true)
-  }
-
-  var badge: some View {
-    Text(change.headline)
-      .font(.headline)
-      .fontWeight(.heavy)
-      .fontDesign(.rounded)
-      .foregroundStyle(tint)
-      .contentTransition(.numericText())
-      .padding(.horizontal, 14)
-      .padding(.vertical, 8)
-      .background {
-        Capsule()
-          .fill(.background)
-          .overlay { Capsule().fill(tint.opacity(0.15)) }
-      }
   }
 
   func age(_ value: Double, title: Text, alignment: HorizontalAlignment) -> some View {
@@ -99,34 +111,124 @@ private extension BioAgeDiffView {
         .font(.caption)
         .foregroundStyle(.secondary)
       Text(value, format: .number.precision(.fractionLength(2)))
-        .font(.title2)
+        .font(.headline)
         .fontWeight(.heavy)
         .fontDesign(.rounded)
         .monospacedDigit()
     }
+    .lineLimit(1)
+    .minimumScaleFactor(0.7)
+    .frame(width: ageWidth, alignment: Alignment(horizontal: alignment, vertical: .top))
   }
 }
 
-/// An S from one point to the other, level at both ends. Closed, it is the area below the line.
-private struct BioAgeSlope: Shape {
-  let start: CGPoint
-  let end: CGPoint
-  let isClosed: Bool
+/// What a step stands for. The same icon is under its bar and beside its comment.
+struct BioAgeStepIcon: View {
+  let step: BioAgeDayChange.Step
 
-  func path(in rect: CGRect) -> Path {
-    let middle = (start.x + end.x) / 2
-    return Path { path in
-      path.move(to: start)
-      path.addCurve(
-        to: end,
-        control1: CGPoint(x: middle, y: start.y),
-        control2: CGPoint(x: middle, y: end.y)
+  var body: some View {
+    Image(systemSymbol: step.symbol)
+      .font(.footnote)
+      .fontWeight(.semibold)
+      .foregroundStyle(step.tint)
+      .frame(width: 30, height: 30)
+      .background(step.tint.opacity(0.15), in: .circle)
+  }
+}
+
+/// Where the bars go. Each starts at the level the one before it ended on. Older is up.
+struct BioAgeDiffPlot {
+  struct Bar: Equatable {
+    let midX: CGFloat
+    let width: CGFloat
+    let startY: CGFloat
+    let endY: CGFloat
+
+    /// A day is hard to see beside a month.
+    var height: CGFloat { max(3, abs(endY - startY)) }
+  }
+
+  let bars: [Bar]
+  private let middle: Double
+  private let pointsPerDay: CGFloat
+  private let height: CGFloat
+
+  /// - parameter endWidth: The room on either side for the two ages.
+  init(steps: [Int], size: CGSize, endWidth: CGFloat) {
+    let levels = steps.reduce(into: [0]) { $0.append($0.last! + $1) }
+    let low = Double(levels.min() ?? 0)
+    let high = Double(levels.max() ?? 0)
+    // A couple of days shouldn't fill the chart as two months do.
+    let span = max(high - low, 10)
+    let labelRoom: CGFloat = 20
+
+    let middle = (low + high) / 2
+    let pointsPerDay = max(0, size.height - labelRoom * 2) / span
+    func y(_ level: Int) -> CGFloat { size.height / 2 - (Double(level) - middle) * pointsPerDay }
+
+    let columnWidth = max(0, size.width - endWidth * 2) / CGFloat(max(1, steps.count))
+    self.bars = steps.indices.map { index in
+      Bar(
+        midX: endWidth + columnWidth * (CGFloat(index) + 0.5),
+        width: min(24, columnWidth * 0.6),
+        startY: y(levels[index]),
+        endY: y(levels[index + 1])
       )
-      if isClosed {
-        path.addLine(to: CGPoint(x: end.x, y: rect.maxY))
-        path.addLine(to: CGPoint(x: start.x, y: rect.maxY))
-        path.closeSubpath()
-      }
+    }
+    self.middle = middle
+    self.pointsPerDay = pointsPerDay
+    self.height = size.height
+  }
+
+  /// How high up an age is that many days older than yesterday's.
+  func y(_ days: Int) -> CGFloat {
+    height / 2 - (Double(days) - middle) * pointsPerDay
+  }
+}
+
+extension BioAgeDayChange {
+
+  /// One line on the card and one bar on its chart.
+  struct Step: Identifiable {
+    /// `nil` for everything that isn't one of the main factors.
+    let factor: Factor?
+    let days: Int
+
+    var id: String { factor?.metric.rawValue ?? "remaining" }
+    var symbol: SFSymbol { factor?.metric.symbol ?? .ellipsis }
+    var tint: Color { factor == nil ? .mutedBlue : Color.bioAgeChange(days: days) }
+  }
+
+  /// From yesterday's age to today's: they add up to `days`.
+  var steps: [Step] {
+    let main = mainFactors.map { Step(factor: $0, days: $0.days) }
+    return remainingDays == 0 ? main : main + [Step(factor: nil, days: remainingDays)]
+  }
+}
+
+extension BiologicalAgeMetric {
+
+  var symbol: SFSymbol {
+    switch self {
+    case .vo2Max: .lungsFill
+    case .restingHeartRate: .heartFill
+    case .heartRateRecovery: .arrowDownHeartFill
+    case .heartRateReserve: .boltHeartFill
+    case .hrvTrend: .waveformPathEcg
+    case .bloodPressure: .dropFill
+    case .bodyFatPercentage: .figure
+    case .zoneMinutes: .figureRun
+    case .activityLevel: .flameFill
+    case .walkingSpeed: .figureWalk
+    case .stairClimbSpeed: .figureStairs
+    case .sleepScore: .moonZzzFill
+    case .sleepDurationVariability: .hourglass
+    case .bedtimeConsistency: .bedDoubleFill
+    case .sleepHeartRate: .moonFill
+    case .sleepRespiratoryRate: .wind
+    case .smoking: .smokeFill
+    case .alcohol: .wineglassFill
+    @unknown default: .heartFill
     }
   }
 }
@@ -146,6 +248,8 @@ extension Color {
       BioAgeDiffView(change: .previewYounger)
         .cardContainer()
       BioAgeDiffView(change: .previewOlder)
+        .cardContainer()
+      BioAgeDiffView(change: .previewBalanced)
         .cardContainer()
       BioAgeDiffView(change: .previewUnchanged)
         .cardContainer()

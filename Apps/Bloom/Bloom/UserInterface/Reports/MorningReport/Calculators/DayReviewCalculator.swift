@@ -15,8 +15,6 @@ import CoreNetwork
 final actor DayReviewCalculator {
   static let shared = DayReviewCalculator()
 
-  private let healthDefaults = HealthDefaults.shared
-
   private init() { }
 }
 
@@ -94,90 +92,22 @@ extension DayReviewCalculator {
 
 private extension DayReviewCalculator {
 
+  /// What yesterday did to today's age, the same as the Biological Age section on Today shows.
   func generateBiologicalAgeDiff(
     for date: Date,
     enabledCategories: Set<AIHealthCategory>
   ) async -> HealthVitalData.BioAgeDailyDiff? {
-    // Get user's actual age
-    let birthYear = await healthDefaults.getBirthYear()
-    guard birthYear > 0 else { return nil }
-    let currentYear = Calendar.current.component(.year, from: date)
-    let actualAge = Double(currentYear - birthYear)
+    let provider = BioAgeDayChangeProvider()
 
-    // Calculate bio age for yesterday and day-before-yesterday
-    let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: date)!
-    let dayBefore = Calendar.current.date(byAdding: .day, value: -2, to: date)!
+    // Today's age is only blended with yesterday's, so there is no change to tell of for any other day.
+    guard
+      Calendar.current.isDateInYesterday(date),
+      let yesterday = await provider.yesterday(),
+      let result = await BiologicalAgeCalculator.shared.todaysResult(),
+      let change = await provider.change(to: result, during: yesterday)
+    else { return nil }
 
-    let yesterdayResult = await BiologicalAgeCalculator.shared.calculateBiologicalAge(
-      actualAge: actualAge,
-      referenceDate: yesterday
-    )
-    let dayBeforeResult = await BiologicalAgeCalculator.shared.calculateBiologicalAge(
-      actualAge: actualAge,
-      referenceDate: dayBefore
-    )
-
-    // Need contributions from both days to compare
-    guard !yesterdayResult.metricContributions.isEmpty,
-          !dayBeforeResult.metricContributions.isEmpty else {
-      return nil
-    }
-
-    // Build diff comparing contributions
-    return buildDiff(
-      from: dayBeforeResult,
-      to: yesterdayResult,
-      enabledCategories: enabledCategories
-    )
-  }
-
-  func buildDiff(
-    from previousResult: BiologicalAgeCalculator.CalculationResult,
-    to currentResult: BiologicalAgeCalculator.CalculationResult,
-    enabledCategories: Set<AIHealthCategory>
-  ) -> HealthVitalData.BioAgeDailyDiff? {
-    var changedMetrics = [HealthVitalData.MetricChange]()
-
-    // Create lookup for previous contributions
-    let previousContributions = Dictionary(
-      uniqueKeysWithValues: previousResult.metricContributions.map { ($0.metric, $0) }
-    )
-
-    // Compare each current metric to previous
-    for current in currentResult.metricContributions {
-      // Check privacy filter
-      guard enabledCategories.contains(privacyCategory(for: current.metric)) else { continue }
-
-      guard let previous = previousContributions[current.metric] else { continue }
-
-      // Calculate improvement (negative = better, positive = worse)
-      let improvement = current.weightedDelta - previous.weightedDelta
-
-      // Only include metrics that changed meaningfully (> 0.01 years)
-      guard abs(improvement) > 0.01 else { continue }
-
-      changedMetrics.append(HealthVitalData.MetricChange(
-        metric: current.metric.rawValue,
-        category: current.metric.category.rawValue,
-        previousValue: formatMetricValue(previous),
-        currentValue: formatMetricValue(current),
-        previousWeightedDelta: formatWeightedDelta(previous.weightedDelta),
-        currentWeightedDelta: formatWeightedDelta(current.weightedDelta),
-        improvement: formatImprovement(improvement)
-      ))
-    }
-
-    // Only return if there are meaningful changes
-    guard changedMetrics.isNotEmpty else { return nil }
-
-    let overallChange = currentResult.rawBiologicalAge - previousResult.rawBiologicalAge
-
-    return HealthVitalData.BioAgeDailyDiff(
-      previousBioAge: previousResult.rawBiologicalAge,
-      currentBioAge: currentResult.rawBiologicalAge,
-      overallChange: formatImprovement(overallChange),
-      changedMetrics: changedMetrics
-    )
+    return change.report { enabledCategories.contains(privacyCategory(for: $0)) }
   }
 
   // Privacy category mapping (same as ChatVitalConverter)
@@ -196,54 +126,6 @@ private extension DayReviewCalculator {
     @unknown default:
       return .bodyMetrics
     }
-  }
-
-  func formatMetricValue(_ contribution: MetricContribution) -> String {
-    let value = contribution.rawValue
-    let formatter = NumberFormatter.oneDecimalPlace
-
-    switch contribution.metric {
-    case .vo2Max:
-      return "\(formatter.string(for: value) ?? "") ml/kg/min"
-    case .restingHeartRate, .heartRateRecovery, .heartRateReserve, .sleepHeartRate:
-      return "\(formatter.string(for: value) ?? "") bpm"
-    case .hrvTrend:
-      return "\(formatter.string(for: value) ?? "")%"
-    case .zoneMinutes:
-      return "\(NumberFormatter.noDecimalPlaces.string(for: value) ?? "") min"
-    case .activityLevel:
-      return "\(formatter.string(for: value) ?? "")x"
-    case .walkingSpeed, .stairClimbSpeed:
-      return "\(formatter.string(for: value) ?? "") m/s"
-    case .sleepScore:
-      return "\(NumberFormatter.noDecimalPlaces.string(for: value) ?? "")/100"
-    case .sleepDurationVariability:
-      return "\(formatter.string(for: value) ?? "") hrs"
-    case .bedtimeConsistency:
-      return "\(NumberFormatter.noDecimalPlaces.string(for: value) ?? "") min"
-    case .sleepRespiratoryRate:
-      return "\(formatter.string(for: value) ?? "") breaths/min"
-    case .bodyFatPercentage:
-      return "\(formatter.string(for: value) ?? "")%"
-    case .bloodPressure:
-      return "\(NumberFormatter.noDecimalPlaces.string(for: value) ?? "") mmHg"
-    case .smoking:
-      return "\(formatter.string(for: value) ?? "") years since quit"
-    case .alcohol:
-      return "\(NumberFormatter.noDecimalPlaces.string(for: value) ?? "") drinks/week"
-    @unknown default:
-      return formatter.string(for: value) ?? ""
-    }
-  }
-
-  func formatWeightedDelta(_ delta: Double) -> String {
-    let sign = delta >= 0 ? "+" : ""
-    return "\(sign)\(delta.format(using: .oneDecimalPlace)) years"
-  }
-
-  func formatImprovement(_ improvement: Double) -> String {
-    let sign = improvement >= 0 ? "+" : ""
-    return "\(sign)\(improvement.format(using: .oneDecimalPlace)) years"
   }
 }
 

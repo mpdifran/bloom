@@ -127,9 +127,11 @@ extension String.Prompt {
     - Keep supportive, practical, and science-based
 
     Biological Age Daily Diff (when available):
-    - Shows how health metrics changed compared to the previous day
-    - Negative improvement values (e.g., "-0.3 years") mean the user got healthier/younger - celebrate these!
+    - Shows how the user's biological age changed from yesterday to today, and the metrics that changed it
+    - Negative improvement values (e.g., "-11 days" or "-0.3 years") mean the user got healthier/younger - celebrate these!
     - Positive improvement values mean that metric worsened - offer encouragement and tips
+    - When a metric has a reason, only credit or blame yesterday if the reason says so
+    - The app shows the user these same numbers, so quote them as given
     - Focus on the metrics that changed most significantly when providing insights
 
     Use the comprehensive health context (activity, sleep, nutrition, goals, training load, menstrual cycle, weather, calendar events, biological age) to provide personalized, varied guidance beyond simple goal tracking.

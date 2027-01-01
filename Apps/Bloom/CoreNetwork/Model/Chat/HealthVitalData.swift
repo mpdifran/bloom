@@ -891,6 +891,8 @@ extension HealthVitalData {
     public let previousWeightedDelta: String
     public let currentWeightedDelta: String
     public let improvement: String
+    /// Whether it was yesterday that moved it.
+    public let reason: String?
 
     public init(
       metric: String,
@@ -899,7 +901,8 @@ extension HealthVitalData {
       currentValue: String,
       previousWeightedDelta: String,
       currentWeightedDelta: String,
-      improvement: String
+      improvement: String,
+      reason: String? = nil
     ) {
       self.metric = metric
       self.category = category
@@ -908,6 +911,7 @@ extension HealthVitalData {
       self.previousWeightedDelta = previousWeightedDelta
       self.currentWeightedDelta = currentWeightedDelta
       self.improvement = improvement
+      self.reason = reason
     }
   }
 }

@@ -148,7 +148,7 @@ struct TodayView: View {
     .animation(.default, value: todayViewModel.hasLoadError)
     .animation(.default, value: getBloomPlusHasDismissed)
     .animation(.default, value: currentTimeMode)
-    .animation(.default, value: bioAgeDayChangeViewModel.change)
+    .animation(.default, value: bioAgeDayChangeViewModel.change?.todayAge)
     .task(id: bioAgeCalculated) {
       await refreshBioAgeDayChange()
     }
@@ -188,10 +188,10 @@ struct TodayView: View {
 
 private extension TodayView {
 
-  /// When the age was last worked out, or `nil` while the section that shows it is off.
+  /// When the age was last worked out, or `nil` while the section that shows it is off or needs Bloom Plus.
   var bioAgeCalculated: Date? {
     let configuration = todaySettings.configuration(for: currentTimeMode)
-    guard configuration.enabledSections.contains(.biologicalAge) else { return nil }
+    guard todayViewModel.hasBloomPlus, configuration.enabledSections.contains(.biologicalAge) else { return nil }
     return bioAgeViewModel.biologicalAgeResult?.lastCalculated
   }
 

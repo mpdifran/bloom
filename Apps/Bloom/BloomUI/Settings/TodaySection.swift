@@ -120,7 +120,7 @@ public enum TodaySection: String, CaseIterable, Identifiable, Codable {
 
   public var requiresBloomPlus: Bool {
     switch self {
-    case .biologicalAge, .goals, .reminders, .todaysEvents, .tomorrowsEvents, .todaysWeather, .tomorrowsWeather:
+    case .goals, .reminders, .todaysEvents, .tomorrowsEvents, .todaysWeather, .tomorrowsWeather:
       false
     default:
       true

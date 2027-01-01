@@ -7,7 +7,6 @@ import SwiftUI
 import AppUI
 import BloomFoundation
 import CoreHealth
-import SFSafeSymbols
 
 /// How the biological age changed since yesterday, and what the person did that changed it.
 struct BioAgeTodayCell: View {
@@ -26,24 +25,8 @@ struct BioAgeTodayCell: View {
           .fixedSize(horizontal: false, vertical: true)
       }
 
-      ForEach(change.mainFactors) { factor in
-        row(
-          symbol: factor.days < 0 ? .arrowDownCircleFill : .arrowUpCircleFill,
-          title: Text(factor.metric.displayName),
-          comment: Text(factor.comment),
-          days: factor.days,
-          tint: Color.bioAgeChange(days: factor.days)
-        )
-      }
-
-      if change.remainingDays != 0 {
-        row(
-          symbol: .ellipsisCircleFill,
-          title: Text("Everything Else"),
-          comment: Text("Your age moves gradually, so earlier days still count"),
-          days: change.remainingDays,
-          tint: .mutedBlue
-        )
+      ForEach(change.steps) { step in
+        row(step)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -53,30 +36,41 @@ struct BioAgeTodayCell: View {
 
 private extension BioAgeTodayCell {
 
-  func row(symbol: SFSymbol, title: Text, comment: Text, days: Int, tint: Color) -> some View {
+  func row(_ step: BioAgeDayChange.Step) -> some View {
     HStack(spacing: 10) {
-      Image(systemSymbol: symbol)
-        .font(.title2)
-        .foregroundStyle(tint, tint.tertiary)
+      BioAgeStepIcon(step: step)
         .accessibilityHidden(true)
 
       VStack(alignment: .leading, spacing: 2) {
-        title
-          .bold()
-          .fontDesign(.rounded)
-        comment
-          .font(.caption)
-          .foregroundStyle(.secondary)
-          .fixedSize(horizontal: false, vertical: true)
+        Group {
+          if let factor = step.factor {
+            Text(factor.metric.displayName)
+          } else {
+            Text("Everything Else")
+          }
+        }
+        .bold()
+        .fontDesign(.rounded)
+
+        Group {
+          if let factor = step.factor {
+            Text(factor.comment)
+          } else {
+            Text("Your age moves gradually, so earlier days still count")
+          }
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .fixedSize(horizontal: false, vertical: true)
       }
 
       Spacer(minLength: 0)
 
-      Text(BioAgeDayChange.signedDaysText(days))
+      Text(BioAgeDayChange.signedDaysText(step.days))
         .font(.headline)
         .fontWeight(.heavy)
         .fontDesign(.rounded)
-        .foregroundStyle(tint)
+        .foregroundStyle(step.tint)
         .fixedSize()
     }
     .accessibilityElement(children: .combine)
@@ -88,6 +82,7 @@ private extension BioAgeTodayCell {
     BloomScrollView {
       BioAgeTodayCell(change: .previewYounger)
       BioAgeTodayCell(change: .previewOlder)
+      BioAgeTodayCell(change: .previewBalanced)
       BioAgeTodayCell(change: .previewUnchanged)
     }
   }

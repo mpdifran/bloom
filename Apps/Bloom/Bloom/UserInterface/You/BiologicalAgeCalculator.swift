@@ -236,17 +236,7 @@ final actor BiologicalAgeCalculator {
       return
     }
 
-    // Blend with previous day's value (70% previous day + 30% new)
-    let blendedAge: Double
-    if let previousDayRecord = try? await modelActor.fetchPreviousDayRecord() {
-      let freshShare = BioAgeDayChange.freshShare
-      blendedAge = previousDayRecord.biologicalAge * (1 - freshShare) + result.rawBiologicalAge * freshShare
-    } else {
-      blendedAge = result.rawBiologicalAge
-    }
-
-    // Clamp to ±12 years from actual age
-    let clampedAge = max(userAge - 12, min(userAge + 12, blendedAge))
+    let clampedAge = await blendedAge(from: result, actualAge: userAge)
 
     // Save to SwiftData (upserts same calendar day)
     try? await modelActor.upsert(
@@ -277,6 +267,40 @@ final actor BiologicalAgeCalculator {
       parameters: ["biologicalAge": String(clampedAge)],
       floatValue: ageDiff
     )
+  }
+
+  /// Today's age: the one the app shows or, before there is one, what it would come out as now.
+  ///
+  /// That one isn't saved, so asking doesn't bring the next calculation forward or count as one.
+  func todaysResult(now: Date = .now) async -> BiologicalAgeResult? {
+    if biologicalAge == nil {
+      await loadLatestResult()
+    }
+    if let biologicalAge, Calendar.current.isDate(biologicalAge.lastCalculated, inSameDayAs: now) {
+      return biologicalAge
+    }
+
+    let userAge = getUserAge()
+    guard userAge > 0 else { return nil }
+    let result = await calculateBiologicalAge(actualAge: userAge)
+    guard result.metricContributions.isNotEmpty else { return nil }
+
+    return BiologicalAgeResult(
+      biologicalAge: await blendedAge(from: result, actualAge: userAge),
+      actualAge: userAge,
+      lastCalculated: now,
+      metricContributions: result.metricContributions
+    )
+  }
+
+  /// Blends with the previous day's value (70% previous day + 30% new), within 12 years of the actual age.
+  private func blendedAge(from result: CalculationResult, actualAge: Double) async -> Double {
+    var age = result.rawBiologicalAge
+    if let previousDayRecord = try? await BiologicalAgeRecordModelActor.standard().fetchPreviousDayRecord() {
+      let freshShare = BioAgeDayChange.freshShare
+      age = previousDayRecord.biologicalAge * (1 - freshShare) + age * freshShare
+    }
+    return max(actualAge - 12, min(actualAge + 12, age))
   }
 
   private func getUserAge() -> Double {

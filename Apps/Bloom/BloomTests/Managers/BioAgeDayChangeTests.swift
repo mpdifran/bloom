@@ -72,16 +72,16 @@ struct BioAgeDayChangeTests {
     #expect(abs(sum - (change.todayAge - change.yesterdayAge)) < 0.000001)
   }
 
-  @Test("The lines on the card add up to the headline, with no more than three factors")
+  @Test("The lines on the card add up to the headline, with no more than four factors")
   func linesAddUp() {
     let change = change(
       from: 36,
       to: 35.9,
-      before: [contribution(.zoneMinutes, 75), contribution(.sleepScore, 70), contribution(.activityLevel, 1.3), contribution(.hrvTrend, 0)],
-      after: [contribution(.zoneMinutes, 140), contribution(.sleepScore, 82), contribution(.activityLevel, 1.5), contribution(.hrvTrend, 8)]
+      before: [contribution(.zoneMinutes, 75), contribution(.sleepScore, 70), contribution(.activityLevel, 1.3), contribution(.hrvTrend, 0), contribution(.restingHeartRate, 62)],
+      after: [contribution(.zoneMinutes, 140), contribution(.sleepScore, 82), contribution(.activityLevel, 1.5), contribution(.hrvTrend, 8), contribution(.restingHeartRate, 59)]
     )
-    #expect(change.factors.count == 4)
-    #expect(change.mainFactors.count == 3)
+    #expect(change.factors.count == 5)
+    #expect(change.mainFactors.count == 4)
     #expect(change.days == -37)
     #expect(change.mainFactors.map(\.days).reduce(0, +) + change.remainingDays == change.days)
     #expect(change.factors.map { abs($0.years) } == change.factors.map { abs($0.years) }.sorted(by: >))
@@ -91,6 +91,66 @@ struct BioAgeDayChangeTests {
   func leavesOutSmallChanges() {
     let change = change(before: [contribution(.sleepScore, 80)], after: [contribution(.sleepScore, 80.05)])
     #expect(change.factors.isEmpty)
+  }
+
+  // MARK: Chart
+
+  @Test("Each bar starts where the one before it ended, and the last ends on today")
+  func bars() throws {
+    let size = CGSize(width: 300, height: 128)
+    let plot = BioAgeDiffPlot(steps: [-11, -6, 5], size: size, endWidth: 56)
+    #expect(plot.bars.count == 3)
+    #expect(plot.bars[0].startY == plot.y(0))
+    #expect(abs(plot.bars[0].endY - plot.bars[1].startY) < 0.001)
+    #expect(abs(plot.bars[1].endY - plot.bars[2].startY) < 0.001)
+    #expect(abs(plot.bars[2].endY - plot.y(-12)) < 0.001)
+    #expect(plot.bars[0].endY > plot.bars[0].startY)
+    for bar in plot.bars {
+      #expect((19.9...108.1).contains(bar.endY))
+    }
+  }
+
+  // MARK: Bud's report
+
+  @Test("Bud is told the card's numbers, and not to credit yesterday for an older day")
+  func report() throws {
+    let change = change(
+      from: 36,
+      to: 35.95,
+      before: [contribution(.zoneMinutes, 150), contribution(.sleepScore, 70)],
+      after: [contribution(.zoneMinutes, 110), contribution(.sleepScore, 82)],
+      readings: [.zoneMinutes: .init(value: 20), .sleepScore: .init(value: 90)]
+    )
+    let report = try #require(change.report { _ in true })
+    #expect(report.overallChange == "-18 days")
+    #expect(report.currentBioAge == 35.95)
+
+    let zones = try #require(report.changedMetrics.first { $0.metric == BiologicalAgeMetric.zoneMinutes.rawValue })
+    let factor = try #require(change.factors.first { $0.metric == .zoneMinutes })
+    #expect(zones.improvement == "+\(factor.days) days")
+    #expect(zones.previousValue == "150 min")
+    #expect(zones.reason?.contains("not something from yesterday") == true)
+
+    let sleep = try #require(report.changedMetrics.first { $0.metric == BiologicalAgeMetric.sleepScore.rawValue })
+    #expect(sleep.reason == "yesterday or last night")
+  }
+
+  @Test("Bud isn't told of a factor the user keeps private")
+  func reportPrivacy() throws {
+    let change = change(
+      before: [contribution(.zoneMinutes, 75), contribution(.sleepScore, 70)],
+      after: [contribution(.zoneMinutes, 150), contribution(.sleepScore, 82)]
+    )
+    let report = try #require(change.report { $0 != .sleepScore })
+    #expect(report.changedMetrics.map(\.metric) == [BiologicalAgeMetric.zoneMinutes.rawValue])
+    #expect(change.report { _ in false } == nil)
+  }
+
+  // MARK: Section access
+
+  @Test("The section is part of Bloom Plus")
+  func bloomPlus() {
+    #expect(TodaySection.biologicalAge.requiresBloomPlus)
   }
 
   // MARK: Causes
