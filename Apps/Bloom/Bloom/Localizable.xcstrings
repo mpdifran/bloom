@@ -3882,36 +3882,36 @@
         }
       }
     },
-    "© 2025-2027 Lotus Labs Inc. All Rights Reserved.": {
+    "© 2025-2027 Mark DiFranco. All Rights Reserved.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "© 2025-2027 Lotus Labs Inc. Alle Rechte vorbehalten."
+            "value": "© 2025-2027 Mark DiFranco. Alle Rechte vorbehalten."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "© 2025-2027 Lotus Labs Inc. Todos los derechos reservados."
+            "value": "© 2025-2027 Mark DiFranco. Todos los derechos reservados."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "© 2025-2027 Lotus Labs Inc. Tous droits réservés."
+            "value": "© 2025-2027 Mark DiFranco. Tous droits réservés."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "© 2025-2027 Lotus Labs Inc. Tous droits réservés."
+            "value": "© 2025-2027 Mark DiFranco. Tous droits réservés."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "© 2025-2027 Lotus Labs Inc. Alle rechten voorbehouden."
+            "value": "© 2025-2027 Mark DiFranco. Alle rechten voorbehouden."
           }
         }
       }

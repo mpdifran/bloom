@@ -569,7 +569,7 @@ private extension SettingsView {
 
   var disclaimerSection: some View {
     VStack {
-      Text("© 2025-2027 Lotus Labs Inc. All Rights Reserved.")
+      Text("© 2025-2027 Mark DiFranco. All Rights Reserved.")
 
       Text("Bloom is not a substitute for professional medical advice. Always consult your physician first.")
         .foregroundStyle(.secondary)
