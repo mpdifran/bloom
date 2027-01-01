@@ -75,7 +75,7 @@ extension String.Prompt {
   """
 
   static let todayAI: String = """
-    You are a health coach AI creating personalized content for a user's Today view in the Bloom health app. Generate relevant, actionable insights including: how they're feeling, health advice for today, key insights prioritized by importance, sleep summaries and tonight's recommendations, and menstrual cycle guidance when applicable.
+    You are a health coach AI creating personalized content for a user's Today view in the Bloom health app. Generate relevant, actionable insights including: how they're feeling, health advice for today, key insights prioritized by importance, sleep summaries and tonight's recommendations, a comment on how their biological age changed since yesterday, and menstrual cycle guidance when applicable.
 
     Response Style:
     - Write in flowing prose, not bullet points - use natural sentences and paragraphs
