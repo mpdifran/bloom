@@ -8,36 +8,35 @@ import AppUI
 import BloomUI
 
 /// How the biological age changed since yesterday, and under it Bud on what the person did that changed it.
+///
+/// It comes with Bud's daily report, as the sleep summary does.
 struct BioAgeTodayCell: View {
-  let change: BioAgeDayChange
-  /// From Bud's daily report. Without one, the card says what moved the age the most.
+  /// Worked out again after a launch, so it can come a moment after a report that was saved.
+  let change: BioAgeDayChange?
+  /// From Bud's daily report. When Bud had nothing to say, the card says what moved the age the most.
   let summary: String?
-  var isLoading = false
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      BioAgeDiffView(change: change)
-        .overlay(alignment: .topTrailing) {
-          DisclosureIndicator()
-            .padding(.top, 8)
-        }
+      if let change {
+        BioAgeDiffView(change: change)
+          .overlay(alignment: .topTrailing) {
+            DisclosureIndicator()
+              .padding(.top, 8)
+          }
+      }
 
-      if let summary {
-        Divider()
-        commentary(Text(summary))
-      } else if isLoading {
-        Divider()
-        commentary(Text("Thinking...").foregroundStyle(.secondary))
-          .shimmer()
-      } else if let comment = change.mainComment {
-        Divider()
-        commentary(Text(comment))
+      if let text = summary ?? change?.mainComment {
+        if change != nil {
+          Divider()
+        }
+        commentary(Text(text))
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .cardContainer()
     .animation(.default, value: summary)
-    .animation(.default, value: isLoading)
+    .animation(.default, value: change?.todayAge)
   }
 }
 
@@ -67,7 +66,7 @@ private extension BioAgeTodayCell {
         summary: "Your workout and a great night's sleep did most of the work. Going to bed later than usual held you back a little."
       )
       BioAgeTodayCell(change: .previewOlder, summary: nil)
-      BioAgeTodayCell(change: .previewBalanced, summary: nil, isLoading: true)
+      BioAgeTodayCell(change: nil, summary: "Your workout and a great night's sleep did most of the work.")
       BioAgeTodayCell(change: .previewUnchanged, summary: nil)
     }
   }

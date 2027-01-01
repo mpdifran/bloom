@@ -150,6 +150,9 @@ final class TodayInsightsManager {
     do {
       let today = Date()
 
+      // Shown beside what Bud says of it, so the two have to be there together
+      async let bioAgeDayChange: Void = BioAgeDayChangeViewModel.shared.refresh()
+
       // Generate health context for yesterday (insights are based on previous day's data)
       let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: today) ?? today
       let healthContext = try await DayReviewCalculator.shared.calculateDayReviewHealthDataString(for: yesterday)
@@ -196,6 +199,7 @@ final class TodayInsightsManager {
         biologicalAgeSummary: response.biologicalAgeSummary
       )
 
+      await bioAgeDayChange
       lastResponse = content
     } catch {
       hasLoadError = true

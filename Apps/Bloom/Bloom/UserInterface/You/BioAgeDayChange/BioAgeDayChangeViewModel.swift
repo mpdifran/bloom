@@ -10,7 +10,7 @@ import CoreHealth
 final class BioAgeDayChangeViewModel {
   static let shared = BioAgeDayChangeViewModel()
 
-  /// `nil` until today's age is in, and on a day that has no day before to compare with.
+  /// `nil` until it has been worked out, and on a day that has no day before to compare with.
   private(set) var change: BioAgeDayChange?
 
   private let provider = BioAgeDayChangeProvider()
@@ -25,10 +25,8 @@ final class BioAgeDayChangeViewModel {
   }
 
   func refresh() async {
-    guard
-      let result = BiologicalAgeViewModel.shared.biologicalAgeResult,
-      Calendar.current.isDateInToday(result.lastCalculated)
-    else {
+    // The same as Bud's report goes by, also before today's age has been saved
+    guard let result = await BiologicalAgeCalculator.shared.todaysResult() else {
       change = nil
       loaded = nil
       return

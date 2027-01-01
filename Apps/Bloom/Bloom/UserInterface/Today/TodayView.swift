@@ -385,18 +385,19 @@ private extension TodayView {
       }
 
     case .biologicalAge:
-      if let change = bioAgeDayChangeViewModel.change {
-        Button {
-          presentedNavPush = BioAgeDayChangeDetailsView(change: change).asAny
-        } label: {
-          BioAgeTodayCell(
-            change: change,
-            summary: todayViewModel.todayContent?.biologicalAgeSummary,
-            isLoading: todayViewModel.isLoadingContent
-          )
+      // With the rest of Bud's report, not before it
+      if let content = todayViewModel.todayContent {
+        let change = bioAgeDayChangeViewModel.change
+        if change != nil || content.biologicalAgeSummary != nil {
+          Button {
+            guard let change else { return }
+            presentedNavPush = BioAgeDayChangeDetailsView(change: change).asAny
+          } label: {
+            BioAgeTodayCell(change: change, summary: content.biologicalAgeSummary)
+          }
+          .buttonStyle(.plain)
+          .padding(.horizontal)
         }
-        .buttonStyle(.plain)
-        .padding(.horizontal)
       }
 
     case .sleepDetails:
