@@ -5,6 +5,7 @@
 
 import SwiftUI
 import AppUI
+import BloomUI
 
 /// How the biological age changed since yesterday, and Bud on what the person did that changed it.
 struct BioAgeTodayCell: View {
@@ -21,6 +22,10 @@ struct BioAgeTodayCell: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       BioAgeDiffView(change: change)
+        .overlay(alignment: .topTrailing) {
+          DisclosureIndicator()
+            .padding(.top, 8)
+        }
 
       if let text {
         Text(text)

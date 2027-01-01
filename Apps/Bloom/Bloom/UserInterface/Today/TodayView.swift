@@ -389,15 +389,17 @@ private extension TodayView {
         SectionTitleView("Biological Age")
           .padding(.horizontal)
           .padding(.horizontal)
-        BioAgeTodayCell(
-          change: change,
-          summary: todayViewModel.todayContent?.biologicalAgeSummary,
-          isLoading: todayViewModel.isLoadingContent
-        )
-          .onTapGesture {
-            presentedNavPush = BiologicalAgeDetailsView().asAny
-          }
-          .padding(.horizontal)
+        Button {
+          presentedNavPush = BioAgeDayChangeDetailsView(change: change).asAny
+        } label: {
+          BioAgeTodayCell(
+            change: change,
+            summary: todayViewModel.todayContent?.biologicalAgeSummary,
+            isLoading: todayViewModel.isLoadingContent
+          )
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal)
       }
 
     case .sleepDetails:

@@ -107,6 +107,19 @@ struct BioAgeDayChangeTests {
     #expect(change.factors.isEmpty)
   }
 
+  @Test("Every factor that counts is in the breakdown, and the breakdown adds up")
+  func breakdown() {
+    let change = change(
+      from: 36,
+      to: 35.9,
+      before: [contribution(.zoneMinutes, 75), contribution(.sleepScore, 80), contribution(.alcohol, 2)],
+      after: [contribution(.zoneMinutes, 140), contribution(.sleepScore, 80), contribution(.alcohol, 2)]
+    )
+    #expect(change.factors.map(\.metric) == [.zoneMinutes])
+    #expect(change.steady.map(\.metric) == [.sleepScore, .alcohol])
+    #expect(change.factors.map(\.days).reduce(0, +) + change.earlierDays == change.days)
+  }
+
   // MARK: Chart
 
   @Test("Each bar starts where the one before it ended, and the last ends on today")

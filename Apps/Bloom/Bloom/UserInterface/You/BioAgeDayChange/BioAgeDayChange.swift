@@ -42,6 +42,8 @@ struct BioAgeDayChange: Sendable {
   let todayAge: Double
   /// The factors that moved the age by a day or more, the largest first.
   let factors: [Factor]
+  /// The factors that count and moved it by less than a day, as they stand with yesterday in them.
+  var steady: [MetricContribution] = []
 
   /// How much of a fresh calculation goes into each new age. `BiologicalAgeCalculator` blends with the same share.
   static let freshShare = 0.3
@@ -95,6 +97,9 @@ extension BioAgeDayChange {
         )
       }
       .sorted { abs($0.years) > abs($1.years) }
+
+    let moved = factors.map(\.metric)
+    self.steady = after.filter { !moved.contains($0.metric) }
   }
 
   /// The change in days. Negative is younger.
@@ -115,6 +120,9 @@ extension BioAgeDayChange {
 
   /// What `mainFactors` leave, so that the bars add up to `days`.
   var remainingDays: Int { days - mainFactors.map(\.days).reduce(0, +) }
+
+  /// What all of `factors` leave: earlier days still working their way in, and today so far.
+  var earlierDays: Int { days - factors.map(\.days).reduce(0, +) }
 
   /// A day's change is a few hundredths of a year, which says more in days.
   static func days(_ years: Double) -> Int {

@@ -64622,6 +64622,111 @@
           }
         }
       }
+    },
+    "Your age moves gradually, so earlier days still count": {
+      "comment": "Explains the rest of a change in biological age",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Alter ändert sich allmählich, daher zählen frühere Tage noch mit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu edad cambia poco a poco, así que los días anteriores aún cuentan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre âge évolue progressivement, les jours précédents comptent donc encore"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton âge évolue progressivement, les jours précédents comptent donc encore"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je leeftijd verandert geleidelijk, dus eerdere dagen tellen nog mee"
+          }
+        }
+      }
+    },
+    "Earlier Days": {
+      "comment": "What is left of a change in biological age after every factor: days before yesterday still counting",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühere Tage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Días anteriores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours précédents"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours précédents"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerdere dagen"
+          }
+        }
+      }
+    },
+    "Since Yesterday": {
+      "comment": "Title of the screen on how the biological age changed since yesterday",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit gestern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde ayer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis hier"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis hier"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinds gisteren"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

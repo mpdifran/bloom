@@ -38,7 +38,7 @@ struct BioAgeDiffView: View {
         }
 
         ForEach(change.steps) { step in
-          BioAgeStepIcon(step: step)
+          BioAgeStepIcon(symbol: step.symbol, tint: step.tint)
             .frame(maxWidth: .infinity)
             .accessibilityElement()
             .accessibilityLabel(step.factor.map { Text($0.metric.displayName) } ?? Text("Everything Else"))
@@ -145,17 +145,18 @@ private extension BioAgeDiffView {
   }
 }
 
-/// What a step stands for. The icon is under its bar.
+/// A factor's icon, in the color of what it did.
 struct BioAgeStepIcon: View {
-  let step: BioAgeDayChange.Step
+  let symbol: SFSymbol
+  let tint: Color
 
   var body: some View {
-    Image(systemSymbol: step.symbol)
+    Image(systemSymbol: symbol)
       .font(.footnote)
       .fontWeight(.semibold)
-      .foregroundStyle(step.tint)
+      .foregroundStyle(tint)
       .frame(width: 30, height: 30)
-      .background(step.tint.opacity(0.15), in: .circle)
+      .background(tint.opacity(0.15), in: .circle)
   }
 }
 
