@@ -70,6 +70,7 @@ swift run   # Requires Redis: brew install redis && brew services start redis
 - Run tests through Xcode (⌘U) or Xcode Cloud
 - Backend tests: `swift test` in Backend/Bloom-Backend directory
 - App tests from the command line: use the `Bloom` scheme. `Bloom [Dev]` builds the app, but can't run tests: `TEST_HOST` expects `Bloom.app`, and the Dev app is `Bloom [Dev].app`
+- Every simulator is the same RevenueCat customer, `simulator` (`Purchases+Helpers.swift`), so test runs don't count as new customers. A sandbox purchase made on one simulator can therefore show as Bloom Plus on the others until it expires
 - **Note**: You may build the iOS app, from the command line (`xcodebuild` with the workspace) or through Xcode (e.g. rendering a preview), when you want to confirm a change compiles or looks right. You don't have to build after every change - the build is slow, so save it for changes where it's worth checking.
 - **Simulator against the local backend** (no Sign in with Apple needed):
   - Start Postgres (`brew services start postgresql@17`) and Redis, create `bloom-db-dev` once (`createdb bloom-db-dev`), then `swift run App serve --hostname 127.0.0.1 --port 8080` in Backend/Bloom-Backend. Migrations run on boot.
